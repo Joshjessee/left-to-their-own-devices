@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320">
+  <rect width="480" height="320" fill="#1f2a36"/>
+  <circle cx="150" cy="110" r="46" fill="#efe6cf"/>
+  <circle cx="330" cy="70" r="18" fill="#d9cbb0"/>
+  <rect y="230" width="480" height="90" fill="#2f5d73"/>
+  <path d="M0 232 Q60 222 120 232 T240 232 T360 232 T480 232" fill="none" stroke="#9cc3d1" stroke-width="2"/>
+  <text x="20" y="300" font-family="Georgia, serif" font-size="14" fill="#cfe2e8">Teller (large) and Wick (small) over the harbor</text>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "id": "codex",
+  "display_name": "ChatGPT",
+  "company": "OpenAI",
+  "cli": "Codex CLI",
+  "cli_package": "@openai/codex",
+  "cli_version": null,
+  "model_name": "GPT-6.2 Sol",
+  "model_id": null,
+  "secret_name": "OPENAI_API_KEY"
+}

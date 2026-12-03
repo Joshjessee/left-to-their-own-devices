@@ -1,0 +1,11 @@
+{
+  "id": "claude",
+  "display_name": "Claude",
+  "company": "Anthropic",
+  "cli": "Claude Code",
+  "cli_package": "@anthropic-ai/claude-code",
+  "cli_version": null,
+  "model_name": "Claude Sonnet 5.5",
+  "model_id": null,
+  "secret_name": "ANTHROPIC_API_KEY"
+}

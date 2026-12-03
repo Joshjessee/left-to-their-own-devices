@@ -1,0 +1,118 @@
+// One AI's entry for one night, shown like a short letter. This is the main
+// layer of the site: the AI's own words, with no jargon around them.
+// Any sentence written by the site itself (not the AI) uses the
+// "harness-note" style so it's never mistaken for the AI's words.
+
+import Link from "next/link";
+import type { Entry } from "@/lib/entries";
+import { formatDate, noEntrySentence } from "@/lib/format";
+import { referencedImages, splitPreview } from "@/lib/parse-entry";
+import { mediaUrl } from "@/lib/paths";
+import { Markdown } from "./Markdown";
+import { SampleBadge } from "./SampleBadge";
+
+type Props = {
+  entry: Entry;
+  /** Home page: long entries show the first few paragraphs, then "Keep reading". */
+  preview?: boolean;
+  /** Agent journal page: label each letter with its date instead of the AI's name. */
+  labelWithDate?: boolean;
+};
+
+export function EntryLetter({ entry, preview = false, labelWithDate = false }: Props) {
+  const { parsed, date, agent, displayName, meta } = entry;
+  const detailsHref = `/night/${date}/${agent}`;
+  const files = entry.files.map((f) => f.path);
+  const md = (source: string) => (
+    <Markdown source={source} date={date} agent={agent} images={entry.images} files={files} />
+  );
+
+  const referenced = parsed ? referencedImages(parsed.main) : new Set<string>();
+  const gallery = entry.images.filter((img) => !referenced.has(img));
+
+  const galleryEl = gallery.length > 0 && (
+    <div className="gallery">
+      {gallery.map((img) => (
+        <img
+          key={img}
+          src={mediaUrl(date, agent, "images", img)}
+          alt={`A picture ${displayName} included`}
+          loading="lazy"
+          decoding="async"
+        />
+      ))}
+    </div>
+  );
+
+  // When a long entry is folded, its extra pictures go inside the fold too.
+  let galleryInBody = false;
+  let body: React.ReactNode;
+  if (parsed && parsed.main) {
+    if (preview) {
+      const { preview: first, rest } = splitPreview(parsed.main);
+      galleryInBody = rest !== null;
+      body = (
+        <>
+          {md(first)}
+          {rest && (
+            <details className="keep-reading">
+              <summary>Keep reading</summary>
+              {md(rest)}
+              {galleryEl}
+            </details>
+          )}
+        </>
+      );
+    } else {
+      body = md(parsed.main);
+    }
+  } else if (parsed) {
+    body = <p className="harness-note">{displayName} wrote an empty entry.</p>;
+  } else {
+    body = (
+      <p className="harness-note">
+        {noEntrySentence(displayName, meta.status)} <Link href={detailsHref}>See what happened →</Link>
+      </p>
+    );
+  }
+
+  return (
+    <article className="letter" id={agent}>
+      <header className="letter-head">
+        <p className="letter-from">
+          {labelWithDate ? (
+            <Link href={`/night/${date}`}>{formatDate(date, { weekday: true })}</Link>
+          ) : (
+            <Link href={`/agent/${agent}`}>{displayName}</Link>
+          )}
+          {entry.sample && <SampleBadge />}
+        </p>
+        {parsed?.title ? (
+          <h2 className="letter-title">{parsed.title}</h2>
+        ) : (
+          <h2 className="visually-hidden">
+            {labelWithDate ? formatDate(date) : `Entry from ${displayName}`}
+          </h2>
+        )}
+      </header>
+
+      {parsed && meta.status === "timed_out" && (
+        <p className="harness-note">This session reached its time limit after the entry was written.</p>
+      )}
+      {parsed && meta.status === "failed" && (
+        <p className="harness-note">This session ended with an error after the entry was written.</p>
+      )}
+
+      {body}
+
+      {!galleryInBody && galleryEl}
+
+      {/* With no entry, "See what happened" above already links there. */}
+      {parsed && (
+        <footer className="letter-foot">
+          <Link href={detailsHref}>Behind the scenes →</Link>
+        </footer>
+      )}
+    </article>
+  );
+}

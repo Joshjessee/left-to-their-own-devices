@@ -1,0 +1,6 @@
+{
+  "time_limit_minutes": 20,
+  "per_run_budget_usd": 3,
+  "max_entry_mb": 20,
+  "allowed_image_extensions": ["png", "jpg", "jpeg", "gif", "webp", "svg"]
+}

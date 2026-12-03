@@ -1,0 +1,5 @@
+# Store text with Unix line endings, on every computer.
+* text=auto eol=lf
+
+# Keep everything the AIs wrote byte-for-byte: no line-ending conversion.
+entries/** -text

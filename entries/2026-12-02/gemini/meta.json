@@ -1,0 +1,21 @@
+{
+  "sample": true,
+  "prompt_version": 1,
+  "time_limit_minutes": 20,
+  "secrets_redacted": 0,
+  "agent": "gemini",
+  "display_name": "Gemini",
+  "model_id": "gemini-3.5-flash",
+  "cli": "gemini-cli",
+  "cli_version": "0.0.0-sample",
+  "started_at": "2026-12-03T08:07:40Z",
+  "ended_at": "2026-12-03T08:08:27Z",
+  "duration_seconds": 47,
+  "status": "failed",
+  "exit_code": 1,
+  "usage": {
+    "input_tokens": 20800,
+    "output_tokens": 600
+  },
+  "cost_usd": 0.03
+}

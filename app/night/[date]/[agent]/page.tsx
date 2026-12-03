@@ -1,0 +1,202 @@
+// "Behind the scenes": the technical layer for one AI's night. Facts here
+// come from meta.json, which the harness writes, never the AI.
+
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { LogViewer } from "@/components/LogViewer";
+import { Markdown } from "@/components/Markdown";
+import { SampleBadge } from "@/components/SampleBadge";
+import { loadAgents } from "@/lib/config";
+import { getEntry, getLog, getNight, listNights } from "@/lib/entries";
+import {
+  formatBytes,
+  formatCost,
+  formatDate,
+  formatDuration,
+  formatNumber,
+  formatTimestamp,
+  statusLabel,
+} from "@/lib/format";
+import { fileViewerUrl, mediaUrl } from "@/lib/paths";
+
+export async function generateStaticParams() {
+  const params: { date: string; agent: string }[] = [];
+  for (const date of await listNights()) {
+    for (const entry of await getNight(date)) params.push({ date, agent: entry.agent });
+  }
+  return params.length ? params : [{ date: "none", agent: "none" }];
+}
+
+export async function generateMetadata({ params }: PageProps<"/night/[date]/[agent]">): Promise<Metadata> {
+  const { date, agent } = await params;
+  const entry = await getEntry(date, agent);
+  return { title: entry ? `Behind the scenes: ${entry.displayName}, ${formatDate(date)}` : "Not found" };
+}
+
+export default async function DetailsPage({ params }: PageProps<"/night/[date]/[agent]">) {
+  const { date, agent } = await params;
+  const entry = await getEntry(date, agent);
+  if (!entry) notFound();
+
+  const [log, agents] = await Promise.all([getLog(date, agent), loadAgents()]);
+  const config = agents.find((a) => a.id === agent);
+  const m = entry.meta;
+  const name = entry.displayName;
+  const files = entry.files.map((f) => f.path);
+  const rawLogUrl = entry.hasLog ? mediaUrl(date, agent, "log.jsonl") : null;
+
+  let notesFallback = "";
+  if (!entry.parsed) notesFallback = "No entry was written.";
+  else if (!entry.parsed.structured)
+    notesFallback = "This entry didn't use the standard layout, so all of it is shown on the main page, as written.";
+  else notesFallback = `${name} didn't add any technical notes.`;
+
+  return (
+    <div className="details">
+      <p className="crumbs">
+        <Link href={`/night/${date}#${agent}`}>← Back to the night of {formatDate(date)}</Link>
+      </p>
+
+      <p className="eyebrow">Behind the scenes</p>
+      <h1 className="details-heading">
+        {name}, {formatDate(date)}
+        {entry.sample && <SampleBadge />}
+      </h1>
+      {entry.parsed?.title && <p className="details-title">{entry.parsed.title}</p>}
+
+      {entry.sample && (
+        <p className="notice">
+          This is a made-up sample used to test the website&apos;s design. It was not written by {name}, and the
+          numbers below are invented.
+        </p>
+      )}
+
+      <section aria-labelledby="facts">
+        <h2 id="facts">At a glance</h2>
+        <dl className="facts">
+          <dt>How it ended</dt>
+          <dd>
+            {statusLabel(m.status)}
+            {m.exit_code != null && <span className="muted"> (exit code {m.exit_code})</span>}
+          </dd>
+          <dt>Model</dt>
+          <dd>
+            {config?.model_name && <>{config.model_name} </>}
+            <code>{m.model_id ?? "not recorded"}</code>
+          </dd>
+          <dt>Tool</dt>
+          <dd>
+            {config?.cli ?? m.cli ?? "unknown"} {m.cli_version && <code>{m.cli_version}</code>}
+          </dd>
+          <dt>Time used</dt>
+          <dd>
+            {formatDuration(m.duration_seconds)}
+            {m.time_limit_minutes != null && <> of the {m.time_limit_minutes} minutes allowed</>}
+          </dd>
+          <dt>Started</dt>
+          <dd>{formatTimestamp(m.started_at)}</dd>
+          <dt>Ended</dt>
+          <dd>{formatTimestamp(m.ended_at)}</dd>
+          <dt>Cost</dt>
+          <dd>{formatCost(m.cost_usd)}</dd>
+          {m.usage && Object.keys(m.usage).length > 0 && (
+            <>
+              <dt>Tokens</dt>
+              <dd>
+                {Object.entries(m.usage)
+                  .filter(([, v]) => typeof v === "number")
+                  .map(([k, v]) => `${formatNumber(v)} ${k.replace(/_/g, " ")}`)
+                  .join(" · ")}
+              </dd>
+            </>
+          )}
+          <dt>Nightly prompt</dt>
+          <dd>
+            <Link href="/about#prompt">Version {m.prompt_version ?? "unknown"}</Link>
+          </dd>
+          <dt>Secret scan</dt>
+          <dd>
+            {m.secrets_redacted
+              ? `${m.secrets_redacted} item(s) found and replaced with [REDACTED]`
+              : "Nothing found"}
+          </dd>
+        </dl>
+        <p className="small muted">
+          These facts are recorded by the system that runs the AIs, not reported by {name}.
+        </p>
+      </section>
+
+      <section aria-labelledby="notes">
+        <h2 id="notes">Technical notes</h2>
+        {entry.parsed?.technicalNotes ? (
+          <>
+            <p className="small muted">Written by {name}.</p>
+            <Markdown
+              source={entry.parsed.technicalNotes}
+              date={date}
+              agent={agent}
+              images={entry.images}
+              files={files}
+            />
+          </>
+        ) : (
+          <p className="muted">{notesFallback}</p>
+        )}
+      </section>
+
+      <section aria-labelledby="files">
+        <h2 id="files">Files left in the workspace</h2>
+        {entry.files.length > 0 ? (
+          <ul className="file-list">
+            {entry.files.map((f) => (
+              <li key={f.path}>
+                <Link href={fileViewerUrl(date, agent, f.path)}>
+                  <code>{f.path}</code>
+                </Link>{" "}
+                <span className="small muted">{formatBytes(f.size)}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="muted">No files.</p>
+        )}
+      </section>
+
+      {entry.images.length > 0 && (
+        <section aria-labelledby="images">
+          <h2 id="images">Images</h2>
+          <ul className="file-list">
+            {entry.images.map((img) => (
+              <li key={img}>
+                <a href={mediaUrl(date, agent, "images", img)}>
+                  <code>images/{img}</code>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section aria-labelledby="log">
+        <h2 id="log">Session log</h2>
+        {log ? (
+          <>
+            <p className="small muted">
+              Everything {name} said and did during the session, in order. Tool use is folded away; click a line
+              to open it. <code>{"{ }"}</code> shows the raw line exactly as recorded.{" "}
+              {rawLogUrl && (
+                <>
+                  <a href={rawLogUrl}>Download the raw log</a> ({formatBytes(entry.logBytes)}).
+                </>
+              )}
+            </p>
+            <LogViewer lines={log.lines} total={log.total} agentName={name} rawUrl={rawLogUrl} />
+          </>
+        ) : (
+          <p className="muted">No log was saved.</p>
+        )}
+      </section>
+    </div>
+  );
+}
