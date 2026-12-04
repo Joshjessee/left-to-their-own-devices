@@ -91,7 +91,9 @@ export default async function DetailsPage({ params }: PageProps<"/night/[date]/[
           </dd>
           <dt>Model</dt>
           <dd>
-            {config?.model_name && <>{config.model_name} </>}
+            {/* The friendly name only when it matches the recorded model, so the
+                page never names a model the run didn't actually use. */}
+            {config?.model_name && m.model_id === config.model_id && <>{config.model_name} </>}
             <code>{m.model_id ?? "not recorded"}</code>
             {helperModels.length > 0 && (
               <span className="small muted">
