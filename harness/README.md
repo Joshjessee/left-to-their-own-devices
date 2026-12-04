@@ -11,13 +11,18 @@ own job on its own fresh cloud machine. The jobs run at the same time, with the
 same time limit, and each job is given only that AI's API key.
 
 1. **Set up** (`cli.ts setup`): pick the night's date (the Phoenix date 12
-   hours before the run starts, so the 1 a.m. run counts as the previous
+   hours before the run starts, so the 1:07 a.m. run counts as the previous
    evening) and refuse to start if that night already has an entry. A run
    started by hand can pick some of the AIs ("Which AIs"), for example to add
-   or re-run one AI for a night the others already have.
+   or re-run one AI for a night the others already have. The one entry a
+   re-run may replace is the record of a run that never got to work
+   (`harness_error`); everything else stays as it happened. The scheduled
+   run doesn't fail on a night that already has entries: it leaves those AIs
+   out, and does nothing if all of them are there.
 2. **Prepare** (`cli.ts prepare`): make a fresh, empty workspace outside the
    repository. Put the AI's own past entries in `./journal/<date>.md`, and
-   restore the files and images from its most recent merged entry. Sample
+   restore the files and images from its most recent merged entry in which
+   it actually worked. Sample
    entries and other AIs' work never go in.
 3. **Build the sealed box** (`sandbox/build.sh`): a Docker container with the
    AI's official CLI at the exact version pinned in `agents/<id>.json`, plus

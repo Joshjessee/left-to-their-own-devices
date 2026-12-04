@@ -2,14 +2,16 @@
 //
 // The workspace starts empty except for that AI's own past work:
 //   ./journal/<date>.md   its own earlier ENTRY.md files (never anyone else's)
-//   everything else       restored from its most recent merged entry
-//                         (files/ goes back to the top, images/ to ./images/)
+//   everything else       restored from its most recent merged entry in which
+//                         it actually worked (files/ goes back to the top,
+//                         images/ to ./images/). A night that never got to work
+//                         holds none of its files, so it's passed over.
 // Sample entries (made-up design tests) are never used.
 
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { copyPlainFile, isPlainDir, isPlainFile, isValidDate, readJson, walk } from "./files.ts";
+import { copyPlainFile, isPlainDir, isPlainFile, isValidDate, neverGotToWork, readJson, walk } from "./files.ts";
 
 /** The night a run belongs to: the local date 12 hours before `now`, so a
  *  run just after midnight (or on the following morning) counts as the
@@ -69,7 +71,7 @@ export function prepareWorkspace(opts: {
   fs.mkdirSync(workspace, { recursive: true });
 
   const nights = pastNights(entriesDir, agent, night);
-  const latest = nights.at(-1) ?? null;
+  const latest = nights.findLast((d) => !neverGotToWork(path.join(entriesDir, d, agent))) ?? null;
 
   // 1. Restore what it left last time.
   let restoredFiles = 0;

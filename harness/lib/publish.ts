@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { formatCost, formatDate, formatDuration, statusLabel } from "../../lib/format.ts";
 import { looksLikeImage } from "./collect.ts";
-import { copyPlainFile, isPlainDir, isPlainFile, readJson, walk, writeJson } from "./files.ts";
+import { copyPlainFile, isPlainDir, isPlainFile, neverGotToWork, readJson, walk, writeJson } from "./files.ts";
 import type { AgentConfig } from "./meta.ts";
 import { redactDir } from "./redact.ts";
 
@@ -19,7 +19,16 @@ export type PublishResult = {
   meta: Record<string, unknown>;
   secondScanHits: number;
   problem: string | null;
+  /** True when this replaced an earlier record of a run that never got to work. */
+  replaced: boolean;
 };
+
+/**
+ * Whether an existing entry folder may be replaced by a re-run: only when it
+ * records a run that never got to work, so there's no AI work in it. Anything
+ * the AI actually did, including crashes and timeouts, stays as it happened.
+ */
+export const isReplaceable = neverGotToWork;
 
 /** Removes anything that isn't part of a normal entry. Returns a reason if the
  *  output can't be trusted at all. */
@@ -70,7 +79,14 @@ export function publishNight(opts: {
 
   for (const agent of opts.agents) {
     const dest = path.join(opts.repoRoot, "entries", opts.night, agent.id);
-    if (fs.existsSync(dest)) throw new Error(`entries/${opts.night}/${agent.id} already exists.`);
+    let replaced = false;
+    let earlierRunUrl: unknown = null;
+    if (fs.existsSync(dest)) {
+      if (!isReplaceable(dest)) throw new Error(`entries/${opts.night}/${agent.id} already exists.`);
+      earlierRunUrl = readJson<{ run_url?: unknown }>(path.join(dest, "meta.json")).run_url ?? null;
+      fs.rmSync(dest, { recursive: true, force: true });
+      replaced = true;
+    }
 
     const src = path.join(opts.artifactsDir, `entry-${agent.id}`);
     let problem: string | null = isPlainDir(src) ? null : "the run stopped before anything could be collected";
@@ -116,8 +132,12 @@ export function publishNight(opts: {
         ...(opts.runUrl ? { run_url: opts.runUrl } : {}),
       };
     }
+    if (replaced) {
+      // Kept on record: this is a second attempt at the night.
+      meta.replaced_earlier_run = typeof earlierRunUrl === "string" ? earlierRunUrl : true;
+    }
     writeJson(path.join(dest, "meta.json"), meta);
-    results.push({ agent, meta, secondScanHits, problem });
+    results.push({ agent, meta, secondScanHits, problem, replaced });
   }
   return results;
 }
@@ -166,6 +186,14 @@ export function pullRequestText(night: string, results: PublishResult[], test: b
   for (const { agent, problem } of results) {
     if (problem) lines.push(`- ${agent.display_name}: nothing could be published (${problem}).`);
   }
+  for (const { agent, replaced } of results) {
+    if (replaced) {
+      lines.push(
+        `- ${agent.display_name}: a second attempt at this night. It replaces the earlier record of a run that never got to work.`,
+      );
+    }
+  }
+  if (results.some((r) => r.problem || r.replaced)) lines.push("");
   lines.push(
     "### Before merging",
     "",

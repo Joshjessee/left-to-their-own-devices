@@ -17,7 +17,7 @@ import {
   type AgentConfig,
 } from "./meta.ts";
 import { nightFor, pastNights, prepareWorkspace } from "./prepare.ts";
-import { publishNight, pullRequestText } from "./publish.ts";
+import { isReplaceable, publishNight, pullRequestText } from "./publish.ts";
 import { redactDir, redactText } from "./redact.ts";
 
 const isWindows = process.platform === "win32";
@@ -165,6 +165,15 @@ test("prepareWorkspace restores the latest files and only this AI's own journal"
   assert.ok(!exists(ws, "log.jsonl") && !exists(ws, "meta.json") && !exists(ws, "ENTRY.md"));
   assert.ok(!fs.readdirSync(path.join(ws, "journal")).some((f) => read(ws, `journal/${f}`).includes("gemini")));
   assert.deepEqual(Object.keys(report.manifest).sort(), ["journal/2026-11-29.md", "journal/2026-11-30.md"]);
+});
+
+test("a night that never got to work doesn't wipe the AI's files", () => {
+  const entries = makeEntries();
+  put(entries, "2026-12-01/claude/meta.json", JSON.stringify({ agent: "claude", status: "harness_error" }));
+  const ws = path.join(tmp(), "workspace");
+  const report = prepareWorkspace({ entriesDir: entries, agent: "claude", night: "2026-12-02", workspace: ws });
+  assert.equal(report.restoredFrom, "2026-11-30", "files come from the last night it actually worked");
+  assert.equal(read(ws, "project/main.py"), "print(1)");
 });
 
 test("prepareWorkspace refuses a folder that isn't empty", () => {
@@ -531,4 +540,22 @@ test("publish refuses to overwrite an existing entry", () => {
   const { repo, artifacts } = repoWithArtifact(true);
   put(repo, "entries/2026-12-04/claude/meta.json", "{}");
   assert.throws(() => publishNight(publishArgs(repo, artifacts)), /already exists/);
+  // Crashes and timeouts are the AI's own night: never replaced.
+  put(repo, "entries/2026-12-04/claude/meta.json", JSON.stringify({ status: "failed" }));
+  assert.throws(() => publishNight(publishArgs(repo, artifacts)), /already exists/);
+});
+
+test("a re-run replaces a run that never got to work, and says so", () => {
+  const { repo, artifacts } = repoWithArtifact(true);
+  const old = path.join(repo, "entries", "2026-12-04", "claude");
+  put(old, "meta.json", JSON.stringify({ status: "harness_error", run_url: "https://example.test/run/1" }));
+  put(old, "stale.txt", "from the first try");
+  assert.ok(isReplaceable(old));
+  const [r] = publishNight(publishArgs(repo, artifacts));
+  assert.equal(r.replaced, true);
+  assert.ok(!exists(old, "stale.txt"), "nothing from the earlier record is left behind");
+  assert.ok(exists(old, "ENTRY.md"));
+  const meta = JSON.parse(read(old, "meta.json"));
+  assert.equal(meta.replaced_earlier_run, "https://example.test/run/1");
+  assert.match(pullRequestText("2026-12-04", [r], false).body, /second attempt at this night/);
 });
