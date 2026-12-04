@@ -1,9 +1,9 @@
 // Command-line entry points used by .github/workflows/nightly.yml.
 //
-//   node harness/cli.ts setup     --agents claude [--night YYYY-MM-DD] [--test]
-//   node harness/cli.ts prepare   --agent claude --night D --workspace W --state S [--test]
-//   node harness/cli.ts collect   --agent claude --workspace W --state S --out O [--test]
-//   node harness/cli.ts publish   --agents claude --night D --artifacts A --state S [--test]
+//   node harness/cli.ts setup     --agents claude,codex,gemini [--night YYYY-MM-DD] [--test]
+//   node harness/cli.ts prepare   --agent ID --night D --workspace W --state S [--test]
+//   node harness/cli.ts collect   --agent ID --workspace W --state S --out O [--test]
+//   node harness/cli.ts publish   --agents claude,codex,gemini --night D --artifacts A --state S [--test]
 //
 // These print counts and short status lines only. They never print what an
 // AI wrote, because GitHub Actions logs on a public repository are public.
@@ -12,8 +12,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { collectWorkspace, copyLog, tailText } from "./lib/collect.ts";
-import { isValidAgentId, isValidDate, readJson, writeJson } from "./lib/files.ts";
-import { buildMeta, summarizeClaudeLog, type AgentConfig } from "./lib/meta.ts";
+import { isValidAgentId, isValidDate, readJson, walk, writeJson } from "./lib/files.ts";
+import { buildMeta, summarizeLog, type AgentConfig } from "./lib/meta.ts";
 import { fillPrompt, nightFor, prepareWorkspace, type JournalManifest } from "./lib/prepare.ts";
 import { publishNight, pullRequestText } from "./lib/publish.ts";
 import { REDACTED, redactDir, redactText } from "./lib/redact.ts";
@@ -39,6 +39,31 @@ const timeLimit = (test: boolean) => (test ? TEST_TIME_LIMIT_MINUTES : config().
 function loadAgent(id: string): AgentConfig {
   if (!isValidAgentId(id)) throw new Error(`Bad agent id: ${id}`);
   return readJson<AgentConfig>(path.join(ROOT, "agents", `${id}.json`));
+}
+
+/**
+ * Codex's session record files, copied out of the box after the run by
+ * run-agent.sh. The AI could have changed them, so they're read with care:
+ * no shortcuts, and size limits. Only numbers are taken from them.
+ */
+function readRollouts(dir: string): string[] {
+  if (!fs.existsSync(dir)) return [];
+  const MAX_FILE = 50 * 1024 * 1024;
+  let budget = 200 * 1024 * 1024;
+  const out: string[] = [];
+  for (const f of walk(dir, { skipGenerated: false, maxEntries: 5000 }).files) {
+    if (!f.rel.endsWith(".jsonl") || f.size > MAX_FILE || f.size > budget) continue;
+    budget -= f.size;
+    out.push(fs.readFileSync(f.abs, "utf8"));
+  }
+  return out;
+}
+
+/** The first line of a small text file, if it looks like a version number. */
+function readVersion(file: string): string | null {
+  if (!fs.existsSync(file) || fs.statSync(file).size > 1000) return null;
+  const m = fs.readFileSync(file, "utf8").match(/\d+\.\d+\.\d+[\w.+-]*/);
+  return m ? m[0] : null;
 }
 
 function setOutput(values: Record<string, string | number>) {
@@ -132,7 +157,9 @@ function collect() {
   });
   const rawLog = path.join(state, "log.jsonl");
   const log = copyLog(rawLog, path.join(out, "log.jsonl"), c.max_log_mb * 1024 * 1024);
-  const summary = summarizeClaudeLog(fs.existsSync(rawLog) ? fs.readFileSync(rawLog, "utf8") : "");
+  const summary = summarizeLog(agent, fs.existsSync(rawLog) ? fs.readFileSync(rawLog, "utf8") : "", {
+    rollouts: readRollouts(path.join(state, "agent-home")),
+  });
 
   // Scrub everything before it can leave this machine.
   const secrets = [process.env.AGENT_SECRET ?? ""];
@@ -154,6 +181,7 @@ function collect() {
     secretsRedacted: scan.total,
     redactedFiles: scan.findings.map((f) => f.file),
     stderrTail,
+    installedCliVersion: readVersion(path.join(state, "cli-version.txt")),
   });
   const metaText = redactText(JSON.stringify(meta, null, 2), secrets).text;
   fs.writeFileSync(path.join(out, "meta.json"), metaText + "\n");

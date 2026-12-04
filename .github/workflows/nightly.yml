@@ -1,14 +1,15 @@
 # Runs the AIs for one night and opens a pull request with what they made.
 #
-# Phase 2: Claude only, started by hand: Actions tab → Nightly → Run workflow.
-# Choose a "test run" to try the whole pipeline for free with a stand-in
-# program instead of the real AI (no API key is used).
+# Started by hand: Actions tab → Nightly → Run workflow. Choose a "test run"
+# to try the whole pipeline for free with a stand-in program instead of the
+# real AIs (no API keys are used).
 #
 # Safety rules this file follows:
 #   - Only started by hand (later also on a schedule). Never by pull requests.
 #   - Every job starts with no permissions and gets only what it needs.
-#   - Only the agent's own job sees its API key, and only in the steps that
-#     run the agent and scrub its output. The publish job sees no keys.
+#   - Each AI runs in its own job, on its own fresh machine, and that job sees
+#     only that AI's API key, only in the steps that run the AI and scrub its
+#     output. The publish job sees no keys.
 #   - The AI runs in a sealed box (harness/sandbox) that sees only a fresh
 #     workspace, never this repository.
 #   - Third-party actions are pinned to exact commits.
@@ -35,6 +36,8 @@ concurrency:
 
 env:
   TEST_FLAG: ${{ inputs.test_run != 'off' && '--test' || '' }}
+  # Must match the list of AIs in the "ai" job's matrix below.
+  AGENTS: claude,codex,gemini
 
 jobs:
   setup:
@@ -62,16 +65,26 @@ jobs:
         id: setup
         env:
           NIGHT: ${{ inputs.night }}
-        run: node harness/cli.ts setup --agents claude --night "$NIGHT" $TEST_FLAG
+        run: node harness/cli.ts setup --agents "$AGENTS" --night "$NIGHT" $TEST_FLAG
 
-  claude:
-    name: Claude
+  # One job per AI, all at the same time, each on its own fresh machine with
+  # the same time limit. "secret" names the one GitHub secret that job gets.
+  ai:
+    name: ${{ matrix.name }}
     needs: setup
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ fromJSON(needs.setup.outputs.job_timeout_minutes) }}
     permissions:
       contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { agent: claude, name: Claude, secret: ANTHROPIC_API_KEY, test_key_prefix: sk-ant-test- }
+          - { agent: codex, name: ChatGPT, secret: OPENAI_API_KEY, test_key_prefix: sk-proj-test- }
+          - { agent: gemini, name: Gemini, secret: GEMINI_API_KEY, test_key_prefix: AIzaTest }
     env:
+      AGENT: ${{ matrix.agent }}
       NIGHT: ${{ needs.setup.outputs.night }}
       LIMIT: ${{ needs.setup.outputs.time_limit_seconds }}
       BUDGET: ${{ needs.setup.outputs.budget_usd }}
@@ -87,51 +100,52 @@ jobs:
       - name: Prepare a fresh workspace
         id: prepare
         run: >-
-          node harness/cli.ts prepare --agent claude --night "$NIGHT"
+          node harness/cli.ts prepare --agent "$AGENT" --night "$NIGHT"
           --workspace "$RUNNER_TEMP/workspace" --state "$RUNNER_TEMP/state" $TEST_FLAG
 
       - name: Build the sealed box
-        run: bash harness/sandbox/build.sh claude
+        run: bash harness/sandbox/build.sh "$AGENT" "$RUNNER_TEMP/state/cli-version.txt"
 
-      - name: Run Claude
+      - name: Run the AI
         if: inputs.test_run == 'off'
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AGENT_KEY: ${{ secrets[matrix.secret] }}
         run: >-
-          bash harness/sandbox/run-agent.sh claude "$RUNNER_TEMP/workspace" "$RUNNER_TEMP/state"
+          bash harness/sandbox/run-agent.sh "$AGENT" "$RUNNER_TEMP/workspace" "$RUNNER_TEMP/state"
           "$LIMIT" "$BUDGET" real
 
       - name: Run the stand-in (test run)
         if: inputs.test_run != 'off'
         env:
           TEST_MODE: ${{ inputs.test_run }}
+          TEST_KEY_PREFIX: ${{ matrix.test_key_prefix }}
         run: |
           case "$TEST_MODE" in normal|timeout|crash) ;; *) echo "::error::Unknown test mode"; exit 1 ;; esac
           # A made-up key, so the scrubbing can be tested. Never a real one.
-          key="sk-ant-test-$(openssl rand -hex 24)"
+          key="${TEST_KEY_PREFIX}$(openssl rand -hex 24)"
           echo "::add-mask::$key"
           printf '%s' "$key" > "$RUNNER_TEMP/test-key"
-          ANTHROPIC_API_KEY="$key" bash harness/sandbox/run-agent.sh claude "$RUNNER_TEMP/workspace" \
+          AGENT_KEY="$key" bash harness/sandbox/run-agent.sh "$AGENT" "$RUNNER_TEMP/workspace" \
             "$RUNNER_TEMP/state" "$LIMIT" "$BUDGET" "test-$TEST_MODE"
 
       - name: Collect and scrub the results
         id: collect
         if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
         env:
-          AGENT_SECRET: ${{ inputs.test_run == 'off' && secrets.ANTHROPIC_API_KEY || '' }}
+          AGENT_SECRET: ${{ inputs.test_run == 'off' && secrets[matrix.secret] || '' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           if [ -f "$RUNNER_TEMP/test-key" ]; then AGENT_SECRET="$(cat "$RUNNER_TEMP/test-key")"; export AGENT_SECRET; fi
-          node harness/cli.ts collect --agent claude --workspace "$RUNNER_TEMP/workspace" \
-            --state "$RUNNER_TEMP/state" --out "$RUNNER_TEMP/out/entry-claude" $TEST_FLAG
+          node harness/cli.ts collect --agent "$AGENT" --workspace "$RUNNER_TEMP/workspace" \
+            --state "$RUNNER_TEMP/state" --out "$RUNNER_TEMP/out/entry-$AGENT" $TEST_FLAG
 
-      # Uploads the folder that holds entry-claude/, so the bundle always
-      # unpacks to artifacts/entry-claude/ (see "Download the results").
+      # Uploads the folder that holds entry-<agent>/, so the bundle always
+      # unpacks to artifacts/entry-<agent>/ (see "Download the results").
       - name: Upload the scrubbed results
         if: ${{ !cancelled() && steps.collect.outcome == 'success' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: entry-claude
+          name: entry-${{ matrix.agent }}
           path: ${{ runner.temp }}/out
           include-hidden-files: true
           if-no-files-found: error
@@ -139,7 +153,7 @@ jobs:
 
   publish:
     name: Open the pull request
-    needs: [setup, claude]
+    needs: [setup, ai]
     if: ${{ !cancelled() && needs.setup.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -170,7 +184,7 @@ jobs:
 
       - name: Check again and place the entries
         run: >-
-          node harness/cli.ts publish --agents claude --night "$NIGHT"
+          node harness/cli.ts publish --agents "$AGENTS" --night "$NIGHT"
           --artifacts "$RUNNER_TEMP/artifacts" --state "$RUNNER_TEMP/pr" $TEST_FLAG
 
       - name: Open the pull request

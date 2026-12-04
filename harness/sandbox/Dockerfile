@@ -21,6 +21,14 @@ ARG CLI_PACKAGE
 ARG CLI_VERSION
 RUN npm install -g --no-fund --no-audit "${CLI_PACKAGE}@${CLI_VERSION}"
 
+# The CLI's settings for unattended runs (no update checks, no usage
+# statistics), from homes/<agent-id>/ if there are any.
+ARG AGENT_ID
+COPY homes/ /opt/homes/
+RUN if [ -d "/opt/homes/${AGENT_ID}" ]; then \
+      cp -a "/opt/homes/${AGENT_ID}/." /home/node/ && chown -R node:node /home/node; \
+    fi
+
 # A stand-in AI, used only for free test runs of the harness.
 COPY fake-agent.mjs /opt/harness/fake-agent.mjs
 

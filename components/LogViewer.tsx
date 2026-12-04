@@ -28,6 +28,15 @@ function Event({ ev, agentName }: { ev: LogEvent; agentName: string }) {
     case "start":
     case "end":
       return <p className="log-marker">{ev.text}</p>;
+    case "prompt":
+      return (
+        <details className="log-fold log-prompt">
+          <summary>The nightly prompt</summary>
+          <pre>
+            <Clipped text={ev.text} />
+          </pre>
+        </details>
+      );
     case "say":
       return (
         <div className="log-say">
@@ -88,6 +97,9 @@ export function LogViewer({
   agentName: string;
   rawUrl: string | null;
 }) {
+  // Raw lines shown; can be more than lines.length when streamed pieces were joined.
+  const lastLine = lines.at(-1);
+  const shown = lastLine ? (lastLine.last ?? lastLine.n) : 0;
   return (
     <div className="log">
       {lines.map((line) => (
@@ -98,16 +110,18 @@ export function LogViewer({
             ))}
           </div>
           <details className="log-raw">
-            <summary aria-label={`Raw JSON for line ${line.n}`}>{"{ }"}</summary>
+            <summary aria-label={line.last ? `Raw JSON for lines ${line.n} to ${line.last}` : `Raw JSON for line ${line.n}`}>
+              {"{ }"}
+            </summary>
             <pre>
               <Clipped text={line.raw} max={MAX_RAW} />
             </pre>
           </details>
         </div>
       ))}
-      {total > lines.length && (
+      {total > shown && (
         <p className="harness-note">
-          Showing the first {lines.length} of {total} lines.{" "}
+          Showing the first {shown} of {total} lines.{" "}
           {rawUrl && <a href={rawUrl}>The full raw log</a>} has everything.
         </p>
       )}

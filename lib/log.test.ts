@@ -45,6 +45,51 @@ test("Codex: a command becomes a tool call plus its output", () => {
   assert.equal(ev[1].kind === "tool_result" && ev[1].isError, true);
 });
 
+test("Codex: plans, helper tools and unknown steps are shown", () => {
+  const plan = { type: "todo_list", items: [{ text: "Sketch", completed: true }, { text: "Build", completed: false }] };
+  const [started] = parseLogLine(JSON.stringify({ type: "item.started", item: plan }));
+  assert.deepEqual(started, { kind: "tool", name: "plan", summary: "1 of 2 steps done", detail: "[x] Sketch\n[ ] Build" });
+  // Other items show only once, when completed.
+  assert.deepEqual(parseLogLine(JSON.stringify({ type: "item.started", item: { type: "agent_message", text: "x" } })), []);
+
+  const mcp = parseLogLine(
+    JSON.stringify({
+      type: "item.completed",
+      item: { type: "mcp_tool_call", server: "docs", tool: "search", arguments: { query: "svg" }, error: { message: "nope" } },
+    }),
+  );
+  assert.deepEqual(mcp, [
+    { kind: "tool", name: "docs / search", summary: "svg", detail: '{\n  "query": "svg"\n}' },
+    { kind: "tool_result", text: "nope", isError: true },
+  ]);
+
+  const [odd] = parseLogLine(JSON.stringify({ type: "item.completed", item: { type: "brand_new_thing" } }));
+  assert.deepEqual(odd, { kind: "other", text: "Codex step: brand_new_thing" });
+});
+
+test("Gemini: the prompt is labelled and streamed pieces become one message", () => {
+  const piece = (content: string) => JSON.stringify({ type: "message", role: "assistant", content, delta: true });
+  const text = [
+    JSON.stringify({ type: "message", role: "user", content: "Tonight is yours." }),
+    piece("I'll make "),
+    piece("a small "),
+    piece("garden."),
+    JSON.stringify({ type: "tool_use", tool_name: "write_file", tool_id: "t1", parameters: { file_path: "a.txt" } }),
+    piece("Done."),
+  ].join("\n");
+  const { lines, total } = parseLog(text);
+  assert.equal(total, 6);
+  assert.deepEqual(lines[0].events, [{ kind: "prompt", text: "Tonight is yours." }]);
+  assert.deepEqual(lines[1].events, [{ kind: "say", text: "I'll make a small garden." }]);
+  assert.equal(lines[1].n, 2);
+  assert.equal(lines[1].last, 4);
+  assert.equal(lines[1].raw.split("\n").length, 3);
+  assert.equal(lines[2].events[0].kind, "tool");
+  // A tool call ends the reply; the next piece starts a new message.
+  assert.deepEqual(lines[3].events, [{ kind: "say", text: "Done." }]);
+  assert.equal(lines[3].last, undefined);
+});
+
 test("unknown and broken lines are kept, never dropped", () => {
   const { lines, total } = parseLog('{"type":"mystery"}\nnot json at all\n\n');
   assert.equal(total, 2);
