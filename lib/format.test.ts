@@ -23,7 +23,7 @@ test("durations, costs, numbers, timestamps", () => {
   assert.equal(formatDuration(61), "1 minute 1 second");
   assert.equal(formatCost(1.42), "$1.42");
   assert.equal(formatCost(0.004), "less than 1 cent");
-  assert.equal(formatCost(undefined), "not reported");
+  assert.equal(formatCost(undefined), "unknown");
   assert.equal(formatNumber(412330), "412,330");
   assert.equal(formatTimestamp("2026-12-03T08:07:41Z"), "08:07 UTC on December 3, 2026");
 });

@@ -122,6 +122,13 @@ export function publishNight(opts: {
   return results;
 }
 
+/** Says where a cost came from, or why there isn't one. */
+function costNote(meta: Record<string, unknown>): string {
+  if (meta.cost_source === "estimated") return " (estimated)";
+  if (meta.cost_usd == null && Array.isArray(meta.unpriced_models) && meta.unpriced_models.length) return " (no price on file)";
+  return "";
+}
+
 /** Pull request title and description. Only harness facts go here, never the
  *  AI's own words (so nothing an AI writes can ping people on GitHub). */
 export function pullRequestText(night: string, results: PublishResult[], test: boolean, runUrl?: string) {
@@ -134,7 +141,7 @@ export function pullRequestText(night: string, results: PublishResult[], test: b
       meta.wrote_entry ? "Yes" : "No"
     } | ${formatDuration(meta.duration_seconds as number | undefined)}${limit} | ${formatCost(
       meta.cost_usd as number | null | undefined,
-    )} | ${secrets ? `⚠️ ${secrets} found and replaced` : "Nothing found"} |`;
+    )}${costNote(meta)} | ${secrets ? `⚠️ ${secrets} found and replaced` : "Nothing found"} |`;
   });
 
   const anySecrets = results.some(({ meta }) => Number(meta.secrets_redacted ?? 0) > 0);
