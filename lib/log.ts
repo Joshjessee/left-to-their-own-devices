@@ -2,13 +2,14 @@
 // for the "Behind the scenes" log viewer. Every line keeps its raw text, so
 // the viewer can always show exactly what the tool recorded.
 //
-// Each company's tool writes a different format. The Claude Code shapes are
-// well known; the Codex and Gemini shapes are best guesses until Phase 3,
-// when real logs arrive. Anything unrecognized still shows up, as "other",
-// with its raw JSON.
+// Each company's tool writes a different format: Claude Code's and Gemini
+// CLI's "stream-json", and Codex CLI's "exec --json". The shapes follow each
+// tool's source code at the version the harness pins. Anything unrecognized
+// still shows up, as "other", with its raw JSON.
 
 export type LogEvent =
   | { kind: "start"; text: string }
+  | { kind: "prompt"; text: string }
   | { kind: "say"; text: string }
   | { kind: "think"; text: string }
   | { kind: "tool"; name: string; summary: string; detail: string }
@@ -17,7 +18,8 @@ export type LogEvent =
   | { kind: "end"; text: string }
   | { kind: "other"; text: string };
 
-export type LogLine = { n: number; raw: string; events: LogEvent[] };
+/** One shown line. `last` is set when several raw lines were joined into one (n to last). */
+export type LogLine = { n: number; last?: number; raw: string; events: LogEvent[] };
 
 type Json = Record<string, unknown>;
 
@@ -101,7 +103,7 @@ function claude(o: Json): LogEvent[] | null {
   return null;
 }
 
-// ---- Codex CLI (exec --json) — verify against real logs in Phase 3 ----
+// ---- Codex CLI (exec --json) ----
 function codex(o: Json): LogEvent[] | null {
   const t = str(o.type) ?? "";
   if (t === "thread.started") return [{ kind: "start", text: "Session started" }];
@@ -111,8 +113,12 @@ function codex(o: Json): LogEvent[] | null {
     return [{ kind: "error", text: err ?? "Error" }];
   }
   if (t.startsWith("item.") && isObj(o.item)) {
-    if (t !== "item.completed") return []; // started/updated duplicates the completed item
     const it = o.item;
+    // "started" and "updated" repeat what "completed" says, so only the
+    // completed item is shown. The exception is a plan (todo_list): its
+    // "completed" comes only when the session ends on its own, so the first
+    // version is shown too, in case the time limit stops the session.
+    if (t !== "item.completed" && !(t === "item.started" && it.type === "todo_list")) return [];
     switch (it.type) {
       case "agent_message":
         return [{ kind: "say", text: str(it.text) ?? "" }];
@@ -134,23 +140,59 @@ function codex(o: Json): LogEvent[] | null {
       }
       case "web_search":
         return [{ kind: "tool", name: "web search", summary: oneLine(str(it.query) ?? ""), detail: pretty(it) }];
+      case "mcp_tool_call": {
+        const name = [str(it.server), str(it.tool)].filter(Boolean).join(" / ") || "tool";
+        const out: LogEvent[] = [{ kind: "tool", name, summary: toolSummary(it.arguments), detail: pretty(it.arguments) }];
+        const err = isObj(it.error) ? str(it.error.message) : null;
+        if (err) out.push({ kind: "tool_result", text: err, isError: true });
+        else if (it.result != null) {
+          const text = isObj(it.result) && "content" in it.result ? contentText(it.result.content) : pretty(it.result);
+          out.push({ kind: "tool_result", text, isError: false });
+        }
+        return out;
+      }
+      case "collab_tool_call":
+        // Codex handing work to (or checking on) helper agents of its own.
+        return [
+          {
+            kind: "tool",
+            name: `helper agents${str(it.tool) ? ` (${it.tool})` : ""}`,
+            summary: oneLine(str(it.prompt) ?? ""),
+            detail: pretty(it),
+          },
+        ];
+      case "todo_list": {
+        const items = Array.isArray(it.items) ? it.items.filter(isObj) : [];
+        const done = items.filter((x) => x.completed === true).length;
+        return [
+          {
+            kind: "tool",
+            name: "plan",
+            summary: `${done} of ${items.length} steps done`,
+            detail: items.map((x) => `${x.completed === true ? "[x]" : "[ ]"} ${str(x.text) ?? ""}`).join("\n"),
+          },
+        ];
+      }
       case "error":
         return [{ kind: "error", text: str(it.message) ?? "Error" }];
       default:
-        return null;
+        return [{ kind: "other", text: `Codex step: ${str(it.type) ?? "unknown"}` }];
     }
   }
   if (t === "turn.started") return [];
   return null;
 }
 
-// ---- Gemini CLI (--output-format stream-json) — verify in Phase 3 ----
+// ---- Gemini CLI (--output-format stream-json) ----
+// Replies arrive in small pieces ("delta": true); parseLog joins them.
 function gemini(o: Json): LogEvent[] | null {
   switch (o.type) {
     case "init":
       return [{ kind: "start", text: `Session started${str(o.model) ? ` (model: ${o.model})` : ""}` }];
     case "message":
       if (o.role === "assistant") return [{ kind: "say", text: contentText(o.content) }];
+      // Gemini CLI repeats the prompt it was given at the top of its log.
+      if (o.role === "user") return [{ kind: "prompt", text: contentText(o.content) }];
       return [{ kind: "other", text: `Message from ${str(o.role) ?? "unknown"}` }];
     case "tool_use":
       return [
@@ -177,19 +219,56 @@ function gemini(o: Json): LogEvent[] | null {
   }
 }
 
-export function parseLogLine(raw: string): LogEvent[] {
+function parseOne(raw: string): { events: LogEvent[]; piece: boolean } {
   let o: unknown;
   try {
     o = JSON.parse(raw);
   } catch {
-    return [{ kind: "other", text: "A line that isn't valid JSON (shown raw)" }];
+    return { events: [{ kind: "other", text: "A line that isn't valid JSON (shown raw)" }], piece: false };
   }
-  if (!isObj(o)) return [{ kind: "other", text: "Unrecognized log line" }];
-  return claude(o) ?? codex(o) ?? gemini(o) ?? [{ kind: "other", text: `Event: ${str(o.type) ?? "unknown"}` }];
+  if (!isObj(o)) return { events: [{ kind: "other", text: "Unrecognized log line" }], piece: false };
+  const events = claude(o) ?? codex(o) ?? gemini(o) ?? [{ kind: "other", text: `Event: ${str(o.type) ?? "unknown"}` }];
+  // A piece of a reply that Gemini CLI streams a few words at a time.
+  const piece = o.type === "message" && o.role === "assistant" && o.delta === true;
+  return { events, piece };
 }
 
+export function parseLogLine(raw: string): LogEvent[] {
+  return parseOne(raw).events;
+}
+
+/**
+ * The first `maxLines` lines of a log, ready to show. Consecutive pieces of
+ * one streamed reply are joined into a single message (and a single raw view).
+ * Lines with nothing to show on their own (such as "a step started") are kept
+ * in the raw view of the line after them. `total` counts raw lines.
+ */
 export function parseLog(text: string, maxLines = 3000): { lines: LogLine[]; total: number } {
   const all = text.replace(/\r\n?/g, "\n").split("\n").filter((l) => l.trim() !== "");
-  const lines = all.slice(0, maxLines).map((raw, i) => ({ n: i + 1, raw, events: parseLogLine(raw) }));
+  const shown = all.slice(0, maxLines);
+  const lines: LogLine[] = [];
+  let reply: { line: LogLine; say: { kind: "say"; text: string } } | null = null;
+  let held: { n: number; raw: string } | null = null; // silent lines waiting for the next line
+  for (const [i, raw] of shown.entries()) {
+    const { events, piece } = parseOne(raw);
+    if (events.length === 0 && i < shown.length - 1) {
+      held = held ? { n: held.n, raw: held.raw + "\n" + raw } : { n: i + 1, raw };
+      continue;
+    }
+    const first = events[0];
+    const say = piece && events.length === 1 && first?.kind === "say" ? first : null;
+    if (say && reply && !held) {
+      reply.say.text += say.text;
+      reply.line.raw += "\n" + raw;
+      reply.line.last = i + 1;
+      continue;
+    }
+    const line: LogLine = held
+      ? { n: held.n, last: i + 1, raw: held.raw + "\n" + raw, events }
+      : { n: i + 1, raw, events };
+    held = null;
+    lines.push(line);
+    reply = say ? { line, say } : null;
+  }
   return { lines, total: all.length };
 }

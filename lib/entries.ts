@@ -43,6 +43,8 @@ export type Meta = {
   cost_usd?: number | null;
   /** "cli": the AI's own tool reported it. "estimated": added up by the harness. */
   cost_source?: "cli" | "estimated" | null;
+  /** Models that used tokens but have no list price in agents/<id>.json, so no cost could be worked out. */
+  unpriced_models?: string[];
   secrets_redacted?: number;
   /** Other models the tool called behind the scenes (for example, for helpers). */
   models_used?: string[];

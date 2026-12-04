@@ -1,0 +1,16 @@
+# Codex CLI settings inside the sealed box (copied to /home/node/.codex/).
+# Checked against Codex 0.173.0. The run command (run-agent.sh) adds the
+# rest: the model, JSON output, and no approval prompts.
+
+# Don't check for or announce new versions; the harness pins the version.
+check_for_update_on_startup = false
+
+# Live web search, so every AI can use the internet the same way.
+web_search = "live"
+
+# Don't send usage metrics or offer feedback uploads.
+[analytics]
+enabled = false
+
+[feedback]
+enabled = false

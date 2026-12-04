@@ -46,7 +46,7 @@ export function formatDuration(seconds: number | null | undefined): string {
 }
 
 export function formatCost(usd: number | null | undefined): string {
-  if (usd == null || !Number.isFinite(usd)) return "not reported";
+  if (usd == null || !Number.isFinite(usd)) return "unknown";
   if (usd > 0 && usd < 0.01) return "less than 1 cent";
   return `$${usd.toFixed(2)}`;
 }

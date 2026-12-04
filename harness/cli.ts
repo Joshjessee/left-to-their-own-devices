@@ -1,9 +1,9 @@
 // Command-line entry points used by .github/workflows/nightly.yml.
 //
-//   node harness/cli.ts setup     --agents claude [--night YYYY-MM-DD] [--test]
-//   node harness/cli.ts prepare   --agent claude --night D --workspace W --state S [--test]
-//   node harness/cli.ts collect   --agent claude --workspace W --state S --out O [--test]
-//   node harness/cli.ts publish   --agents claude --night D --artifacts A --state S [--test]
+//   node harness/cli.ts setup     --agents claude,codex,gemini [--only codex,...] [--night YYYY-MM-DD] [--test]
+//   node harness/cli.ts prepare   --agent ID --night D --workspace W --state S [--test]
+//   node harness/cli.ts collect   --agent ID --workspace W --state S --out O [--test]
+//   node harness/cli.ts publish   --agents claude,codex,gemini --night D --artifacts A --state S [--test]
 //
 // These print counts and short status lines only. They never print what an
 // AI wrote, because GitHub Actions logs on a public repository are public.
@@ -12,8 +12,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { collectWorkspace, copyLog, tailText } from "./lib/collect.ts";
-import { isValidAgentId, isValidDate, readJson, writeJson } from "./lib/files.ts";
-import { buildMeta, summarizeClaudeLog, type AgentConfig } from "./lib/meta.ts";
+import { isValidAgentId, isValidDate, readJson, walk, writeJson } from "./lib/files.ts";
+import { buildMeta, summarizeLog, type AgentConfig } from "./lib/meta.ts";
 import { fillPrompt, nightFor, prepareWorkspace, type JournalManifest } from "./lib/prepare.ts";
 import { publishNight, pullRequestText } from "./lib/publish.ts";
 import { REDACTED, redactDir, redactText } from "./lib/redact.ts";
@@ -41,6 +41,31 @@ function loadAgent(id: string): AgentConfig {
   return readJson<AgentConfig>(path.join(ROOT, "agents", `${id}.json`));
 }
 
+/**
+ * Codex's session record files, copied out of the box after the run by
+ * run-agent.sh. The AI could have changed them, so they're read with care:
+ * no shortcuts, and size limits. Only numbers are taken from them.
+ */
+function readRollouts(dir: string): string[] {
+  if (!fs.existsSync(dir)) return [];
+  const MAX_FILE = 50 * 1024 * 1024;
+  let budget = 200 * 1024 * 1024;
+  const out: string[] = [];
+  for (const f of walk(dir, { skipGenerated: false, maxEntries: 5000 }).files) {
+    if (!f.rel.endsWith(".jsonl") || f.size > MAX_FILE || f.size > budget) continue;
+    budget -= f.size;
+    out.push(fs.readFileSync(f.abs, "utf8"));
+  }
+  return out;
+}
+
+/** The first line of a small text file, if it looks like a version number. */
+function readVersion(file: string): string | null {
+  if (!fs.existsSync(file) || fs.statSync(file).size > 1000) return null;
+  const m = fs.readFileSync(file, "utf8").match(/\d+\.\d+\.\d+[\w.+-]*/);
+  return m ? m[0] : null;
+}
+
 function setOutput(values: Record<string, string | number>) {
   const lines = Object.entries(values).map(([k, v]) => `${k}=${v}`);
   for (const l of lines) console.log(l);
@@ -52,6 +77,7 @@ const { positionals, values } = parseArgs({
   options: {
     agent: { type: "string" },
     agents: { type: "string" },
+    only: { type: "string" },
     night: { type: "string" },
     workspace: { type: "string" },
     state: { type: "string" },
@@ -67,21 +93,50 @@ const need = (name: keyof typeof values): string => {
   return v;
 };
 
+/**
+ * Which AIs run tonight: all of `--agents`, or only those named in `--only`
+ * (used to add or re-run one AI for a night). Kept in the order of --agents.
+ */
+function pickAgents(): AgentConfig[] {
+  const all = need("agents").split(",").map((s) => s.trim());
+  const only = (values.only ?? "")
+    .split(",")
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+  for (const id of only) {
+    if (!all.includes(id)) throw new Error(`Unknown AI "${id}". Choose from: ${all.join(", ")}.`);
+  }
+  const ids = only.length ? all.filter((id) => only.includes(id)) : all;
+  return ids.map(loadAgent);
+}
+
 function setup() {
   const c = config();
-  const agents = need("agents").split(",").map(loadAgent);
+  const agents = pickAgents();
   const night = values.night?.trim() || nightFor(new Date(), c.timezone);
   if (!isValidDate(night)) throw new Error(`Not a valid date: ${night}`);
   for (const a of agents) {
     if (fs.existsSync(path.join(ROOT, "entries", night, a.id))) {
       throw new Error(
-        `entries/${night}/${a.id} already exists. Choose a different night date when starting the run.`,
+        `entries/${night}/${a.id} already exists. Choose a different night, or leave that AI out of "Which AIs".`,
       );
     }
   }
+  // One job per AI. Each job is given only the one secret named here.
+  const matrix = {
+    include: agents.map((a) => {
+      const secret = a.secret_name ?? "";
+      const prefix = a.test_key_prefix ?? "";
+      if (!/^[A-Z][A-Z0-9_]*$/.test(secret)) throw new Error(`agents/${a.id}.json needs secret_name`);
+      if (!/^[A-Za-z0-9_-]+$/.test(prefix)) throw new Error(`agents/${a.id}.json needs test_key_prefix`);
+      return { agent: a.id, name: a.display_name, secret, test_key_prefix: prefix };
+    }),
+  };
   const limit = timeLimit(test);
   setOutput({
     night,
+    agents: agents.map((a) => a.id).join(","),
+    matrix: JSON.stringify(matrix),
     time_limit_minutes: limit,
     time_limit_seconds: limit * 60,
     budget_usd: c.per_run_budget_usd,
@@ -132,12 +187,20 @@ function collect() {
   });
   const rawLog = path.join(state, "log.jsonl");
   const log = copyLog(rawLog, path.join(out, "log.jsonl"), c.max_log_mb * 1024 * 1024);
-  const summary = summarizeClaudeLog(fs.existsSync(rawLog) ? fs.readFileSync(rawLog, "utf8") : "");
+  const summary = summarizeLog(agent, fs.existsSync(rawLog) ? fs.readFileSync(rawLog, "utf8") : "", {
+    rollouts: readRollouts(path.join(state, "agent-home")),
+  });
 
   // Scrub everything before it can leave this machine.
   const secrets = [process.env.AGENT_SECRET ?? ""];
   const scan = redactDir(out, secrets);
-  const stderrTail = redactText(tailText(path.join(state, "stderr.txt"), 4000), secrets).text;
+  // The error output goes into meta.json, so what's found there counts too.
+  const stderr = redactText(tailText(path.join(state, "stderr.txt"), 4000), secrets);
+  const stderrTail = stderr.text;
+  if (stderr.count > 0) {
+    scan.total += stderr.count;
+    scan.findings.push({ file: "meta.json (stderr_tail)", count: stderr.count, action: "replaced" });
+  }
 
   const meta = buildMeta({
     agent,
@@ -154,6 +217,7 @@ function collect() {
     secretsRedacted: scan.total,
     redactedFiles: scan.findings.map((f) => f.file),
     stderrTail,
+    installedCliVersion: readVersion(path.join(state, "cli-version.txt")),
   });
   const metaText = redactText(JSON.stringify(meta, null, 2), secrets).text;
   fs.writeFileSync(path.join(out, "meta.json"), metaText + "\n");

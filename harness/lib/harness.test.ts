@@ -6,7 +6,16 @@ import os from "node:os";
 import path from "node:path";
 import { collectWorkspace, copyLog } from "./collect.ts";
 import { nameProblem, walk } from "./files.ts";
-import { buildMeta, decideStatus, estimateCost, summarizeClaudeLog, type AgentConfig } from "./meta.ts";
+import {
+  buildMeta,
+  decideStatus,
+  estimateCost,
+  priceFor,
+  summarizeClaudeLog,
+  summarizeLog,
+  unpricedModels,
+  type AgentConfig,
+} from "./meta.ts";
 import { nightFor, pastNights, prepareWorkspace } from "./prepare.ts";
 import { publishNight, pullRequestText } from "./publish.ts";
 import { redactDir, redactText } from "./redact.ts";
@@ -329,6 +338,131 @@ test("buildMeta marks test runs as samples", () => {
   assert.equal(meta.sample, true);
   assert.equal(meta.test_run, true);
   assert.equal(meta.secrets_redacted, 3);
+});
+
+// ---------- Codex and Gemini logs ----------
+
+const codex: AgentConfig = {
+  id: "codex",
+  display_name: "ChatGPT",
+  cli: "Codex CLI",
+  cli_version: "0.173.0",
+  model_id: "gpt-6.2-sol",
+  pricing_usd_per_million_tokens: { "gpt-6.2-sol": { input: 2, output: 10, cache_read: 0.1, cache_write: 2.5 } },
+};
+const gemini: AgentConfig = {
+  id: "gemini",
+  display_name: "Gemini",
+  cli: "Gemini CLI",
+  cli_version: "0.72.0",
+  model_id: "gemini-3.8-flash",
+  pricing_usd_per_million_tokens: {
+    "gemini-3.8-flash": [
+      { input: 0.75, output: 3.75, cache_read: 0.075 },
+      { from: "2027-01-01", input: 1.5, output: 7.5, cache_read: 0.15 },
+    ],
+  },
+};
+const codexLog = [
+  line({ type: "thread.started", thread_id: "t1" }),
+  line({ type: "turn.started" }),
+  line({ type: "item.completed", item: { id: "i1", type: "agent_message", text: "Hello" } }),
+  line({ type: "item.completed", item: { id: "i2", type: "web_search", query: "tides" } }),
+];
+const codexRollout = [
+  line({ timestamp: "t", type: "session_meta", payload: { id: "t1", cli_version: "0.173.0", cwd: "/workspace" } }),
+  line({ timestamp: "t", type: "turn_context", payload: { cwd: "/workspace", approval_policy: "never", model: "gpt-6.2-sol" } }),
+  line({ timestamp: "t", type: "event_msg", payload: { type: "token_count", info: { total_token_usage: { input_tokens: 400_000, cached_input_tokens: 300_000, output_tokens: 10_000, reasoning_output_tokens: 4000, total_tokens: 410_000 } } } }),
+  line({ timestamp: "t", type: "event_msg", payload: { type: "token_count", info: { total_token_usage: { input_tokens: 1_000_000, cached_input_tokens: 800_000, cache_write_input_tokens: 100_000, output_tokens: 50_000, reasoning_output_tokens: 20_000, total_tokens: 1_050_000 } } } }),
+].join("\n");
+
+test("Codex: a run that finished reports its tokens in the log", () => {
+  const s = summarizeLog(codex, [...codexLog, line({ type: "turn.completed", usage: { input_tokens: 1000, cached_input_tokens: 600, output_tokens: 100, reasoning_output_tokens: 40 } })].join("\n"), {
+    rollouts: [codexRollout],
+  });
+  assert.equal(s.result?.subtype, "success");
+  assert.equal(s.result?.webSearches, 1);
+  assert.equal(s.assistantMessages, 2);
+  assert.equal(s.modelId, "gpt-6.2-sol");
+  assert.equal(s.cliVersion, "0.173.0");
+  // input excludes the cached part, which is priced separately
+  assert.deepEqual(s.result?.tokens, { input: 400, output: 100, cacheRead: 600, cacheWrite: 0, cacheWrite5m: 0, cacheWrite1h: 0 });
+});
+
+test("Codex: a run the time limit stopped gets its tokens from the session record", () => {
+  const s = summarizeLog(codex, codexLog.join("\n"), { rollouts: [codexRollout, "not json\n{\"broken\":"] });
+  assert.equal(s.result, null);
+  // the largest running total wins: 100k fresh input, 800k cached, 100k cache writes, 50k output
+  assert.deepEqual(s.messageTokens["gpt-6.2-sol"], { input: 100_000, output: 50_000, cacheRead: 800_000, cacheWrite: 100_000, cacheWrite5m: 0, cacheWrite1h: 0 });
+  assert.equal(estimateCost(s.messageTokens, codex.pricing_usd_per_million_tokens, "2026-12-04"), 1.03);
+  const meta = buildMeta({
+    agent: codex, promptVersion: 1, timeLimitMinutes: 20, startedAt: "2026-12-04T08:07:00Z", endedAt: "2026-12-04T08:28:00Z",
+    exitCode: 124, test: false, summary: s, collect: emptyCollect, logTruncated: false, secretsRedacted: 0, redactedFiles: [], stderrTail: "",
+  });
+  assert.equal(meta.status, "timed_out");
+  assert.equal(meta.cost_usd, 1.03);
+  assert.equal(meta.cost_source, "estimated");
+  assert.equal(meta.model_id, "gpt-6.2-sol");
+});
+
+test("Codex: with no session record the model stays unrecorded, never guessed", () => {
+  const s = summarizeLog(codex, codexLog.join("\n"));
+  assert.equal(s.modelId, null);
+  assert.deepEqual(s.messageTokens, {});
+});
+
+const geminiLog = [
+  line({ type: "init", timestamp: "t", session_id: "s", model: "gemini-3.8-flash" }),
+  line({ type: "message", timestamp: "t", role: "user", content: "the prompt" }),
+  line({ type: "message", timestamp: "t", role: "assistant", content: "Hel", delta: true }),
+  line({ type: "message", timestamp: "t", role: "assistant", content: "lo", delta: true }),
+  line({ type: "tool_use", timestamp: "t", tool_name: "google_web_search", tool_id: "1", parameters: { query: "x" } }),
+  line({
+    type: "result",
+    timestamp: "t",
+    status: "success",
+    stats: {
+      total_tokens: 1_330_000, input_tokens: 1_100_000, output_tokens: 100_000, cached: 600_000, input: 500_000, duration_ms: 1, tool_calls: 1,
+      models: {
+        "gemini-3.8-flash": { total_tokens: 1_300_000, input_tokens: 1_000_000, output_tokens: 100_000, cached: 600_000, input: 400_000 },
+        "gemini-3.5-flash-lite": { total_tokens: 30_000, input_tokens: 100_000, output_tokens: 0, cached: 0, input: 100_000 },
+      },
+    },
+  }),
+].join("\n");
+
+test("Gemini: tokens per model, with thinking counted as output", () => {
+  const s = summarizeLog(gemini, geminiLog);
+  assert.equal(s.modelId, "gemini-3.8-flash");
+  assert.deepEqual(s.modelsUsed, ["gemini-3.5-flash-lite", "gemini-3.8-flash"]);
+  assert.equal(s.result?.subtype, "success");
+  assert.equal(s.result?.webSearches, 1);
+  // total 1.3M minus 1.0M prompt = 300k output (100k reply + 200k thinking)
+  assert.deepEqual(s.messageTokens["gemini-3.8-flash"], { input: 400_000, output: 300_000, cacheRead: 600_000, cacheWrite: 0, cacheWrite5m: 0, cacheWrite1h: 0 });
+});
+
+test("Gemini: prices change on the date given, and unknown models are named, not guessed", () => {
+  const only = (s: ReturnType<typeof summarizeLog>) => ({ "gemini-3.8-flash": s.messageTokens["gemini-3.8-flash"] });
+  const s = summarizeLog(gemini, geminiLog);
+  // 0.4M × 0.75 + 0.3M × 3.75 + 0.6M × 0.075 = 1.47; doubled from January
+  assert.equal(estimateCost(only(s), gemini.pricing_usd_per_million_tokens, "2026-12-31"), 1.47);
+  assert.equal(estimateCost(only(s), gemini.pricing_usd_per_million_tokens, "2027-01-01"), 2.94);
+  assert.equal(priceFor(gemini.pricing_usd_per_million_tokens, "gemini-3.8-flash", "2027-03-01")?.input, 1.5);
+  assert.equal(estimateCost(s.messageTokens, gemini.pricing_usd_per_million_tokens, "2026-12-31"), null);
+  assert.deepEqual(unpricedModels(s.messageTokens, gemini.pricing_usd_per_million_tokens, "2026-12-31"), ["gemini-3.5-flash-lite"]);
+  const meta = buildMeta({
+    agent: gemini, promptVersion: 1, timeLimitMinutes: 20, startedAt: "2026-12-04T08:07:00Z", endedAt: "2026-12-04T08:10:00Z",
+    exitCode: 0, test: false, summary: s, collect: emptyCollect, logTruncated: false, secretsRedacted: 0, redactedFiles: [], stderrTail: "",
+    installedCliVersion: "0.72.0",
+  });
+  assert.equal(meta.cost_usd, null);
+  assert.deepEqual(meta.unpriced_models, ["gemini-3.5-flash-lite"]);
+  assert.equal(meta.cli_version, "0.72.0");
+});
+
+test("Gemini: a rejected key is the harness's problem, not the AI's", () => {
+  const s = summarizeLog(gemini, line({ type: "result", timestamp: "t", status: "error", error: { type: "Error", message: "API key not valid" }, stats: { models: {} } }));
+  assert.equal(decideStatus({ exitCode: 1, durationSeconds: 3, timeLimitMinutes: 20, summary: s }), "harness_error");
 });
 
 // ---------- publishing ----------

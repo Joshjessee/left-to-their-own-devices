@@ -122,6 +122,12 @@ export default async function DetailsPage({ params }: PageProps<"/night/[date]/[
             {m.cost_source === "estimated" && (
               <span className="small muted"> (estimated from token counts at list prices)</span>
             )}
+            {m.cost_usd == null && Array.isArray(m.unpriced_models) && m.unpriced_models.length > 0 && (
+              <span className="small muted">
+                {" "}
+                (no list price is on file for {m.unpriced_models.join(", ")}, so the cost couldn&apos;t be worked out)
+              </span>
+            )}
           </dd>
           {m.usage && Object.keys(m.usage).length > 0 && (
             <>
