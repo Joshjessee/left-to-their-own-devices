@@ -9,6 +9,7 @@
   "model_name": "GPT-6.2 Sol",
   "model_id": "gpt-6.2-sol",
   "secret_name": "OPENAI_API_KEY",
+  "test_key_prefix": "sk-proj-test-",
   "key_env": "CODEX_API_KEY",
   "export_home_dir": ".codex/sessions",
   "pricing_usd_per_million_tokens": {

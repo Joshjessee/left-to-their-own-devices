@@ -30,6 +30,8 @@ export type AgentConfig = {
   model_id: string | null;
   /** Name of the GitHub secret holding the key. */
   secret_name?: string;
+  /** Start of the made-up key used in free test runs, shaped like this company's real keys. */
+  test_key_prefix?: string;
   /** Name of the environment variable the CLI reads its key from. */
   key_env?: string;
   /** A folder in the box's home copied out after the run (Codex's session record). */

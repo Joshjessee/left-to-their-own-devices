@@ -12,7 +12,9 @@ same time limit, and each job is given only that AI's API key.
 
 1. **Set up** (`cli.ts setup`): pick the night's date (the Phoenix date 12
    hours before the run starts, so the 1 a.m. run counts as the previous
-   evening) and refuse to start if that night already has an entry.
+   evening) and refuse to start if that night already has an entry. A run
+   started by hand can pick some of the AIs ("Which AIs"), for example to add
+   or re-run one AI for a night the others already have.
 2. **Prepare** (`cli.ts prepare`): make a fresh, empty workspace outside the
    repository. Put the AI's own past entries in `./journal/<date>.md`, and
    restore the files and images from its most recent merged entry. Sample

@@ -9,6 +9,7 @@
   "model_name": "Gemini 3.8 Flash",
   "model_id": "gemini-3.8-flash",
   "secret_name": "GEMINI_API_KEY",
+  "test_key_prefix": "AIzaTest",
   "key_env": "GEMINI_API_KEY",
   "pricing_usd_per_million_tokens": {
     "gemini-3.8-flash": [

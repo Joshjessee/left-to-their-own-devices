@@ -27,6 +27,10 @@ on:
         type: choice
         options: ["off", "normal", "timeout", "crash"]
         default: "off"
+      only:
+        description: "Which AIs, comma-separated: claude, codex, gemini (leave blank for all)"
+        required: false
+        default: ""
 
 permissions: {}
 
@@ -36,7 +40,8 @@ concurrency:
 
 env:
   TEST_FLAG: ${{ inputs.test_run != 'off' && '--test' || '' }}
-  # Must match the list of AIs in the "ai" job's matrix below.
+  # Every AI that takes part. Each needs agents/<id>.json. Scheduled runs use
+  # all of them; "Which AIs" can pick some for a run started by hand.
   AGENTS: claude,codex,gemini
 
 jobs:
@@ -48,6 +53,8 @@ jobs:
       contents: read
     outputs:
       night: ${{ steps.setup.outputs.night }}
+      agents: ${{ steps.setup.outputs.agents }}
+      matrix: ${{ steps.setup.outputs.matrix }}
       time_limit_seconds: ${{ steps.setup.outputs.time_limit_seconds }}
       budget_usd: ${{ steps.setup.outputs.budget_usd }}
       job_timeout_minutes: ${{ steps.setup.outputs.job_timeout_minutes }}
@@ -65,10 +72,12 @@ jobs:
         id: setup
         env:
           NIGHT: ${{ inputs.night }}
-        run: node harness/cli.ts setup --agents "$AGENTS" --night "$NIGHT" $TEST_FLAG
+          ONLY: ${{ inputs.only }}
+        run: node harness/cli.ts setup --agents "$AGENTS" --only "$ONLY" --night "$NIGHT" $TEST_FLAG
 
   # One job per AI, all at the same time, each on its own fresh machine with
-  # the same time limit. "secret" names the one GitHub secret that job gets.
+  # the same time limit. The list comes from setup (built from agents/<id>.json);
+  # "secret" names the one GitHub secret that job gets.
   ai:
     name: ${{ matrix.name }}
     needs: setup
@@ -78,11 +87,7 @@ jobs:
       contents: read
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - { agent: claude, name: Claude, secret: ANTHROPIC_API_KEY, test_key_prefix: sk-ant-test- }
-          - { agent: codex, name: ChatGPT, secret: OPENAI_API_KEY, test_key_prefix: sk-proj-test- }
-          - { agent: gemini, name: Gemini, secret: GEMINI_API_KEY, test_key_prefix: AIzaTest }
+      matrix: ${{ fromJSON(needs.setup.outputs.matrix) }}
     env:
       AGENT: ${{ matrix.agent }}
       NIGHT: ${{ needs.setup.outputs.night }}
@@ -162,6 +167,7 @@ jobs:
       pull-requests: write
     env:
       NIGHT: ${{ needs.setup.outputs.night }}
+      RUN_AGENTS: ${{ needs.setup.outputs.agents }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -184,7 +190,7 @@ jobs:
 
       - name: Check again and place the entries
         run: >-
-          node harness/cli.ts publish --agents "$AGENTS" --night "$NIGHT"
+          node harness/cli.ts publish --agents "$RUN_AGENTS" --night "$NIGHT"
           --artifacts "$RUNNER_TEMP/artifacts" --state "$RUNNER_TEMP/pr" $TEST_FLAG
 
       - name: Open the pull request

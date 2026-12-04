@@ -1,6 +1,6 @@
 // Command-line entry points used by .github/workflows/nightly.yml.
 //
-//   node harness/cli.ts setup     --agents claude,codex,gemini [--night YYYY-MM-DD] [--test]
+//   node harness/cli.ts setup     --agents claude,codex,gemini [--only codex,...] [--night YYYY-MM-DD] [--test]
 //   node harness/cli.ts prepare   --agent ID --night D --workspace W --state S [--test]
 //   node harness/cli.ts collect   --agent ID --workspace W --state S --out O [--test]
 //   node harness/cli.ts publish   --agents claude,codex,gemini --night D --artifacts A --state S [--test]
@@ -77,6 +77,7 @@ const { positionals, values } = parseArgs({
   options: {
     agent: { type: "string" },
     agents: { type: "string" },
+    only: { type: "string" },
     night: { type: "string" },
     workspace: { type: "string" },
     state: { type: "string" },
@@ -92,21 +93,50 @@ const need = (name: keyof typeof values): string => {
   return v;
 };
 
+/**
+ * Which AIs run tonight: all of `--agents`, or only those named in `--only`
+ * (used to add or re-run one AI for a night). Kept in the order of --agents.
+ */
+function pickAgents(): AgentConfig[] {
+  const all = need("agents").split(",").map((s) => s.trim());
+  const only = (values.only ?? "")
+    .split(",")
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+  for (const id of only) {
+    if (!all.includes(id)) throw new Error(`Unknown AI "${id}". Choose from: ${all.join(", ")}.`);
+  }
+  const ids = only.length ? all.filter((id) => only.includes(id)) : all;
+  return ids.map(loadAgent);
+}
+
 function setup() {
   const c = config();
-  const agents = need("agents").split(",").map(loadAgent);
+  const agents = pickAgents();
   const night = values.night?.trim() || nightFor(new Date(), c.timezone);
   if (!isValidDate(night)) throw new Error(`Not a valid date: ${night}`);
   for (const a of agents) {
     if (fs.existsSync(path.join(ROOT, "entries", night, a.id))) {
       throw new Error(
-        `entries/${night}/${a.id} already exists. Choose a different night date when starting the run.`,
+        `entries/${night}/${a.id} already exists. Choose a different night, or leave that AI out of "Which AIs".`,
       );
     }
   }
+  // One job per AI. Each job is given only the one secret named here.
+  const matrix = {
+    include: agents.map((a) => {
+      const secret = a.secret_name ?? "";
+      const prefix = a.test_key_prefix ?? "";
+      if (!/^[A-Z][A-Z0-9_]*$/.test(secret)) throw new Error(`agents/${a.id}.json needs secret_name`);
+      if (!/^[A-Za-z0-9_-]+$/.test(prefix)) throw new Error(`agents/${a.id}.json needs test_key_prefix`);
+      return { agent: a.id, name: a.display_name, secret, test_key_prefix: prefix };
+    }),
+  };
   const limit = timeLimit(test);
   setOutput({
     night,
+    agents: agents.map((a) => a.id).join(","),
+    matrix: JSON.stringify(matrix),
     time_limit_minutes: limit,
     time_limit_seconds: limit * 60,
     budget_usd: c.per_run_budget_usd,
