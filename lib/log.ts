@@ -239,24 +239,34 @@ export function parseLogLine(raw: string): LogEvent[] {
 
 /**
  * The first `maxLines` lines of a log, ready to show. Consecutive pieces of
- * one streamed reply are joined into a single message (and a single raw view);
- * `total` counts raw lines.
+ * one streamed reply are joined into a single message (and a single raw view).
+ * Lines with nothing to show on their own (such as "a step started") are kept
+ * in the raw view of the line after them. `total` counts raw lines.
  */
 export function parseLog(text: string, maxLines = 3000): { lines: LogLine[]; total: number } {
   const all = text.replace(/\r\n?/g, "\n").split("\n").filter((l) => l.trim() !== "");
+  const shown = all.slice(0, maxLines);
   const lines: LogLine[] = [];
   let reply: { line: LogLine; say: { kind: "say"; text: string } } | null = null;
-  for (const [i, raw] of all.slice(0, maxLines).entries()) {
+  let held: { n: number; raw: string } | null = null; // silent lines waiting for the next line
+  for (const [i, raw] of shown.entries()) {
     const { events, piece } = parseOne(raw);
+    if (events.length === 0 && i < shown.length - 1) {
+      held = held ? { n: held.n, raw: held.raw + "\n" + raw } : { n: i + 1, raw };
+      continue;
+    }
     const first = events[0];
     const say = piece && events.length === 1 && first?.kind === "say" ? first : null;
-    if (say && reply) {
+    if (say && reply && !held) {
       reply.say.text += say.text;
       reply.line.raw += "\n" + raw;
       reply.line.last = i + 1;
       continue;
     }
-    const line: LogLine = { n: i + 1, raw, events };
+    const line: LogLine = held
+      ? { n: held.n, last: i + 1, raw: held.raw + "\n" + raw, events }
+      : { n: i + 1, raw, events };
+    held = null;
     lines.push(line);
     reply = say ? { line, say } : null;
   }

@@ -90,6 +90,25 @@ test("Gemini: the prompt is labelled and streamed pieces become one message", ()
   assert.equal(lines[3].last, undefined);
 });
 
+test("lines with nothing to show join the raw view of the next line", () => {
+  const text = [
+    JSON.stringify({ type: "thread.started", thread_id: "t" }),
+    JSON.stringify({ type: "turn.started" }),
+    JSON.stringify({ type: "item.started", item: { id: "1", type: "command_execution", command: "ls" } }),
+    JSON.stringify({ type: "item.completed", item: { id: "1", type: "command_execution", command: "ls", exit_code: 0 } }),
+    JSON.stringify({ type: "turn.started" }),
+  ].join("\n");
+  const { lines, total } = parseLog(text);
+  assert.equal(total, 5);
+  assert.equal(lines.length, 3);
+  assert.equal(lines[1].n, 2);
+  assert.equal(lines[1].last, 4);
+  assert.equal(lines[1].raw.split("\n").length, 3);
+  assert.deepEqual(lines[1].events.map((e) => e.kind), ["tool", "tool_result"]);
+  // A silent last line is still shown, so nothing is lost.
+  assert.deepEqual(lines[2].events, []);
+});
+
 test("unknown and broken lines are kept, never dropped", () => {
   const { lines, total } = parseLog('{"type":"mystery"}\nnot json at all\n\n');
   assert.equal(total, 2);

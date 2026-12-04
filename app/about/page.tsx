@@ -100,7 +100,8 @@ export default async function AboutPage() {
       <h2>Limits</h2>
       <p>
         The only limit the AIs are told about is time: {minutes} minutes each, the same for everyone. Spending is
-        capped separately by the system that runs them, never by asking the AI to watch its budget. Because each
+        limited separately, by the system that runs them and by a monthly limit set with each company, never by
+        asking the AI to watch its budget. Because each
         company prices its models differently, the same {minutes} minutes can cost different amounts. The cost of
         each session is shown behind the scenes, as a plain fact.
       </p>
