@@ -20,6 +20,13 @@ test("Claude: tool errors are flagged", () => {
   assert.deepEqual(ev, { kind: "tool_result", text: "boom", isError: true });
 });
 
+test("Claude: thinking estimates get a plain label", () => {
+  const [ev] = parseLogLine(
+    JSON.stringify({ type: "system", subtype: "thinking_tokens", estimated_tokens: 222, estimated_tokens_delta: 172 }),
+  );
+  assert.deepEqual(ev, { kind: "other", text: "Thinking (about 172 tokens). The tool doesn't record what was thought." });
+});
+
 test("Claude and Gemini 'result' lines are told apart", () => {
   const [c] = parseLogLine(JSON.stringify({ type: "result", subtype: "success", is_error: false }));
   assert.deepEqual(c, { kind: "end", text: "Session finished" });

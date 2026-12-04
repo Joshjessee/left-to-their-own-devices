@@ -148,15 +148,22 @@ export function splitPreview(
   return { preview: texts.slice(0, n).join("\n\n"), rest };
 }
 
-/** Names of files under images/ that the markdown refers to. */
+/**
+ * Names of files under images/ that the markdown embeds as pictures
+ * (`![alt](images/x.png)`), so they're already shown inline. A path merely
+ * named in a sentence or used as a plain link doesn't count: those pictures
+ * still go in the gallery. When unsure, this errs toward showing a picture
+ * twice rather than hiding it.
+ */
 export function referencedImages(md: string): Set<string> {
   const found = new Set<string>();
-  const re = /(?:^|[(\s"'])\.?\/?images\/([^\s)"'?#]+)/g;
+  const re = /!\[[^\]]*\]\(\s*(?:<(?:\.\/)?images\/([^>]+)>|(?:\.\/)?images\/([^\s)]+))/g;
   for (const m of md.matchAll(re)) {
+    const raw = (m[1] ?? m[2]).split(/[?#]/)[0];
     try {
-      found.add(decodeURIComponent(m[1]));
+      found.add(decodeURIComponent(raw));
     } catch {
-      found.add(m[1]);
+      found.add(raw);
     }
   }
   return found;
