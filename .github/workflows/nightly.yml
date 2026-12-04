@@ -1,11 +1,13 @@
 # Runs the AIs for one night and opens a pull request with what they made.
 #
-# Started by hand: Actions tab → Nightly → Run workflow. Choose a "test run"
-# to try the whole pipeline for free with a stand-in program instead of the
-# real AIs (no API keys are used).
+# Runs every night at 1:07 a.m. Phoenix time (08:07 UTC; Phoenix never
+# changes its clocks). Can also be started by hand: Actions tab → Nightly →
+# Run workflow. Choose a "test run" to try the whole pipeline for free with a
+# stand-in program instead of the real AIs (no API keys are used).
+# See RUNBOOK.md.
 #
 # Safety rules this file follows:
-#   - Only started by hand (later also on a schedule). Never by pull requests.
+#   - Only started on a schedule or by hand. Never by pull requests.
 #   - Every job starts with no permissions and gets only what it needs.
 #   - Each AI runs in its own job, on its own fresh machine, and that job sees
 #     only that AI's API key, only in the steps that run the AI and scrub its
@@ -16,6 +18,8 @@
 name: Nightly
 
 on:
+  schedule:
+    - cron: "7 8 * * *"
   workflow_dispatch:
     inputs:
       night:
@@ -39,7 +43,12 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  TEST_FLAG: ${{ inputs.test_run != 'off' && '--test' || '' }}
+  # A scheduled run has no form, so its inputs are blank. Blank means "off"
+  # (a real run), which is why every check below reads (inputs.test_run || 'off').
+  TEST_FLAG: ${{ (inputs.test_run || 'off') != 'off' && '--test' || '' }}
+  # Scheduled runs leave out any AI that already has tonight's entry (for
+  # example, one run by hand earlier the same evening) instead of failing.
+  SKIP_FLAG: ${{ github.event_name == 'schedule' && '--skip-existing' || '' }}
   # Every AI that takes part. Each needs agents/<id>.json. Scheduled runs use
   # all of them; "Which AIs" can pick some for a run started by hand.
   AGENTS: claude,codex,gemini
@@ -73,7 +82,7 @@ jobs:
         env:
           NIGHT: ${{ inputs.night }}
           ONLY: ${{ inputs.only }}
-        run: node harness/cli.ts setup --agents "$AGENTS" --only "$ONLY" --night "$NIGHT" $TEST_FLAG
+        run: node harness/cli.ts setup --agents "$AGENTS" --only "$ONLY" --night "$NIGHT" $SKIP_FLAG $TEST_FLAG
 
   # One job per AI, all at the same time, each on its own fresh machine with
   # the same time limit. The list comes from setup (built from agents/<id>.json);
@@ -81,6 +90,7 @@ jobs:
   ai:
     name: ${{ matrix.name }}
     needs: setup
+    if: needs.setup.outputs.agents != ''
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ fromJSON(needs.setup.outputs.job_timeout_minutes) }}
     permissions:
@@ -112,7 +122,7 @@ jobs:
         run: bash harness/sandbox/build.sh "$AGENT" "$RUNNER_TEMP/state/cli-version.txt"
 
       - name: Run the AI
-        if: inputs.test_run == 'off'
+        if: (inputs.test_run || 'off') == 'off'
         env:
           AGENT_KEY: ${{ secrets[matrix.secret] }}
         run: >-
@@ -120,7 +130,7 @@ jobs:
           "$LIMIT" "$BUDGET" real
 
       - name: Run the stand-in (test run)
-        if: inputs.test_run != 'off'
+        if: (inputs.test_run || 'off') != 'off'
         env:
           TEST_MODE: ${{ inputs.test_run }}
           TEST_KEY_PREFIX: ${{ matrix.test_key_prefix }}
@@ -137,7 +147,7 @@ jobs:
         id: collect
         if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
         env:
-          AGENT_SECRET: ${{ inputs.test_run == 'off' && secrets[matrix.secret] || '' }}
+          AGENT_SECRET: ${{ (inputs.test_run || 'off') == 'off' && secrets[matrix.secret] || '' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           if [ -f "$RUNNER_TEMP/test-key" ]; then AGENT_SECRET="$(cat "$RUNNER_TEMP/test-key")"; export AGENT_SECRET; fi
@@ -159,7 +169,7 @@ jobs:
   publish:
     name: Open the pull request
     needs: [setup, ai]
-    if: ${{ !cancelled() && needs.setup.result == 'success' }}
+    if: ${{ !cancelled() && needs.setup.result == 'success' && needs.setup.outputs.agents != '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -197,7 +207,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_NUMBER: ${{ github.run_number }}
-          PREFIX: ${{ inputs.test_run != 'off' && 'test' || 'night' }}
+          PREFIX: ${{ (inputs.test_run || 'off') != 'off' && 'test' || 'night' }}
         run: |
           branch="$PREFIX/$NIGHT-run$RUN_NUMBER"
           # The pull request goes into the branch this run started from (main

@@ -1,6 +1,6 @@
 // Command-line entry points used by .github/workflows/nightly.yml.
 //
-//   node harness/cli.ts setup     --agents claude,codex,gemini [--only codex,...] [--night YYYY-MM-DD] [--test]
+//   node harness/cli.ts setup     --agents claude,codex,gemini [--only codex,...] [--night YYYY-MM-DD] [--skip-existing] [--test]
 //   node harness/cli.ts prepare   --agent ID --night D --workspace W --state S [--test]
 //   node harness/cli.ts collect   --agent ID --workspace W --state S --out O [--test]
 //   node harness/cli.ts publish   --agents claude,codex,gemini --night D --artifacts A --state S [--test]
@@ -15,7 +15,7 @@ import { collectWorkspace, copyLog, tailText } from "./lib/collect.ts";
 import { isValidAgentId, isValidDate, readJson, walk, writeJson } from "./lib/files.ts";
 import { buildMeta, summarizeLog, type AgentConfig } from "./lib/meta.ts";
 import { fillPrompt, nightFor, prepareWorkspace, type JournalManifest } from "./lib/prepare.ts";
-import { publishNight, pullRequestText } from "./lib/publish.ts";
+import { isReplaceable, publishNight, pullRequestText } from "./lib/publish.ts";
 import { REDACTED, redactDir, redactText } from "./lib/redact.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -78,6 +78,7 @@ const { positionals, values } = parseArgs({
     agent: { type: "string" },
     agents: { type: "string" },
     only: { type: "string" },
+    "skip-existing": { type: "boolean", default: false },
     night: { type: "string" },
     workspace: { type: "string" },
     state: { type: "string" },
@@ -112,19 +113,41 @@ function pickAgents(): AgentConfig[] {
 
 function setup() {
   const c = config();
-  const agents = pickAgents();
   const night = values.night?.trim() || nightFor(new Date(), c.timezone);
   if (!isValidDate(night)) throw new Error(`Not a valid date: ${night}`);
-  for (const a of agents) {
-    if (fs.existsSync(path.join(ROOT, "entries", night, a.id))) {
+  const agents: AgentConfig[] = [];
+  for (const a of pickAgents()) {
+    const existing = path.join(ROOT, "entries", night, a.id);
+    if (!fs.existsSync(existing)) {
+      agents.push(a);
+    } else if (values["skip-existing"]) {
+      // Scheduled runs: that AI already has this night (for example, it was
+      // run by hand earlier the same evening), so leave it out.
+      console.log(`Skipping ${a.id}: entries/${night}/${a.id} already exists.`);
+    } else if (isReplaceable(existing)) {
+      // A run started by hand may redo a night whose earlier run never got to
+      // work. Nothing the AI did is lost: that record holds no work of its own.
+      console.log(`Re-running ${a.id}: its earlier run for ${night} never got to work, so it will be replaced.`);
+      agents.push(a);
+    } else {
       throw new Error(
-        `entries/${night}/${a.id} already exists. Choose a different night, or leave that AI out of "Which AIs".`,
+        `entries/${night}/${a.id} already exists. Choose a different night, or leave that AI out of "Which AIs". ` +
+          `(Only a run that never got to work can be redone.)`,
       );
     }
   }
-  // One job per AI. Each job is given only the one secret named here.
+  if (agents.length === 0) {
+    console.log(`Every AI already has the night of ${night}. Nothing to run.`);
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `Every AI already has the night of ${night}, so nothing ran.\n`);
+    }
+  }
+  // One job per AI. Each job is given only the one secret named here. With
+  // nothing to run, the workflow skips those jobs (see "if:" in nightly.yml);
+  // the placeholder only keeps the job list valid.
+  const placeholder = { agent: "none", name: "Nothing to run", secret: "NONE", test_key_prefix: "none" };
   const matrix = {
-    include: agents.map((a) => {
+    include: agents.length === 0 ? [placeholder] : agents.map((a) => {
       const secret = a.secret_name ?? "";
       const prefix = a.test_key_prefix ?? "";
       if (!/^[A-Z][A-Z0-9_]*$/.test(secret)) throw new Error(`agents/${a.id}.json needs secret_name`);

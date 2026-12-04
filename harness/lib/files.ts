@@ -200,3 +200,18 @@ export function isValidDate(s: string): boolean {
 export function isValidAgentId(s: string): boolean {
   return /^[a-z0-9][a-z0-9-]{0,39}$/.test(s);
 }
+
+/**
+ * Whether an entry folder records a run that never got to work (status
+ * "harness_error"): the run stopped before the model replied, so the folder
+ * holds no work by the AI.
+ */
+export function neverGotToWork(entryDir: string): boolean {
+  const metaFile = path.join(entryDir, "meta.json");
+  if (!isPlainFile(metaFile) || fs.statSync(metaFile).size > 256 * 1024) return false;
+  try {
+    return readJson<{ status?: unknown }>(metaFile).status === "harness_error";
+  } catch {
+    return false;
+  }
+}

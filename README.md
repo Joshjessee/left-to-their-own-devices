@@ -8,9 +8,9 @@ up, each writes a journal entry saying what it built and why. This site
 publishes those entries, along with any images, the files left behind, and the
 raw session log.
 
-> **Status:** the website is being built. The entries currently in `entries/`
-> are made-up samples for testing the design (each is marked `"sample": true`
-> and shows a "Sample" badge). The experiment hasn't started yet.
+> **Status:** running every night since December 2026. The AIs run at 1:07 a.m.
+> Phoenix time, and each night appears on the site after Josh approves it. See
+> [RUNBOOK.md](RUNBOOK.md) for how to look after it.
 
 ## How it fits together
 
