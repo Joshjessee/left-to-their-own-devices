@@ -1,0 +1,106 @@
+// Builds a fresh workspace for one AI, before it runs.
+//
+// The workspace starts empty except for that AI's own past work:
+//   ./journal/<date>.md   its own earlier ENTRY.md files (never anyone else's)
+//   everything else       restored from its most recent merged entry
+//                         (files/ goes back to the top, images/ to ./images/)
+// Sample entries (made-up design tests) are never used.
+
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { copyPlainFile, isPlainDir, isPlainFile, isValidDate, readJson, walk } from "./files.ts";
+
+/** The night a run belongs to: the local date 12 hours before `now`, so a
+ *  run just after midnight (or on the following morning) counts as the
+ *  previous evening's night. */
+export function nightFor(now: Date, timeZone: string): string {
+  const earlier = new Date(now.getTime() - 12 * 60 * 60 * 1000);
+  return new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(
+    earlier,
+  );
+}
+
+export function fillPrompt(template: string, timeLimitMinutes: number): string {
+  return template.replaceAll("{TIME_LIMIT}", String(timeLimitMinutes)).trim() + "\n";
+}
+
+/** Dates (oldest first) that have a real, merged entry for this agent before `night`. */
+export function pastNights(entriesDir: string, agent: string, night: string): string[] {
+  if (!isPlainDir(entriesDir)) return [];
+  return fs
+    .readdirSync(entriesDir)
+    .filter((d) => isValidDate(d) && d < night)
+    .filter((d) => {
+      const metaFile = path.join(entriesDir, d, agent, "meta.json");
+      if (!isPlainFile(metaFile)) return false;
+      try {
+        return readJson<{ sample?: boolean }>(metaFile).sample !== true;
+      } catch {
+        return false;
+      }
+    })
+    .sort();
+}
+
+export type JournalManifest = Record<string, string>; // "journal/<date>.md" -> sha256
+
+export type PrepareReport = {
+  journalEntries: number;
+  restoredFrom: string | null;
+  restoredFiles: number;
+  manifest: JournalManifest;
+};
+
+export function sha256(file: string): string {
+  return crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+}
+
+export function prepareWorkspace(opts: {
+  entriesDir: string;
+  agent: string;
+  night: string;
+  workspace: string;
+}): PrepareReport {
+  const { entriesDir, agent, night, workspace } = opts;
+  if (fs.existsSync(workspace) && fs.readdirSync(workspace).length > 0) {
+    throw new Error("Workspace must be a new, empty folder.");
+  }
+  fs.mkdirSync(workspace, { recursive: true });
+
+  const nights = pastNights(entriesDir, agent, night);
+  const latest = nights.at(-1) ?? null;
+
+  // 1. Restore what it left last time.
+  let restoredFiles = 0;
+  if (latest) {
+    const entry = path.join(entriesDir, latest, agent);
+    for (const f of walk(path.join(entry, "files"), { skipGenerated: false }).files) {
+      copyPlainFile(f.abs, path.join(workspace, ...f.rel.split("/")));
+      restoredFiles++;
+    }
+    const imagesDir = path.join(entry, "images");
+    for (const f of walk(imagesDir, { skipGenerated: false }).files) {
+      const to = path.join(workspace, "images", ...f.rel.split("/"));
+      if (!fs.existsSync(to)) {
+        copyPlainFile(f.abs, to);
+        restoredFiles++;
+      }
+    }
+  }
+
+  // 2. Its own journal. Written last, so these are always the real entries.
+  const manifest: JournalManifest = {};
+  const journalDir = path.join(workspace, "journal");
+  if (fs.existsSync(journalDir) && !isPlainDir(journalDir)) fs.rmSync(journalDir, { force: true });
+  for (const d of nights) {
+    const src = path.join(entriesDir, d, agent, "ENTRY.md");
+    if (!isPlainFile(src)) continue;
+    const to = path.join(journalDir, `${d}.md`);
+    fs.rmSync(to, { recursive: true, force: true });
+    copyPlainFile(src, to);
+    manifest[`journal/${d}.md`] = sha256(to);
+  }
+
+  return { journalEntries: Object.keys(manifest).length, restoredFrom: latest, restoredFiles, manifest };
+}

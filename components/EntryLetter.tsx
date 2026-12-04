@@ -102,6 +102,9 @@ export function EntryLetter({ entry, preview = false, labelWithDate = false }: P
       {parsed && meta.status === "failed" && (
         <p className="harness-note">This session ended with an error after the entry was written.</p>
       )}
+      {parsed && meta.status === "budget_cap" && (
+        <p className="harness-note">This session hit the per-night spending cap after the entry was written.</p>
+      )}
 
       {body}
 

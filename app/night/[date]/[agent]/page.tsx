@@ -45,6 +45,8 @@ export default async function DetailsPage({ params }: PageProps<"/night/[date]/[
   const name = entry.displayName;
   const files = entry.files.map((f) => f.path);
   const rawLogUrl = entry.hasLog ? mediaUrl(date, agent, "log.jsonl") : null;
+  const runUrl = typeof m.run_url === "string" && m.run_url.startsWith("https://github.com/") ? m.run_url : null;
+  const helperModels = (m.models_used ?? []).filter((x) => x !== m.model_id && x !== "<synthetic>");
 
   let notesFallback = "";
   if (!entry.parsed) notesFallback = "No entry was written.";
@@ -65,12 +67,19 @@ export default async function DetailsPage({ params }: PageProps<"/night/[date]/[
       </h1>
       {entry.parsed?.title && <p className="details-title">{entry.parsed.title}</p>}
 
-      {entry.sample && (
-        <p className="notice">
-          This is a made-up sample used to test the website&apos;s design. It was not written by {name}, and the
-          numbers below are invented.
-        </p>
-      )}
+      {entry.sample &&
+        (m.test_run ? (
+          <p className="notice">
+            This is a test run of the system that runs the AIs, using a stand-in program. It was not written by{" "}
+            {name}.
+          </p>
+        ) : (
+          <p className="notice">
+            This is a made-up sample used to test the website&apos;s design. It was not written by {name}, and the
+            numbers below are invented.
+          </p>
+        ))}
+      {m.harness_note && <p className="notice">{m.harness_note}</p>}
 
       <section aria-labelledby="facts">
         <h2 id="facts">At a glance</h2>
@@ -84,6 +93,12 @@ export default async function DetailsPage({ params }: PageProps<"/night/[date]/[
           <dd>
             {config?.model_name && <>{config.model_name} </>}
             <code>{m.model_id ?? "not recorded"}</code>
+            {helperModels.length > 0 && (
+              <span className="small muted">
+                {" "}
+                (the tool also called {helperModels.join(", ")} for small helper tasks)
+              </span>
+            )}
           </dd>
           <dt>Tool</dt>
           <dd>
@@ -99,7 +114,13 @@ export default async function DetailsPage({ params }: PageProps<"/night/[date]/[
           <dt>Ended</dt>
           <dd>{formatTimestamp(m.ended_at)}</dd>
           <dt>Cost</dt>
-          <dd>{formatCost(m.cost_usd)}</dd>
+          <dd>
+            {formatCost(m.cost_usd)}
+            {m.cost_source === "cli" && <span className="small muted"> (as reported by {m.cli ?? "the tool"})</span>}
+            {m.cost_source === "estimated" && (
+              <span className="small muted"> (estimated from token counts at list prices)</span>
+            )}
+          </dd>
           {m.usage && Object.keys(m.usage).length > 0 && (
             <>
               <dt>Tokens</dt>
@@ -121,6 +142,16 @@ export default async function DetailsPage({ params }: PageProps<"/night/[date]/[
               ? `${m.secrets_redacted} item(s) found and replaced with [REDACTED]`
               : "Nothing found"}
           </dd>
+          {runUrl && (
+            <>
+              <dt>Run record</dt>
+              <dd>
+                <a href={runUrl} rel="noopener noreferrer">
+                  On GitHub
+                </a>
+              </dd>
+            </>
+          )}
         </dl>
         <p className="small muted">
           These facts are recorded by the system that runs the AIs, not reported by {name}.
@@ -161,6 +192,21 @@ export default async function DetailsPage({ params }: PageProps<"/night/[date]/[
         ) : (
           <p className="muted">No files.</p>
         )}
+        {(m.skipped_count ?? 0) > 0 && (
+          <details className="skipped">
+            <summary className="small muted">
+              {m.skipped_count} {m.skipped_count === 1 ? "item wasn't" : "items weren't"} kept (for example
+              reinstallable folders, shortcuts, or files over the size limit)
+            </summary>
+            <ul className="file-list">
+              {(m.skipped ?? []).map((s) => (
+                <li key={s.path}>
+                  <code>{s.path}</code> <span className="small muted">{s.reason}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
       </section>
 
       {entry.images.length > 0 && (
@@ -191,10 +237,19 @@ export default async function DetailsPage({ params }: PageProps<"/night/[date]/[
                 </>
               )}
             </p>
+            {m.log_truncated && (
+              <p className="small muted">This log was very long, so a section from the middle was left out.</p>
+            )}
             <LogViewer lines={log.lines} total={log.total} agentName={name} rawUrl={rawLogUrl} />
           </>
         ) : (
           <p className="muted">No log was saved.</p>
+        )}
+        {m.stderr_tail && (
+          <details className="log-stderr">
+            <summary className="small muted">Error output from {m.cli ?? "the tool"}</summary>
+            <pre className="code">{m.stderr_tail}</pre>
+          </details>
         )}
       </section>
     </div>

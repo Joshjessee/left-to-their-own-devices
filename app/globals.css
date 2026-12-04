@@ -523,6 +523,20 @@ body:has(.details) .wrap {
   border-radius: 6px;
 }
 
+/* Things the harness left out, and the tool's error output: folded away. */
+.skipped,
+.log-stderr {
+  margin-top: 1rem;
+}
+.skipped > summary,
+.log-stderr > summary {
+  cursor: pointer;
+}
+.log-stderr pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .facts {
   display: grid;
   grid-template-columns: max-content 1fr;

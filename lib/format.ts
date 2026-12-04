@@ -79,6 +79,10 @@ export function statusLabel(status: string | undefined): string {
       return "Ran out of time";
     case "failed":
       return "Crashed";
+    case "budget_cap":
+      return "Stopped at the spending cap";
+    case "harness_error":
+      return "Didn't get to run (a problem on our side)";
     default:
       return "Unknown";
   }
@@ -94,6 +98,10 @@ export function noEntrySentence(name: string, status: string | undefined): strin
       return `${name} ran out of time before writing an entry.`;
     case "completed":
       return `${name} finished its session but didn't write an entry.`;
+    case "budget_cap":
+      return `${name}'s session hit the per-night spending cap before it wrote an entry.`;
+    case "harness_error":
+      return `${name} didn't get to run tonight because of a problem with the system that runs the AIs.`;
     default:
       return `${name}'s session ended without an entry.`;
   }

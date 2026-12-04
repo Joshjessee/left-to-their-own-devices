@@ -1,0 +1,211 @@
+// Command-line entry points used by .github/workflows/nightly.yml.
+//
+//   node harness/cli.ts setup     --agents claude [--night YYYY-MM-DD] [--test]
+//   node harness/cli.ts prepare   --agent claude --night D --workspace W --state S [--test]
+//   node harness/cli.ts collect   --agent claude --workspace W --state S --out O [--test]
+//   node harness/cli.ts publish   --agents claude --night D --artifacts A --state S [--test]
+//
+// These print counts and short status lines only. They never print what an
+// AI wrote, because GitHub Actions logs on a public repository are public.
+
+import fs from "node:fs";
+import path from "node:path";
+import { parseArgs } from "node:util";
+import { collectWorkspace, copyLog, tailText } from "./lib/collect.ts";
+import { isValidAgentId, isValidDate, readJson, writeJson } from "./lib/files.ts";
+import { buildMeta, summarizeClaudeLog, type AgentConfig } from "./lib/meta.ts";
+import { fillPrompt, nightFor, prepareWorkspace, type JournalManifest } from "./lib/prepare.ts";
+import { publishNight, pullRequestText } from "./lib/publish.ts";
+import { REDACTED, redactDir, redactText } from "./lib/redact.ts";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+
+type HarnessConfig = {
+  time_limit_minutes: number;
+  per_run_budget_usd: number;
+  max_entry_mb: number;
+  max_log_mb: number;
+  allowed_image_extensions: string[];
+  timezone: string;
+};
+
+/** Test runs use a short time limit so a "timeout" test doesn't take 20 minutes. */
+const TEST_TIME_LIMIT_MINUTES = 2;
+
+const config = () => readJson<HarnessConfig>(path.join(ROOT, "harness", "config.json"));
+const promptVersion = () => readJson<{ version: number }>(path.join(ROOT, "prompts", "prompt.json")).version;
+const timeLimit = (test: boolean) => (test ? TEST_TIME_LIMIT_MINUTES : config().time_limit_minutes);
+
+function loadAgent(id: string): AgentConfig {
+  if (!isValidAgentId(id)) throw new Error(`Bad agent id: ${id}`);
+  return readJson<AgentConfig>(path.join(ROOT, "agents", `${id}.json`));
+}
+
+function setOutput(values: Record<string, string | number>) {
+  const lines = Object.entries(values).map(([k, v]) => `${k}=${v}`);
+  for (const l of lines) console.log(l);
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, lines.join("\n") + "\n");
+}
+
+const { positionals, values } = parseArgs({
+  allowPositionals: true,
+  options: {
+    agent: { type: "string" },
+    agents: { type: "string" },
+    night: { type: "string" },
+    workspace: { type: "string" },
+    state: { type: "string" },
+    out: { type: "string" },
+    artifacts: { type: "string" },
+    test: { type: "boolean", default: false },
+  },
+});
+const test = values.test ?? false;
+const need = (name: keyof typeof values): string => {
+  const v = values[name];
+  if (typeof v !== "string" || !v) throw new Error(`Missing --${name}`);
+  return v;
+};
+
+function setup() {
+  const c = config();
+  const agents = need("agents").split(",").map(loadAgent);
+  const night = values.night?.trim() || nightFor(new Date(), c.timezone);
+  if (!isValidDate(night)) throw new Error(`Not a valid date: ${night}`);
+  for (const a of agents) {
+    if (fs.existsSync(path.join(ROOT, "entries", night, a.id))) {
+      throw new Error(
+        `entries/${night}/${a.id} already exists. Choose a different night date when starting the run.`,
+      );
+    }
+  }
+  const limit = timeLimit(test);
+  setOutput({
+    night,
+    time_limit_minutes: limit,
+    time_limit_seconds: limit * 60,
+    budget_usd: c.per_run_budget_usd,
+    // Backstop for the whole agent job: the time limit plus room to build the
+    // sandbox, collect and upload.
+    job_timeout_minutes: limit + 25,
+  });
+}
+
+function prepare() {
+  const agent = loadAgent(need("agent"));
+  const night = need("night");
+  const state = need("state");
+  const report = prepareWorkspace({
+    entriesDir: path.join(ROOT, "entries"),
+    agent: agent.id,
+    night,
+    workspace: need("workspace"),
+  });
+  fs.mkdirSync(state, { recursive: true });
+  writeJson(path.join(state, "manifest.json"), report.manifest);
+  const template = fs.readFileSync(path.join(ROOT, "prompts", "nightly.md"), "utf8");
+  fs.writeFileSync(path.join(state, "prompt.txt"), fillPrompt(template, timeLimit(test)));
+  console.log(
+    `Workspace ready: ${report.journalEntries} journal entries, ${report.restoredFiles} files restored` +
+      (report.restoredFrom ? ` from ${report.restoredFrom}.` : " (first night)."),
+  );
+}
+
+function collect() {
+  const c = config();
+  const agent = loadAgent(need("agent"));
+  const state = need("state");
+  const out = need("out");
+  if (fs.existsSync(out)) throw new Error("Output folder must not exist yet.");
+
+  // Written by harness/sandbox/run-agent.sh.
+  const run = fs.existsSync(path.join(state, "run.json"))
+    ? readJson<{ started_at: string; ended_at: string; exit_code: number | null }>(path.join(state, "run.json"))
+    : { started_at: new Date().toISOString(), ended_at: new Date().toISOString(), exit_code: null };
+
+  const report = collectWorkspace({
+    workspace: need("workspace"),
+    out,
+    manifest: readJson<JournalManifest>(path.join(state, "manifest.json")),
+    maxBytes: c.max_entry_mb * 1024 * 1024,
+    imageExtensions: c.allowed_image_extensions,
+  });
+  const rawLog = path.join(state, "log.jsonl");
+  const log = copyLog(rawLog, path.join(out, "log.jsonl"), c.max_log_mb * 1024 * 1024);
+  const summary = summarizeClaudeLog(fs.existsSync(rawLog) ? fs.readFileSync(rawLog, "utf8") : "");
+
+  // Scrub everything before it can leave this machine.
+  const secrets = [process.env.AGENT_SECRET ?? ""];
+  const scan = redactDir(out, secrets);
+  const stderrTail = redactText(tailText(path.join(state, "stderr.txt"), 4000), secrets).text;
+
+  const meta = buildMeta({
+    agent,
+    promptVersion: promptVersion(),
+    timeLimitMinutes: timeLimit(test),
+    startedAt: run.started_at,
+    endedAt: run.ended_at,
+    exitCode: run.exit_code,
+    runUrl: process.env.RUN_URL,
+    test,
+    summary,
+    collect: report,
+    logTruncated: log.truncated,
+    secretsRedacted: scan.total,
+    redactedFiles: scan.findings.map((f) => f.file),
+    stderrTail,
+  });
+  const metaText = redactText(JSON.stringify(meta, null, 2), secrets).text;
+  fs.writeFileSync(path.join(out, "meta.json"), metaText + "\n");
+
+  console.log(
+    `Collected: entry ${report.wroteEntry ? "written" : "missing"}, ${report.images} images, ` +
+      `${report.files} files, ${report.skippedCount} items skipped. Status: ${meta.status}. ` +
+      `Secret scan: ${scan.total ? `${scan.total} replaced with ${REDACTED}` : "nothing found"}.`,
+  );
+}
+
+function publish() {
+  const c = config();
+  const night = need("night");
+  if (!isValidDate(night)) throw new Error(`Not a valid date: ${night}`);
+  const state = need("state");
+  const agents = need("agents").split(",").map(loadAgent);
+  const results = publishNight({
+    repoRoot: ROOT,
+    night,
+    agents,
+    artifactsDir: need("artifacts"),
+    test,
+    runUrl: process.env.RUN_URL,
+    promptVersion: promptVersion(),
+    timeLimitMinutes: timeLimit(test),
+    maxEntryBytes: c.max_entry_mb * 1024 * 1024,
+    maxLogBytes: c.max_log_mb * 1024 * 1024,
+    imageExtensions: c.allowed_image_extensions,
+  });
+  const { title, body } = pullRequestText(night, results, test, process.env.RUN_URL);
+  fs.mkdirSync(state, { recursive: true });
+  fs.writeFileSync(path.join(state, "pr-title.txt"), title);
+  fs.writeFileSync(path.join(state, "pr-body.md"), body);
+  for (const r of results) {
+    console.log(
+      `${r.agent.display_name}: ${r.meta.status}` +
+        (r.problem ? ` (${r.problem})` : "") +
+        (r.secondScanHits ? `, second scan replaced ${r.secondScanHits}` : ""),
+    );
+  }
+}
+
+const commands: Record<string, () => void> = { setup, prepare, collect, publish };
+const cmd = commands[positionals[0] ?? ""];
+if (!cmd) {
+  console.error(`Usage: node harness/cli.ts <${Object.keys(commands).join("|")}> [options]`);
+  process.exit(2);
+}
+try {
+  cmd();
+} catch (err) {
+  console.error(`::error::${err instanceof Error ? err.message : String(err)}`);
+  process.exit(1);
+}

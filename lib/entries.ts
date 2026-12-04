@@ -41,7 +41,18 @@ export type Meta = {
   exit_code?: number | null;
   usage?: Record<string, number>;
   cost_usd?: number | null;
+  /** "cli": the AI's own tool reported it. "estimated": added up by the harness. */
+  cost_source?: "cli" | "estimated" | null;
   secrets_redacted?: number;
+  /** Other models the tool called behind the scenes (for example, for helpers). */
+  models_used?: string[];
+  test_run?: boolean;
+  skipped_count?: number;
+  skipped?: { path: string; reason: string }[];
+  log_truncated?: boolean;
+  stderr_tail?: string;
+  harness_note?: string;
+  run_url?: string;
 };
 
 export type FileInfo = { path: string; size: number };

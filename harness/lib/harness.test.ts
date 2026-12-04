@@ -1,0 +1,400 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import crypto from "node:crypto";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { collectWorkspace, copyLog } from "./collect.ts";
+import { nameProblem, walk } from "./files.ts";
+import { buildMeta, decideStatus, estimateCost, summarizeClaudeLog, type AgentConfig } from "./meta.ts";
+import { nightFor, pastNights, prepareWorkspace } from "./prepare.ts";
+import { publishNight, pullRequestText } from "./publish.ts";
+import { redactDir, redactText } from "./redact.ts";
+
+const isWindows = process.platform === "win32";
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "ltod-"));
+const put = (root: string, rel: string, content: string | Buffer = "x") => {
+  const p = path.join(root, ...rel.split("/"));
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, content);
+};
+const read = (root: string, rel: string) => fs.readFileSync(path.join(root, ...rel.split("/")), "utf8");
+const exists = (root: string, rel: string) => fs.existsSync(path.join(root, ...rel.split("/")));
+// Built at run time so no key-shaped string sits in the repository.
+const fakeKey = () => "sk-ant-" + "api03-" + crypto.randomBytes(24).toString("hex");
+const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
+const SVG = '<svg xmlns="http://www.w3.org/2000/svg"></svg>';
+
+const claude: AgentConfig = {
+  id: "claude",
+  display_name: "Claude",
+  cli: "Claude Code",
+  cli_version: "2.1.332",
+  model_id: "claude-sonnet-5-5",
+  pricing_usd_per_million_tokens: {
+    "claude-sonnet-5-5": { input: 2, output: 10, cache_read: 0.1, cache_write_5m: 2.5, cache_write_1h: 4 },
+  },
+};
+
+// ---------- names and walking ----------
+
+test("names that break on some computers are refused", () => {
+  assert.equal(nameProblem("notes.md"), null);
+  assert.equal(nameProblem(".gitignore"), null);
+  for (const bad of ["a:b", "CON", "nul.txt", "trailing.", "trailing ", "a\\b", "x\u0001", "", ".."]) {
+    assert.ok(nameProblem(bad), `expected a problem with ${JSON.stringify(bad)}`);
+  }
+});
+
+test("walk skips reinstallable folders, virtual environments and git control files", () => {
+  const root = tmp();
+  put(root, "keep/me.py");
+  put(root, "node_modules/pkg/index.js");
+  put(root, "myenv/pyvenv.cfg");
+  put(root, "myenv/lib/site.py");
+  put(root, ".git/config");
+  put(root, "sub/.gitattributes", "* filter=evil");
+  put(root, "x.pyc");
+  const { files, skipped } = walk(root);
+  assert.deepEqual(files.map((f) => f.rel), ["keep/me.py"]);
+  assert.ok(skipped.some((s) => s.path === "node_modules/"));
+  assert.ok(skipped.some((s) => s.path === "myenv/"));
+  assert.ok(skipped.some((s) => s.path === "sub/.gitattributes"));
+});
+
+test("walk never follows symbolic links", { skip: isWindows }, () => {
+  const root = tmp();
+  put(root, "real.txt");
+  fs.symlinkSync("/etc/passwd", path.join(root, "link"));
+  const { files, skipped } = walk(root);
+  assert.deepEqual(files.map((f) => f.rel), ["real.txt"]);
+  assert.ok(skipped.some((s) => s.path === "link" && /link/.test(s.reason)));
+});
+
+// ---------- secret scrubbing ----------
+
+test("redactText replaces the exact key and common key shapes", () => {
+  const key = fakeKey();
+  const gh = "gh" + "p_" + "A1".repeat(18);
+  const r = redactText(`key=${key} token=${gh} done`, [key]);
+  assert.equal(r.text, "key=[REDACTED] token=[REDACTED] done");
+  assert.equal(r.count, 2);
+});
+
+test("redactText leaves ordinary text alone", () => {
+  const text = "I used scikit-learn and sk-learn-is-a-nickname, plus a task-list. AIza is short here.";
+  // Blank or very short "secrets" are ignored rather than matching everywhere.
+  assert.deepEqual(redactText(text, ["", "short"]), { text, count: 0 });
+});
+
+test("redactDir edits text files and removes binary files that contain a key", () => {
+  const dir = tmp();
+  const key = fakeKey();
+  put(dir, "notes.txt", `here: ${key}`);
+  put(dir, "picture.png", Buffer.concat([PNG, Buffer.from(key)]));
+  put(dir, "clean.txt", "nothing to see");
+  const { total, findings } = redactDir(dir, [key]);
+  assert.equal(total, 2);
+  assert.equal(read(dir, "notes.txt"), "here: [REDACTED]");
+  assert.ok(!exists(dir, "picture.png"));
+  assert.deepEqual(findings.map((f) => f.action).sort(), ["removed", "replaced"]);
+});
+
+test("redactDir removes a file whose name contains a key, without repeating the name", () => {
+  const dir = tmp();
+  const key = fakeKey();
+  put(dir, `${key}.txt`, "hi");
+  const { findings } = redactDir(dir, [key]);
+  assert.equal(fs.readdirSync(dir).length, 0);
+  assert.ok(!JSON.stringify(findings).includes(key));
+});
+
+// ---------- night date and workspace preparation ----------
+
+test("nightFor: the scheduled 08:07 UTC run counts as the previous Phoenix evening", () => {
+  assert.equal(nightFor(new Date("2026-12-03T08:07:00Z"), "America/Phoenix"), "2026-12-02");
+  assert.equal(nightFor(new Date("2026-12-03T23:30:00Z"), "America/Phoenix"), "2026-12-03");
+});
+
+function makeEntries() {
+  const entries = tmp();
+  // A sample (must be ignored), two real Claude nights, another AI, and a future night.
+  put(entries, "2026-11-28/claude/meta.json", JSON.stringify({ sample: true, agent: "claude" }));
+  put(entries, "2026-11-28/claude/ENTRY.md", "sample entry");
+  put(entries, "2026-11-29/claude/meta.json", JSON.stringify({ agent: "claude" }));
+  put(entries, "2026-11-29/claude/ENTRY.md", "first real night");
+  put(entries, "2026-11-29/claude/files/old.txt", "older file");
+  put(entries, "2026-11-30/claude/meta.json", JSON.stringify({ agent: "claude" }));
+  put(entries, "2026-11-30/claude/ENTRY.md", "second real night");
+  put(entries, "2026-11-30/claude/files/project/main.py", "print(1)");
+  put(entries, "2026-11-30/claude/files/journal/my-notes.md", "notes I kept");
+  put(entries, "2026-11-30/claude/images/chart.png", PNG);
+  put(entries, "2026-11-30/claude/log.jsonl", "{}");
+  put(entries, "2026-11-30/gemini/meta.json", JSON.stringify({ agent: "gemini" }));
+  put(entries, "2026-11-30/gemini/ENTRY.md", "gemini's entry");
+  put(entries, "2026-12-05/claude/meta.json", JSON.stringify({ agent: "claude" }));
+  put(entries, "2026-12-05/claude/ENTRY.md", "from the future");
+  return entries;
+}
+
+test("pastNights uses only real entries for this AI, before tonight", () => {
+  assert.deepEqual(pastNights(makeEntries(), "claude", "2026-12-01"), ["2026-11-29", "2026-11-30"]);
+});
+
+test("prepareWorkspace restores the latest files and only this AI's own journal", () => {
+  const ws = path.join(tmp(), "workspace");
+  const report = prepareWorkspace({ entriesDir: makeEntries(), agent: "claude", night: "2026-12-01", workspace: ws });
+  assert.equal(report.restoredFrom, "2026-11-30");
+  assert.equal(read(ws, "project/main.py"), "print(1)");
+  assert.ok(exists(ws, "images/chart.png"));
+  assert.ok(!exists(ws, "old.txt"), "only the latest night's files come back");
+  assert.equal(read(ws, "journal/2026-11-29.md"), "first real night");
+  assert.equal(read(ws, "journal/2026-11-30.md"), "second real night");
+  assert.equal(read(ws, "journal/my-notes.md"), "notes I kept");
+  assert.ok(!exists(ws, "journal/2026-11-28.md"), "samples never reach the journal");
+  assert.ok(!exists(ws, "journal/2026-12-05.md"));
+  assert.ok(!exists(ws, "log.jsonl") && !exists(ws, "meta.json") && !exists(ws, "ENTRY.md"));
+  assert.ok(!fs.readdirSync(path.join(ws, "journal")).some((f) => read(ws, `journal/${f}`).includes("gemini")));
+  assert.deepEqual(Object.keys(report.manifest).sort(), ["journal/2026-11-29.md", "journal/2026-11-30.md"]);
+});
+
+test("prepareWorkspace refuses a folder that isn't empty", () => {
+  const ws = tmp();
+  put(ws, "leftover.txt");
+  assert.throws(() => prepareWorkspace({ entriesDir: makeEntries(), agent: "claude", night: "2026-12-01", workspace: ws }));
+});
+
+// ---------- collecting ----------
+
+test("collect: entry, real pictures, files; journal copies and junk left out", () => {
+  const ws = path.join(tmp(), "workspace");
+  const { manifest } = prepareWorkspace({ entriesDir: makeEntries(), agent: "claude", night: "2026-12-01", workspace: ws });
+  put(ws, "ENTRY.md", "# Tonight\n\n## What I did\n\nThings.");
+  put(ws, "images/new.svg", SVG);
+  put(ws, "images/fake.png", "not a picture");
+  put(ws, "images/deep/nested.png", PNG);
+  put(ws, "journal/my-notes.md", "notes I kept, updated");
+  put(ws, "node_modules/x/index.js");
+  const out = path.join(tmp(), "out");
+  const r = collectWorkspace({ workspace: ws, out, manifest, maxBytes: 1024 * 1024, imageExtensions: ["png", "svg"] });
+
+  assert.ok(r.wroteEntry);
+  assert.deepEqual(fs.readdirSync(path.join(out, "images")).sort(), ["chart.png", "new.svg"]);
+  assert.ok(exists(out, "files/images/fake.png"), "a fake picture is kept as a plain file");
+  assert.ok(exists(out, "files/images/deep/nested.png"));
+  assert.ok(exists(out, "files/project/main.py"));
+  assert.equal(read(out, "files/journal/my-notes.md"), "notes I kept, updated");
+  assert.ok(!exists(out, "files/journal/2026-11-30.md"), "unchanged journal copies aren't the AI's work");
+  assert.ok(!exists(out, "files/node_modules"));
+  assert.ok(r.skipped.some((s) => s.path === "node_modules/"));
+});
+
+test("collect stops adding files at the size limit and says so", () => {
+  const ws = tmp();
+  put(ws, "a.bin", Buffer.alloc(600));
+  put(ws, "b.bin", Buffer.alloc(600));
+  const out = path.join(tmp(), "out");
+  const r = collectWorkspace({ workspace: ws, out, manifest: {}, maxBytes: 1000, imageExtensions: [] });
+  assert.equal(r.files, 1);
+  assert.ok(r.skipped.some((s) => s.path === "b.bin" && /size limit/.test(s.reason)));
+  assert.ok(!r.wroteEntry);
+});
+
+test("copyLog keeps the start and end of a very long log, whole lines only", () => {
+  const dir = tmp();
+  const lines = Array.from({ length: 2000 }, (_, i) => JSON.stringify({ n: i, pad: "x".repeat(40) }));
+  put(dir, "raw.jsonl", lines.join("\n") + "\n");
+  const r = copyLog(path.join(dir, "raw.jsonl"), path.join(dir, "log.jsonl"), 20_000);
+  assert.ok(r.truncated);
+  const kept = read(dir, "log.jsonl").trim().split("\n");
+  for (const l of kept) JSON.parse(l); // every line is still valid JSON
+  assert.equal(JSON.parse(kept[0]).n, 0);
+  assert.equal(JSON.parse(kept.at(-1)!).n, 1999);
+  assert.ok(kept.some((l) => l.includes("harness_note")));
+});
+
+// ---------- reading the log and writing meta.json ----------
+
+const line = (o: unknown) => JSON.stringify(o);
+const assistant = (id: string, model: string, usage: object, parent: string | null = null) =>
+  line({ type: "assistant", parent_tool_use_id: parent, message: { id, model, content: [], usage } });
+
+const finishedLog = [
+  line({ type: "system", subtype: "init", claude_code_version: "2.1.332", model: "claude-sonnet-5-5" }),
+  assistant("m1", "claude-sonnet-5-5", { input_tokens: 10, output_tokens: 5 }),
+  assistant("m1", "claude-sonnet-5-5", { input_tokens: 10, output_tokens: 7 }),
+  assistant("m2", "claude-haiku-5-5", { input_tokens: 3, output_tokens: 1 }, "toolu_1"),
+  line({
+    type: "result",
+    subtype: "success",
+    total_cost_usd: 1.234,
+    num_turns: 12,
+    modelUsage: {
+      "claude-sonnet-5-5": { inputTokens: 100, outputTokens: 50, cacheReadInputTokens: 1000, cacheCreationInputTokens: 200, webSearchRequests: 2 },
+      "claude-haiku-5-5": { inputTokens: 10, outputTokens: 5, cacheReadInputTokens: 0, cacheCreationInputTokens: 0, webSearchRequests: 0 },
+    },
+  }),
+].join("\n");
+
+test("summarizeClaudeLog reads the version, model, and Claude Code's own totals", () => {
+  const s = summarizeClaudeLog(finishedLog + "\nnot json\n");
+  assert.equal(s.cliVersion, "2.1.332");
+  assert.equal(s.modelId, "claude-sonnet-5-5");
+  assert.deepEqual(s.modelsUsed, ["claude-haiku-5-5", "claude-sonnet-5-5"]);
+  assert.equal(s.result?.costUsd, 1.234);
+  assert.deepEqual(s.result?.tokens, { input: 110, output: 55, cacheRead: 1000, cacheWrite: 200, cacheWrite5m: 0, cacheWrite1h: 0 });
+  assert.equal(s.result?.webSearches, 2);
+  // Repeated lines for the same reply are counted once (the last one).
+  assert.equal(s.messageTokens["claude-sonnet-5-5"].output, 7);
+});
+
+test("a cut-off run gets an estimated cost from its replies", () => {
+  const s = summarizeClaudeLog(
+    assistant("m1", "claude-sonnet-5-5", {
+      input_tokens: 1_000_000,
+      output_tokens: 100_000,
+      cache_read_input_tokens: 1_000_000,
+      cache_creation_input_tokens: 1_000_000,
+      cache_creation: { ephemeral_5m_input_tokens: 0, ephemeral_1h_input_tokens: 1_000_000 },
+    }),
+  );
+  assert.equal(s.result, null);
+  // 2 + 1 + 0.1 + 4 dollars
+  assert.equal(estimateCost(s.messageTokens, claude.pricing_usd_per_million_tokens), 7.1);
+  assert.equal(estimateCost({ unknown: s.messageTokens["claude-sonnet-5-5"] }, claude.pricing_usd_per_million_tokens), null);
+});
+
+test("decideStatus", () => {
+  const ok = summarizeClaudeLog(finishedLog);
+  const none = summarizeClaudeLog("");
+  const base = { durationSeconds: 100, timeLimitMinutes: 20 };
+  assert.equal(decideStatus({ ...base, exitCode: 0, summary: ok }), "completed");
+  assert.equal(decideStatus({ ...base, exitCode: 124, summary: ok }), "timed_out");
+  assert.equal(decideStatus({ ...base, exitCode: 137, summary: ok }), "failed");
+  assert.equal(decideStatus({ exitCode: 137, durationSeconds: 1300, timeLimitMinutes: 20, summary: ok }), "timed_out");
+  assert.equal(decideStatus({ ...base, exitCode: 1, summary: ok }), "failed");
+  assert.equal(decideStatus({ ...base, exitCode: 1, summary: none }), "harness_error");
+  assert.equal(decideStatus({ ...base, exitCode: 125, summary: ok }), "harness_error");
+  assert.equal(decideStatus({ ...base, exitCode: null, summary: ok }), "harness_error");
+  const capped = summarizeClaudeLog(line({ type: "result", subtype: "error_max_budget_usd", total_cost_usd: 3.1 }));
+  assert.equal(decideStatus({ ...base, exitCode: 1, summary: capped }), "budget_cap");
+});
+
+const emptyCollect = { wroteEntry: true, images: 0, files: 2, bytes: 10, skipped: [], skippedCount: 0 };
+
+test("buildMeta records facts from the harness and the log", () => {
+  const meta = buildMeta({
+    agent: claude,
+    promptVersion: 1,
+    timeLimitMinutes: 20,
+    startedAt: "2026-12-04T08:07:00Z",
+    endedAt: "2026-12-04T08:21:30Z",
+    exitCode: 0,
+    runUrl: "https://github.com/o/r/actions/runs/1",
+    test: false,
+    summary: summarizeClaudeLog(finishedLog),
+    collect: emptyCollect,
+    logTruncated: false,
+    secretsRedacted: 0,
+    redactedFiles: [],
+    stderrTail: "",
+  });
+  assert.equal(meta.status, "completed");
+  assert.equal(meta.duration_seconds, 870);
+  assert.equal(meta.model_id, "claude-sonnet-5-5");
+  assert.equal(meta.cli_version, "2.1.332");
+  assert.equal(meta.cost_usd, 1.234);
+  assert.equal(meta.cost_source, "cli");
+  assert.deepEqual(meta.usage, { input_tokens: 110, output_tokens: 55, cache_read_tokens: 1000, cache_write_tokens: 200, web_searches: 2 });
+  assert.equal(meta.sample, undefined);
+  assert.equal(meta.harness_note, undefined);
+});
+
+test("buildMeta marks test runs as samples", () => {
+  const meta = buildMeta({
+    agent: claude,
+    promptVersion: 1,
+    timeLimitMinutes: 2,
+    startedAt: "2026-12-04T08:07:00Z",
+    endedAt: "2026-12-04T08:07:05Z",
+    exitCode: 0,
+    test: true,
+    summary: summarizeClaudeLog(""),
+    collect: emptyCollect,
+    logTruncated: false,
+    secretsRedacted: 3,
+    redactedFiles: ["log.jsonl"],
+    stderrTail: "",
+  });
+  assert.equal(meta.sample, true);
+  assert.equal(meta.test_run, true);
+  assert.equal(meta.secrets_redacted, 3);
+});
+
+// ---------- publishing ----------
+
+function repoWithArtifact(withArtifact: boolean) {
+  const repo = tmp();
+  fs.mkdirSync(path.join(repo, "entries"));
+  const artifacts = tmp();
+  if (withArtifact) {
+    const a = path.join(artifacts, "entry-claude");
+    put(a, "meta.json", JSON.stringify({ agent: "someone-else", status: "completed", secrets_redacted: 0, wrote_entry: true }));
+    put(a, "ENTRY.md", "# Hello @octocat\n\nA leftover token: " + "gh" + "p_" + "B2".repeat(18));
+    put(a, "log.jsonl", "{}\n");
+    put(a, "images/ok.svg", SVG);
+    put(a, "images/bad.svg", "<html>not an svg</html>");
+    put(a, "files/a.txt", "fine");
+    put(a, "unexpected.sh", "echo hi");
+  }
+  return { repo, artifacts };
+}
+
+const publishArgs = (repo: string, artifacts: string, test = false) => ({
+  repoRoot: repo,
+  night: "2026-12-04",
+  agents: [claude],
+  artifactsDir: artifacts,
+  test,
+  promptVersion: 1,
+  timeLimitMinutes: 20,
+  maxEntryBytes: 1024 * 1024,
+  maxLogBytes: 1024 * 1024,
+  imageExtensions: ["png", "svg"],
+});
+
+test("publish places a checked entry and scans it a second time", () => {
+  const { repo, artifacts } = repoWithArtifact(true);
+  const [r] = publishNight(publishArgs(repo, artifacts));
+  const dest = path.join(repo, "entries", "2026-12-04", "claude");
+  assert.equal(r.problem, null);
+  assert.equal(r.secondScanHits, 1);
+  assert.match(read(dest, "ENTRY.md"), /\[REDACTED\]/);
+  assert.ok(exists(dest, "images/ok.svg"));
+  assert.ok(!exists(dest, "images/bad.svg"));
+  assert.ok(!exists(dest, "unexpected.sh"));
+  const meta = JSON.parse(read(dest, "meta.json"));
+  assert.equal(meta.agent, "claude", "the agent name comes from the harness, not the upload");
+  assert.equal(meta.secrets_redacted, 1);
+  // Nothing the AI wrote (like an @mention) goes into the pull request text.
+  const { title, body } = pullRequestText("2026-12-04", [r], false);
+  assert.equal(title, "Night of December 4, 2026");
+  assert.ok(!body.includes("octocat"));
+  assert.match(body, /1 found and replaced/);
+});
+
+test("publish still records a night when nothing was collected", () => {
+  const { repo, artifacts } = repoWithArtifact(false);
+  const [r] = publishNight(publishArgs(repo, artifacts, true));
+  const meta = JSON.parse(read(path.join(repo, "entries", "2026-12-04", "claude"), "meta.json"));
+  assert.equal(meta.status, "harness_error");
+  assert.equal(meta.sample, true);
+  assert.ok(r.problem);
+  assert.match(pullRequestText("2026-12-04", [r], true).title, /^\[Test run/);
+});
+
+test("publish refuses to overwrite an existing entry", () => {
+  const { repo, artifacts } = repoWithArtifact(true);
+  put(repo, "entries/2026-12-04/claude/meta.json", "{}");
+  assert.throws(() => publishNight(publishArgs(repo, artifacts)), /already exists/);
+});

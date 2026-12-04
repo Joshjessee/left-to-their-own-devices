@@ -6,7 +6,7 @@
     "dev": "node scripts/copy-media.mjs && next dev",
     "build": "node scripts/copy-media.mjs && next build",
     "start": "next start",
-    "test": "node --test \"lib/**/*.test.ts\"",
+    "test": "node --test \"lib/**/*.test.ts\" \"harness/**/*.test.ts\"",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
