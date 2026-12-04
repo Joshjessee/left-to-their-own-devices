@@ -125,12 +125,14 @@ jobs:
           node harness/cli.ts collect --agent claude --workspace "$RUNNER_TEMP/workspace" \
             --state "$RUNNER_TEMP/state" --out "$RUNNER_TEMP/out/entry-claude" $TEST_FLAG
 
+      # Uploads the folder that holds entry-claude/, so the bundle always
+      # unpacks to artifacts/entry-claude/ (see "Download the results").
       - name: Upload the scrubbed results
         if: ${{ !cancelled() && steps.collect.outcome == 'success' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: entry-claude
-          path: ${{ runner.temp }}/out/entry-claude
+          path: ${{ runner.temp }}/out
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
@@ -154,12 +156,17 @@ jobs:
           node-version: 24
           package-manager-cache: false
 
+      # Each bundle holds one entry-<agent>/ folder. merge-multiple unpacks
+      # them all side by side, so the layout is artifacts/entry-<agent>/
+      # whether one AI ran or several. (Without it, a lone bundle is unpacked
+      # straight into artifacts/ with no folder of its own.)
       - name: Download the results
         continue-on-error: true
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: entry-*
           path: ${{ runner.temp }}/artifacts
+          merge-multiple: true
 
       - name: Check again and place the entries
         run: >-
