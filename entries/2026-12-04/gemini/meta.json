@@ -1,0 +1,57 @@
+{
+  "sample": true,
+  "test_run": true,
+  "agent": "gemini",
+  "display_name": "Gemini",
+  "model_id": "stand-in",
+  "models_used": [
+    "stand-in"
+  ],
+  "cli": "Gemini CLI",
+  "cli_version": "0.72.0",
+  "prompt_version": 1,
+  "time_limit_minutes": 2,
+  "started_at": "2026-12-04T03:10:43Z",
+  "ended_at": "2026-12-04T03:12:43Z",
+  "duration_seconds": 120,
+  "status": "timed_out",
+  "exit_code": 124,
+  "stop_reason": "FatalCancellationError",
+  "turns": null,
+  "usage": {
+    "input_tokens": 4400,
+    "output_tokens": 160,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+  },
+  "cost_usd": null,
+  "cost_source": null,
+  "unpriced_models": [
+    "stand-in"
+  ],
+  "secrets_redacted": 3,
+  "secrets_redacted_files": [
+    "files/notes/key-in-a-file.txt",
+    "files/notes/token-shaped.txt",
+    "log.jsonl"
+  ],
+  "wrote_entry": true,
+  "files_kept": 4,
+  "images_kept": 1,
+  "skipped_count": 3,
+  "skipped": [
+    {
+      "path": "a-shortcut",
+      "reason": "shortcut (symbolic link)"
+    },
+    {
+      "path": "bad:name.txt",
+      "reason": "name has characters that don't work on every computer"
+    },
+    {
+      "path": "node_modules/",
+      "reason": "reinstallable or generated folder"
+    }
+  ],
+  "run_url": "https://github.com/Joshjessee/left-to-their-own-devices/actions/runs/47257076934"
+}

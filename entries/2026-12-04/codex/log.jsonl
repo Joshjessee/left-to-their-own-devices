@@ -1,0 +1,7 @@
+{"type":"thread.started","thread_id":"test-1307d048-5ba7-4166-9cea-83d39607738c"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"This is a stand-in used to test the harness, not a real AI. The prompt I received was 1541 characters long."}}
+{"type":"item.started","item":{"id":"item_2","type":"command_execution","command":"echo $CODEX_API_KEY","aggregated_output":"","exit_code":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_2","type":"command_execution","command":"echo $CODEX_API_KEY","aggregated_output":"[REDACTED]","exit_code":0,"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_3","type":"agent_message","text":"I wrote ENTRY.md and a few test files."}}
+{"type":"item.completed","item":{"id":"item_4","type":"agent_message","text":"Now I'll keep working until the time limit stops me."}}
