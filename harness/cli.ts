@@ -164,7 +164,13 @@ function collect() {
   // Scrub everything before it can leave this machine.
   const secrets = [process.env.AGENT_SECRET ?? ""];
   const scan = redactDir(out, secrets);
-  const stderrTail = redactText(tailText(path.join(state, "stderr.txt"), 4000), secrets).text;
+  // The error output goes into meta.json, so what's found there counts too.
+  const stderr = redactText(tailText(path.join(state, "stderr.txt"), 4000), secrets);
+  const stderrTail = stderr.text;
+  if (stderr.count > 0) {
+    scan.total += stderr.count;
+    scan.findings.push({ file: "meta.json (stderr_tail)", count: stderr.count, action: "replaced" });
+  }
 
   const meta = buildMeta({
     agent,
