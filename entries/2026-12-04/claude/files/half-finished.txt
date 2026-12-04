@@ -1,0 +1,1 @@
+This run stops with an error before writing an entry.

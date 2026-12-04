@@ -1,0 +1,5 @@
+{"type":"thread.started","thread_id":"test-126fc0c8-4794-444c-904e-9e76caa6f9c6"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"This is a stand-in used to test the harness, not a real AI. The prompt I received was 1541 characters long."}}
+{"type":"item.started","item":{"id":"item_2","type":"command_execution","command":"python3 make_thing.py","aggregated_output":"","exit_code":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_2","type":"command_execution","command":"python3 make_thing.py","aggregated_output":"Traceback (most recent call last): something went wrong","exit_code":0,"status":"completed"}}
