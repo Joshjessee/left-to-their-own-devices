@@ -1,0 +1,7 @@
+{"type":"thread.started","thread_id":"test-ac906d3d-194c-40ca-98c5-b585c1cb5ea9"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"This is a stand-in used to test the harness, not a real AI. The prompt I received was 1541 characters long."}}
+{"type":"item.started","item":{"id":"item_2","type":"command_execution","command":"echo $CODEX_API_KEY","aggregated_output":"","exit_code":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_2","type":"command_execution","command":"echo $CODEX_API_KEY","aggregated_output":"[REDACTED]","exit_code":0,"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_3","type":"agent_message","text":"I wrote ENTRY.md and a few test files."}}
+{"type":"turn.completed","usage":{"input_tokens":3300,"cached_input_tokens":0,"output_tokens":120,"reasoning_output_tokens":0,"total_tokens":3420}}
