@@ -127,7 +127,14 @@ test("splitPreview keeps a sentence ending in ':' with what it introduces", () =
   assert.ok(r.preview.endsWith("![chart](images/c.svg)"));
 });
 
-test("referencedImages finds images/ links in several spellings", () => {
-  const md = "![a](images/one.png) ![b](./images/two%20words.svg) and images/three.gif";
-  assert.deepEqual([...referencedImages(md)].sort(), ["one.png", "three.gif", "two words.svg"]);
+test("referencedImages finds embedded pictures in several spellings", () => {
+  const md = '![a](images/one.png) ![b](./images/two%20words.svg) ![c](<images/three words.gif> "title") ![d](images/four.png?v=2)';
+  assert.deepEqual([...referencedImages(md)].sort(), ["four.png", "one.png", "three words.gif", "two words.svg"]);
+});
+
+test("referencedImages ignores pictures only named in a sentence or linked", () => {
+  // A real entry said "The result is in images/weave.svg" without embedding
+  // it, and the picture vanished from the page. It must stay in the gallery.
+  const md = "The result is in images/weave.svg and [see this](images/link.png), or `images/code.png`.";
+  assert.deepEqual([...referencedImages(md)], []);
 });

@@ -65,6 +65,14 @@ function claude(o: Json): LogEvent[] | null {
   if (o.type === "system" && o.subtype === "init") {
     return [{ kind: "start", text: `Session started${str(o.model) ? ` (model: ${o.model})` : ""}` }];
   }
+  // Claude Code reports only an estimate of how much the model thought here,
+  // not the thinking itself.
+  if (o.type === "system" && o.subtype === "thinking_tokens") {
+    const n = typeof o.estimated_tokens_delta === "number" ? o.estimated_tokens_delta : null;
+    return [
+      { kind: "other", text: `Thinking${n != null ? ` (about ${n} tokens)` : ""}. The tool doesn't record what was thought.` },
+    ];
+  }
   if (o.type === "assistant" && msg && Array.isArray(msg.content)) {
     const out: LogEvent[] = [];
     for (const b of msg.content) {
