@@ -200,13 +200,21 @@ jobs:
           PREFIX: ${{ inputs.test_run != 'off' && 'test' || 'night' }}
         run: |
           branch="$PREFIX/$NIGHT-run$RUN_NUMBER"
+          # The pull request goes into the branch this run started from (main
+          # for scheduled runs), so it shows only this night's files.
+          base="$GITHUB_REF_NAME"
+          if [ "$base" != "main" ]; then
+            { printf '> **Started from the branch `%s`, so this pull request goes into that branch. Merging it publishes nothing yet.**\n\n' "$base"
+              cat "$RUNNER_TEMP/pr/pr-body.md"; } > "$RUNNER_TEMP/pr/body-branch.md"
+            mv "$RUNNER_TEMP/pr/body-branch.md" "$RUNNER_TEMP/pr/pr-body.md"
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch --quiet -c "$branch"
           git add --force -- "entries/$NIGHT"
           git commit --quiet -F "$RUNNER_TEMP/pr/pr-title.txt"
           git push --quiet origin "$branch"
-          if url=$(gh pr create --base main --head "$branch" \
+          if url=$(gh pr create --base "$base" --head "$branch" \
                      --title "$(cat "$RUNNER_TEMP/pr/pr-title.txt")" --body-file "$RUNNER_TEMP/pr/pr-body.md"); then
             echo "Pull request: $url" | tee -a "$GITHUB_STEP_SUMMARY"
           else
