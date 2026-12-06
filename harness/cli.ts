@@ -1,6 +1,6 @@
 // Command-line entry points used by .github/workflows/nightly.yml.
 //
-//   node harness/cli.ts setup     --agents claude,codex,gemini [--only codex,...] [--night YYYY-MM-DD] [--skip-existing] [--test]
+//   node harness/cli.ts setup     --agents claude,codex,gemini [--only codex,...] [--night YYYY-MM-DD] [--scheduled] [--skip-existing] [--test]
 //   node harness/cli.ts prepare   --agent ID --night D --workspace W --state S [--test]
 //   node harness/cli.ts collect   --agent ID --workspace W --state S --out O [--test]
 //   node harness/cli.ts publish   --agents claude,codex,gemini --night D --artifacts A --state S [--test]
@@ -27,6 +27,9 @@ type HarnessConfig = {
   max_log_mb: number;
   allowed_image_extensions: string[];
   timezone: string;
+  /** A scheduled run that GitHub starts before this hour (local time) still
+   *  counts for the previous evening's night. */
+  scheduled_run_cutoff_hour?: number;
 };
 
 /** Test runs use a short time limit so a "timeout" test doesn't take 20 minutes. */
@@ -78,6 +81,7 @@ const { positionals, values } = parseArgs({
     agent: { type: "string" },
     agents: { type: "string" },
     only: { type: "string" },
+    scheduled: { type: "boolean", default: false },
     "skip-existing": { type: "boolean", default: false },
     night: { type: "string" },
     workspace: { type: "string" },
@@ -113,8 +117,17 @@ function pickAgents(): AgentConfig[] {
 
 function setup() {
   const c = config();
-  const night = values.night?.trim() || nightFor(new Date(), c.timezone);
+  const now = new Date();
+  // GitHub sometimes starts the 1:07 a.m. scheduled run hours late, so a
+  // scheduled run keeps counting for the previous evening until a later hour.
+  // A run started by hand switches to tonight at noon.
+  const cutoffHour = values.scheduled ? (c.scheduled_run_cutoff_hour ?? 12) : 12;
+  const night = values.night?.trim() || nightFor(now, c.timezone, cutoffHour);
   if (!isValidDate(night)) throw new Error(`Not a valid date: ${night}`);
+  if (values.scheduled) {
+    const started = new Intl.DateTimeFormat("en-US", { timeZone: c.timezone, timeStyle: "short" }).format(now);
+    console.log(`Scheduled run started at ${started} (${c.timezone}): the night of ${night}.`);
+  }
   const agents: AgentConfig[] = [];
   for (const a of pickAgents()) {
     const existing = path.join(ROOT, "entries", night, a.id);

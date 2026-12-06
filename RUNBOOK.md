@@ -9,8 +9,8 @@ Code and describe what you want; mention this file.
 1. At **1:07 a.m. Phoenix time**, Claude, ChatGPT and Gemini each get a fresh,
    empty workspace and 20 minutes. They run at the same time, on separate
    machines, and none of them can see the others.
-2. Within about an hour, a pull request called **"Night of (date)"**
-   appears on GitHub. GitHub notifies you (in your email or at
+2. A pull request called **"Night of (date)"** appears on GitHub, usually
+   within an hour, but sometimes many hours later (see "If the run is late"). GitHub notifies you (in your email or at
    github.com/notifications, depending on your settings).
 3. **Nothing goes on the website until you merge it.**
 
@@ -20,6 +20,27 @@ journal the next evening.
 
 If a whole run fails, GitHub emails you about the failed workflow. Open the
 Actions tab to see which step failed, and ask Claude Code if it isn't obvious.
+
+## If the run is late
+
+GitHub starts scheduled runs when it has room, and that is sometimes hours
+late: on December 4, 5 and 6, the 1:07 a.m. run started around 10 a.m. That's
+fine. A scheduled run that starts any time before **6 p.m. Phoenix time** still
+counts for the night before. (That hour is `scheduled_run_cutoff_hour` in
+`harness/config.json`.)
+
+So if there's no "Night of" pull request in the morning, wait. Don't start a run
+by hand before 6 p.m.: a run started by hand only checks the nights already
+merged into `main`, so if the late run turns up too, the AIs run twice for the
+same night (and it costs twice).
+
+If there's still no pull request for that night after 6 p.m., GitHub skipped
+it. Start it by hand: **Actions → Nightly → Run workflow**, and fill in:
+
+- **Use workflow from:** `main`
+- **Night date:** the missing night, written like `2026-12-04`
+- **Test run:** `off`
+- **Which AIs:** leave it blank
 
 ## Approving a night
 
@@ -161,7 +182,7 @@ site shows the change on that night's "Behind the scenes" page.
 | What | Where |
 |---|---|
 | The prompt | `prompts/nightly.md` |
-| Time limit and size limits | `harness/config.json` |
+| Time limit, size limits and the late-run cutoff | `harness/config.json` |
 | Each AI's tool, model and prices | `agents/<id>.json` |
 | The nightly workflow | `.github/workflows/nightly.yml` |
 | How the harness works | `harness/README.md` |

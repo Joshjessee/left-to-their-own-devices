@@ -13,11 +13,18 @@ import fs from "node:fs";
 import path from "node:path";
 import { copyPlainFile, isPlainDir, isPlainFile, isValidDate, neverGotToWork, readJson, walk } from "./files.ts";
 
-/** The night a run belongs to: the local date 12 hours before `now`, so a
- *  run just after midnight (or on the following morning) counts as the
- *  previous evening's night. */
-export function nightFor(now: Date, timeZone: string): string {
-  const earlier = new Date(now.getTime() - 12 * 60 * 60 * 1000);
+/** The night a run belongs to. A run that starts before `cutoffHour` o'clock
+ *  local time counts as the previous evening's night; from then on, as
+ *  tonight's. That is the local date `cutoffHour` hours before `now`.
+ *
+ *  The default, noon, is for runs started by hand. Scheduled runs pass a later
+ *  cutoff (`scheduled_run_cutoff_hour` in harness/config.json), because GitHub
+ *  sometimes starts the 1:07 a.m. run many hours late. */
+export function nightFor(now: Date, timeZone: string, cutoffHour = 12): string {
+  if (!Number.isInteger(cutoffHour) || cutoffHour < 1 || cutoffHour > 23) {
+    throw new Error(`The cutoff hour must be a whole number from 1 to 23, not ${cutoffHour}`);
+  }
+  const earlier = new Date(now.getTime() - cutoffHour * 60 * 60 * 1000);
   return new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(
     earlier,
   );

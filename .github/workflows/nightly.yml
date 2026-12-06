@@ -49,6 +49,10 @@ env:
   # Scheduled runs leave out any AI that already has tonight's entry (for
   # example, one run by hand earlier the same evening) instead of failing.
   SKIP_FLAG: ${{ github.event_name == 'schedule' && '--skip-existing' || '' }}
+  # GitHub sometimes starts scheduled runs hours late. A scheduled run still
+  # counts for the previous evening until scheduled_run_cutoff_hour in
+  # harness/config.json (6 p.m. Phoenix); a run started by hand, until noon.
+  SCHEDULED_FLAG: ${{ github.event_name == 'schedule' && '--scheduled' || '' }}
   # Every AI that takes part. Each needs agents/<id>.json. Scheduled runs use
   # all of them; "Which AIs" can pick some for a run started by hand.
   AGENTS: claude,codex,gemini
@@ -82,7 +86,7 @@ jobs:
         env:
           NIGHT: ${{ inputs.night }}
           ONLY: ${{ inputs.only }}
-        run: node harness/cli.ts setup --agents "$AGENTS" --only "$ONLY" --night "$NIGHT" $SKIP_FLAG $TEST_FLAG
+        run: node harness/cli.ts setup --agents "$AGENTS" --only "$ONLY" --night "$NIGHT" $SCHEDULED_FLAG $SKIP_FLAG $TEST_FLAG
 
   # One job per AI, all at the same time, each on its own fresh machine with
   # the same time limit. The list comes from setup (built from agents/<id>.json);
