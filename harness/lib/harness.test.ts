@@ -17,6 +17,7 @@ import {
   type AgentConfig,
 } from "./meta.ts";
 import { nightFor, pastNights, prepareWorkspace } from "./prepare.ts";
+import { githubBranchReader, nightInBranches, planNight, type BranchReader } from "./plan.ts";
 import { isReplaceable, publishNight, pullRequestText } from "./publish.ts";
 import { redactDir, redactText } from "./redact.ts";
 
@@ -137,6 +138,20 @@ test("nightFor: a scheduled run GitHub starts late still counts as the previous 
   assert.equal(nightFor(new Date("2026-12-06T01:00:00Z"), tz, 18), "2026-12-05");
   // The on-time 1:07 a.m. run is the previous evening either way.
   assert.equal(nightFor(new Date("2026-12-05T08:07:00Z"), tz, 18), "2026-12-04");
+});
+
+test("nightFor: with the 11 p.m. cutoff, even a run GitHub starts 15+ hours late counts as last night", () => {
+  const tz = "America/Phoenix";
+  // December 9, 2026: GitHub started the 1:07 a.m. run at 4:24 p.m.
+  assert.equal(nightFor(new Date("2026-12-09T23:24:00Z"), tz, 23), "2026-12-08");
+  // The last backup (2:37 a.m.) started 20 hours late: still last night.
+  assert.equal(nightFor(new Date("2026-12-10T05:37:00Z"), tz, 23), "2026-12-08");
+  // One minute before 11 p.m., and 11 p.m. itself.
+  assert.equal(nightFor(new Date("2026-12-10T05:59:00Z"), tz, 23), "2026-12-08");
+  assert.equal(nightFor(new Date("2026-12-10T06:00:00Z"), tz, 23), "2026-12-09");
+  // The on-time runs: 1:07 and 2:37 a.m.
+  assert.equal(nightFor(new Date("2026-12-10T08:07:00Z"), tz, 23), "2026-12-09");
+  assert.equal(nightFor(new Date("2026-12-10T09:37:00Z"), tz, 23), "2026-12-09");
 });
 
 test("nightFor: refuses a cutoff hour that isn't a whole hour from 1 to 23", () => {
@@ -578,4 +593,160 @@ test("a re-run replaces a run that never got to work, and says so", () => {
   const meta = JSON.parse(read(old, "meta.json"));
   assert.equal(meta.replaced_earlier_run, "https://example.test/run/1");
   assert.match(pullRequestText("2026-12-04", [r], false).body, /second attempt at this night/);
+});
+
+// ---------- which AIs a run starts ----------
+
+/** A stand-in for GitHub: branch name → folders under entries/<night>/. */
+const fakeBranches = (branches: Record<string, string[]>): BranchReader => ({
+  async branches(prefix) {
+    return Object.keys(branches).filter((b) => b.startsWith(prefix));
+  },
+  async foldersIn(branch) {
+    return branches[branch] ?? [];
+  },
+});
+
+test("nightInBranches finds AIs whose night is waiting in a branch, earliest run first", async () => {
+  const found = await nightInBranches(
+    "2026-12-06",
+    fakeBranches({
+      "night/2026-12-06-run16": ["claude", "codex"],
+      "night/2026-12-06-run9": ["claude"],
+      "night/2026-12-05-run15": ["gemini"], // another night
+      "test/2026-12-06-run17": ["gemini"], // a test run doesn't count
+    }),
+  );
+  assert.deepEqual(Object.fromEntries(found), {
+    claude: "night/2026-12-06-run9",
+    codex: "night/2026-12-06-run16",
+  });
+  await assert.rejects(nightInBranches("2026-12-06/../x", fakeBranches({})), /Not a valid date/);
+});
+
+test("planNight: a scheduled run leaves out AIs that already have the night, merged or waiting", () => {
+  const repo = tmp();
+  put(repo, "entries/2026-12-06/claude/meta.json", JSON.stringify({ status: "completed" }));
+  const plan = planNight({
+    agents: [claude, codex, gemini],
+    night: "2026-12-06",
+    entriesDir: path.join(repo, "entries"),
+    inBranches: new Map([["codex", "night/2026-12-06-run16"]]),
+    skipExisting: true,
+  });
+  assert.deepEqual(
+    plan.run.map((a) => a.id),
+    ["gemini"],
+  );
+  assert.match(plan.notes.join("\n"), /Skipping claude: entries\/2026-12-06\/claude already exists/);
+  assert.match(plan.notes.join("\n"), /Skipping codex: .*night\/2026-12-06-run16/);
+
+  // An earlier run already made the whole night: nothing to do.
+  const none = planNight({
+    agents: [claude, codex],
+    night: "2026-12-06",
+    entriesDir: path.join(repo, "entries"),
+    inBranches: new Map([["codex", "night/2026-12-06-run16"]]),
+    skipExisting: true,
+  });
+  assert.equal(none.run.length, 0);
+});
+
+test("planNight: a run started by hand refuses a night that's waiting in a pull request", () => {
+  const repo = tmp();
+  const args = {
+    agents: [claude, codex, gemini],
+    night: "2026-12-06",
+    entriesDir: path.join(repo, "entries"),
+    skipExisting: false,
+  };
+  assert.deepEqual(
+    planNight({ ...args, inBranches: new Map() }).run.map((a) => a.id),
+    ["claude", "codex", "gemini"],
+  );
+  assert.throws(
+    () => planNight({ ...args, inBranches: new Map([["gemini", "night/2026-12-06-run16"]]) }),
+    /gemini already has the night of 2026-12-06: it's in the branch night\/2026-12-06-run16/,
+  );
+});
+
+test("planNight: on main, only a run that never got to work can be redone, even if its branch is still there", () => {
+  const repo = tmp();
+  const args = {
+    agents: [claude],
+    night: "2026-12-06",
+    entriesDir: path.join(repo, "entries"),
+    // The merged night's branch isn't deleted, and holds the same entry.
+    inBranches: new Map([["claude", "night/2026-12-06-run16"]]),
+    skipExisting: false,
+  };
+  put(repo, "entries/2026-12-06/claude/meta.json", JSON.stringify({ status: "harness_error" }));
+  const plan = planNight(args);
+  assert.deepEqual(
+    plan.run.map((a) => a.id),
+    ["claude"],
+  );
+  assert.match(plan.notes[0], /Re-running claude/);
+
+  put(repo, "entries/2026-12-06/claude/meta.json", JSON.stringify({ status: "timed_out" }));
+  assert.throws(() => planNight(args), /entries\/2026-12-06\/claude already exists/);
+});
+
+/** A stand-in for fetch that answers from a list and records what was asked. */
+function fakeFetch(answers: Array<{ status: number; body?: unknown } | Error>) {
+  const calls: Array<{ url: string; auth: string }> = [];
+  const fn = (async (url: string | URL | Request, init?: RequestInit) => {
+    calls.push({ url: String(url), auth: new Headers(init?.headers).get("authorization") ?? "" });
+    const next = answers.shift();
+    if (!next) throw new Error("no more answers");
+    if (next instanceof Error) throw next;
+    return new Response(next.body === undefined ? null : JSON.stringify(next.body), { status: next.status });
+  }) as typeof fetch;
+  return { fn, calls };
+}
+
+test("githubBranchReader asks GitHub for the night's branches and the AI folders in them", async () => {
+  const { fn, calls } = fakeFetch([
+    { status: 200, body: [{ ref: "refs/heads/night/2026-12-06-run16" }] },
+    {
+      status: 200,
+      body: [
+        { name: "claude", type: "dir" },
+        { name: "codex", type: "dir" },
+        { name: "notes.txt", type: "file" },
+      ],
+    },
+    { status: 404, body: { message: "Not Found" } },
+  ]);
+  const reader = githubBranchReader({ repo: "owner/repo", token: "t0ken", fetchFn: fn, retryDelayMs: 0 });
+  assert.deepEqual(await reader.branches("night/2026-12-06-run"), ["night/2026-12-06-run16"]);
+  assert.deepEqual(await reader.foldersIn("night/2026-12-06-run16", "2026-12-06"), ["claude", "codex"]);
+  // A branch without that night's folder.
+  assert.deepEqual(await reader.foldersIn("night/2026-12-06-run17", "2026-12-06"), []);
+  assert.equal(calls[0].url, "https://api.github.com/repos/owner/repo/git/matching-refs/heads/night/2026-12-06-run");
+  assert.equal(
+    calls[1].url,
+    "https://api.github.com/repos/owner/repo/contents/entries/2026-12-06?ref=night%2F2026-12-06-run16",
+  );
+  assert.equal(calls[0].auth, "Bearer t0ken");
+});
+
+test("githubBranchReader retries a passing problem, but never guesses when GitHub can't answer", async () => {
+  const flaky = fakeFetch([new Error("socket hang up"), { status: 502 }, { status: 200, body: [] }]);
+  const reader = githubBranchReader({ repo: "owner/repo", token: "t", fetchFn: flaky.fn, retryDelayMs: 0 });
+  assert.deepEqual(await reader.branches("night/2026-12-06-run"), []);
+  assert.equal(flaky.calls.length, 3);
+
+  const down = fakeFetch([{ status: 500 }, { status: 500 }, { status: 500 }]);
+  const r2 = githubBranchReader({ repo: "owner/repo", token: "t", fetchFn: down.fn, retryDelayMs: 0 });
+  await assert.rejects(r2.branches("night/2026-12-06-run"), /Couldn't check GitHub .*500/);
+
+  // A refused token won't get better by asking again.
+  const refused = fakeFetch([{ status: 403 }]);
+  const r3 = githubBranchReader({ repo: "owner/repo", token: "t", fetchFn: refused.fn, retryDelayMs: 0 });
+  await assert.rejects(r3.branches("night/2026-12-06-run"), /403/);
+  assert.equal(refused.calls.length, 1);
+
+  assert.throws(() => githubBranchReader({ repo: "owner/repo", token: "" }), /token is needed/);
+  assert.throws(() => githubBranchReader({ repo: "not a repo", token: "t" }), /Not a repository name/);
 });

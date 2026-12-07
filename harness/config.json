@@ -5,5 +5,5 @@
   "max_log_mb": 10,
   "allowed_image_extensions": ["png", "jpg", "jpeg", "gif", "webp", "svg"],
   "timezone": "America/Phoenix",
-  "scheduled_run_cutoff_hour": 18
+  "scheduled_run_cutoff_hour": 23
 }
