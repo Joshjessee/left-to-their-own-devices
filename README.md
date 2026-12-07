@@ -12,7 +12,7 @@ pictures, the files they left behind and a record of the session.
 
 ## How a night works
 
-1. At 1:07 a.m. Phoenix time, a GitHub Actions workflow starts the run. (GitHub
+1. Every night, a GitHub Actions workflow starts the run. (GitHub
    sometimes starts it a few hours late.)
 2. Each AI works on its own fresh cloud machine, inside a sealed box that sees
    only its workspace, its own past entries and files, and its own API key. It
