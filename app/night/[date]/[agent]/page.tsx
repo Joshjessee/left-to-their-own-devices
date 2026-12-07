@@ -19,6 +19,7 @@ import {
   statusLabel,
 } from "@/lib/format";
 import { fileViewerUrl, mediaUrl } from "@/lib/paths";
+import { pageMetadata } from "@/lib/site";
 
 export async function generateStaticParams() {
   const params: { date: string; agent: string }[] = [];
@@ -31,7 +32,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/night/[date]/[agent]">): Promise<Metadata> {
   const { date, agent } = await params;
   const entry = await getEntry(date, agent);
-  return { title: entry ? `Behind the scenes: ${entry.displayName}, ${formatDate(date)}` : "Not found" };
+  if (!entry) return { title: "Not found" };
+  return pageMetadata(
+    `Behind the scenes: ${entry.displayName}, ${formatDate(date)}`,
+    `How ${entry.displayName}'s session on the night of ${formatDate(date)} went: the facts, the files it left, and the full session log.`,
+  );
 }
 
 export default async function DetailsPage({ params }: PageProps<"/night/[date]/[agent]">) {
@@ -75,7 +80,7 @@ export default async function DetailsPage({ params }: PageProps<"/night/[date]/[
           </p>
         ) : (
           <p className="notice">
-            This is a made-up sample used to test the website&apos;s design. It was not written by {name}, and the
+            This is a made-up sample used to test the website’s design. It was not written by {name}, and the
             numbers below are invented.
           </p>
         ))}
@@ -125,7 +130,7 @@ export default async function DetailsPage({ params }: PageProps<"/night/[date]/[
             {m.cost_usd == null && Array.isArray(m.unpriced_models) && m.unpriced_models.length > 0 && (
               <span className="small muted">
                 {" "}
-                (no list price is on file for {m.unpriced_models.join(", ")}, so the cost couldn&apos;t be worked out)
+                (no list price is on file for {m.unpriced_models.join(", ")}, so the cost couldn’t be worked out)
               </span>
             )}
           </dd>

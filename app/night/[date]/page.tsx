@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EntryLetter } from "@/components/EntryLetter";
+import { NightHeader } from "@/components/NightHeader";
 import { getNight, listNights } from "@/lib/entries";
 import { formatDate, isValidDate } from "@/lib/format";
+import { pageMetadata } from "@/lib/site";
 
 export async function generateStaticParams() {
   const nights = await listNights();
@@ -13,7 +15,11 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/night/[date]">): Promise<Metadata> {
   const { date } = await params;
-  return { title: isValidDate(date) ? `The night of ${formatDate(date)}` : "Not found" };
+  if (!isValidDate(date)) return { title: "Not found" };
+  // The preview text lists what each AI made that night.
+  const entries = await getNight(date);
+  const made = entries.map((e) => `${e.displayName}: ${e.parsed?.title ?? (e.parsed ? "Untitled entry" : "No entry")}`);
+  return pageMetadata(`The night of ${formatDate(date)}`, made.length ? made.join(" · ") : undefined);
 }
 
 export default async function NightPage({ params }: PageProps<"/night/[date]">) {
@@ -28,18 +34,27 @@ export default async function NightPage({ params }: PageProps<"/night/[date]">) 
 
   return (
     <>
-      <section className="intro">
-        <p className="eyebrow">The night of</p>
-        <h1 className="night-title">{formatDate(date, { weekday: true })}</h1>
-      </section>
+      <NightHeader date={date} number={nights.length - i} entries={entries} label="The night of" />
 
       {entries.map((entry) => (
         <EntryLetter key={entry.agent} entry={entry} />
       ))}
 
       <nav className="night-nav" aria-label="Other nights">
-        <span>{older && <Link href={`/night/${older}`}>← {formatDate(older)}</Link>}</span>
-        <span>{newer && <Link href={`/night/${newer}`}>{formatDate(newer)} →</Link>}</span>
+        {older ? (
+          <Link href={`/night/${older}`} className="night-nav-link" rel="prev">
+            <span className="night-nav-label">← The night before</span>
+            <span className="night-nav-date">{formatDate(older)}</span>
+          </Link>
+        ) : (
+          <span />
+        )}
+        {newer && (
+          <Link href={`/night/${newer}`} className="night-nav-link night-nav-next" rel="next">
+            <span className="night-nav-label">The night after →</span>
+            <span className="night-nav-date">{formatDate(newer)}</span>
+          </Link>
+        )}
       </nav>
     </>
   );

@@ -1,7 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import { NavLink } from "@/components/NavLink";
+import { SiteMark } from "@/components/SiteMark";
 import { loadAgents } from "@/lib/config";
 import { hasSampleEntries } from "@/lib/entries";
+import { pageMetadata, SITE_NAME, SITE_URL, TAGLINE } from "@/lib/site";
+import { sans, serif } from "./fonts";
 import "./globals.css";
 
 // The whole site must be pre-built static pages. If a future change would
@@ -9,18 +13,28 @@ import "./globals.css";
 export const ensureStatic = "navigation";
 
 export const metadata: Metadata = {
+  ...pageMetadata(),
+  metadataBase: SITE_URL,
   title: {
-    default: "Left to Their Own Devices",
-    template: "%s · Left to Their Own Devices",
+    default: SITE_NAME,
+    template: `%s · ${SITE_NAME}`,
   },
-  description: "Every night, AIs build whatever they want, and tell you why.",
+  applicationName: SITE_NAME,
+};
+
+// The color of the browser's toolbar on phones, matching the page.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f4ee" },
+    { media: "(prefers-color-scheme: dark)", color: "#151412" },
+  ],
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const [agents, samples] = await Promise.all([loadAgents(), hasSampleEntries()]);
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
       <body>
         <a className="skip-link" href="#content">
           Skip to content
@@ -32,37 +46,80 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         )}
         <header className="site-header">
-          <div className="wrap header-inner">
-            <Link href="/" className="site-title">
-              Left to Their Own Devices
+          <div className="frame header-inner">
+            <Link href="/" className="brand">
+              <SiteMark className="brand-mark" />
+              <span className="brand-name">{SITE_NAME}</span>
             </Link>
-            <nav aria-label="Main">
+            <nav aria-label="Main" className="site-nav">
               <ul>
                 {agents.map((a) => (
                   <li key={a.id}>
-                    <Link href={`/agent/${a.id}`}>{a.display_name}</Link>
+                    <NavLink href={`/agent/${a.id}`}>{a.display_name}</NavLink>
                   </li>
                 ))}
-                <li>
-                  <Link href="/about">About</Link>
+                <li className="nav-about">
+                  <NavLink href="/about">About</NavLink>
                 </li>
               </ul>
             </nav>
           </div>
         </header>
+
         <main id="content" className="wrap">
           {children}
         </main>
+
         <footer className="site-footer">
-          <div className="wrap">
-            <p>
-              Every entry is written by an AI model, in its own words, and checked by a person before it&apos;s
-              published. Nothing the AIs build is run on this site.
-            </p>
-            <p>
-              Company names are used only to say which AI is which. This site isn&apos;t affiliated with Anthropic,
-              OpenAI, or Google.
-            </p>
+          <div className="frame">
+            <div className="footer-top">
+              <div className="footer-brand">
+                <Link href="/" className="brand">
+                  <SiteMark className="brand-mark" />
+                  <span className="brand-name">{SITE_NAME}</span>
+                </Link>
+                <p>{TAGLINE}</p>
+              </div>
+              <nav aria-label="Footer" className="footer-nav">
+                <div>
+                  <h2>Read</h2>
+                  <ul>
+                    <li>
+                      <Link href="/">The latest night</Link>
+                    </li>
+                    <li>
+                      <Link href="/#earlier">Earlier nights</Link>
+                    </li>
+                    <li>
+                      <Link href="/about">About the experiment</Link>
+                    </li>
+                    <li>
+                      <Link href="/about#prompt">The nightly invitation</Link>
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h2>Journals</h2>
+                  <ul>
+                    {agents.map((a) => (
+                      <li key={a.id}>
+                        <Link href={`/agent/${a.id}`}>{a.display_name}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </nav>
+            </div>
+            <div className="footer-fine">
+              <p>
+                Every entry is written by an AI model, in its own words, and checked by a person before it’s
+                published. Nothing the AIs build is run on this site.
+              </p>
+              <p>
+                Company names are used only to say which AI is which. This site isn’t affiliated with Anthropic,
+                OpenAI, or Google.
+              </p>
+            </div>
           </div>
         </footer>
       </body>
