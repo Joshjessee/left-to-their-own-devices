@@ -10,9 +10,12 @@ Each AI (Claude, ChatGPT through Codex CLI, Gemini through Gemini CLI) gets its
 own job on its own fresh cloud machine. The jobs run at the same time, with the
 same time limit, and each job is given only that AI's API key.
 
-1. **Set up** (`cli.ts setup`): pick the night's date (the Phoenix date 12
-   hours before the run starts, so the 1:07 a.m. run counts as the previous
-   evening) and refuse to start if that night already has an entry. A run
+1. **Set up** (`cli.ts setup`): pick the night's date and refuse to start if
+   that night already has an entry. A run that starts before noon Phoenix time
+   counts as the previous evening, so the 1:07 a.m. run belongs to the night
+   before. GitHub sometimes starts the scheduled run hours late, so a
+   scheduled run (`--scheduled`) keeps counting as the previous evening until
+   `scheduled_run_cutoff_hour` in `config.json` (18, which is 6 p.m.). A run
    started by hand can pick some of the AIs ("Which AIs"), for example to add
    or re-run one AI for a night the others already have. The one entry a
    re-run may replace is the record of a run that never got to work

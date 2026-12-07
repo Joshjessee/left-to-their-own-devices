@@ -125,6 +125,26 @@ test("nightFor: the scheduled 08:07 UTC run counts as the previous Phoenix eveni
   assert.equal(nightFor(new Date("2026-12-03T23:30:00Z"), "America/Phoenix"), "2026-12-03");
 });
 
+test("nightFor: a scheduled run GitHub starts late still counts as the previous evening until the cutoff", () => {
+  const tz = "America/Phoenix";
+  // December 5, 2026: GitHub started the 1:07 a.m. run at 10:07 a.m.
+  assert.equal(nightFor(new Date("2026-12-05T17:07:00Z"), tz, 18), "2026-12-04");
+  // 1:30 p.m.: past noon, so a run started by hand counts as tonight, a scheduled one as last night.
+  assert.equal(nightFor(new Date("2026-12-05T20:30:00Z"), tz), "2026-12-05");
+  assert.equal(nightFor(new Date("2026-12-05T20:30:00Z"), tz, 18), "2026-12-04");
+  // One minute before 6 p.m., and 6 p.m. itself.
+  assert.equal(nightFor(new Date("2026-12-06T00:59:00Z"), tz, 18), "2026-12-04");
+  assert.equal(nightFor(new Date("2026-12-06T01:00:00Z"), tz, 18), "2026-12-05");
+  // The on-time 1:07 a.m. run is the previous evening either way.
+  assert.equal(nightFor(new Date("2026-12-05T08:07:00Z"), tz, 18), "2026-12-04");
+});
+
+test("nightFor: refuses a cutoff hour that isn't a whole hour from 1 to 23", () => {
+  for (const bad of [0, 24, -1, 12.5, Number.NaN]) {
+    assert.throws(() => nightFor(new Date("2026-12-05T17:07:00Z"), "America/Phoenix", bad));
+  }
+});
+
 function makeEntries() {
   const entries = tmp();
   // A sample (must be ignored), two real Claude nights, another AI, and a future night.
