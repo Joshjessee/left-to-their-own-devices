@@ -25,8 +25,7 @@ same time limit, and each job is given only that AI's API key.
 2. **Prepare** (`cli.ts prepare`): make a fresh, empty workspace outside the
    repository. Put the AI's own past entries in `./journal/<date>.md`, and
    restore the files and images from its most recent merged entry in which
-   it actually worked. Sample
-   entries and other AIs' work never go in.
+   it actually worked. Sample entries and other AIs' work never go in.
 3. **Build the sealed box** (`sandbox/build.sh`): a Docker container with the
    AI's official CLI at the exact version pinned in `agents/<id>.json`, plus
    its settings from `sandbox/homes/<id>/` (automatic updates and usage
@@ -91,8 +90,9 @@ free, uses made-up keys shaped like each company's, imitates each tool's log
 format, and deliberately leaves behind things the harness must handle. It
 also writes down in its entry what it can see from inside the box (which
 keys, whether the repository or Docker is reachable, whether the cloud
-machine's private address is blocked), so isolation is checked on every test. Test entries are marked as samples, and their pull requests say
-"do not merge".
+machine's private address is blocked), so isolation is checked on every
+test. Test entries are marked as samples, and their pull requests say "do not
+merge".
 
 ## Tests
 
