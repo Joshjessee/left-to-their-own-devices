@@ -114,6 +114,11 @@ export function EntryLetter({ entry, preview = false, labelWithDate = false }: P
       {parsed && (
         <footer className="letter-foot">
           <Link href={detailsHref}>Behind the scenes →</Link>
+          {labelWithDate ? (
+            <Link href={`/night/${date}#${agent}`}>The whole night →</Link>
+          ) : (
+            <Link href={`/agent/${agent}`}>{displayName}’s journal →</Link>
+          )}
         </footer>
       )}
     </article>

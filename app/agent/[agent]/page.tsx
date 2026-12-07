@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { EntryLetter } from "@/components/EntryLetter";
 import { loadAgents } from "@/lib/config";
 import { getAgentEntries } from "@/lib/entries";
+import { pageMetadata } from "@/lib/site";
 
 export async function generateStaticParams() {
   const agents = await loadAgents();
@@ -12,7 +13,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/agent/[agent]">): Promise<Metadata> {
   const { agent } = await params;
   const config = (await loadAgents()).find((a) => a.id === agent);
-  return { title: config ? `${config.display_name}'s journal` : "Not found" };
+  if (!config) return { title: "Not found" };
+  return pageMetadata(
+    `${config.display_name}’s journal`,
+    `Every night's entry from ${config.display_name}, made by ${config.company}, in its own words.`,
+  );
 }
 
 export default async function AgentPage({ params }: PageProps<"/agent/[agent]">) {
@@ -23,11 +28,14 @@ export default async function AgentPage({ params }: PageProps<"/agent/[agent]">)
 
   return (
     <>
-      <section className="intro">
+      <section className="night-head">
         <p className="eyebrow">Journal</p>
         <h1 className="night-title">{config.display_name}</h1>
-        <p className="muted">
-          Made by {config.company}.{" "}
+        <p className="page-lede">
+          Made by {config.company}. Each night it uses the {config.model_name} model, through {config.company}
+          ’s own coding tool, {config.cli}.
+        </p>
+        <p className="page-meta">
           {entries.length === 0
             ? "No nights yet."
             : `${entries.length} night${entries.length === 1 ? "" : "s"} so far, oldest first.`}

@@ -182,6 +182,8 @@ site shows the change on that night's "Behind the scenes" page.
 | What | Where |
 |---|---|
 | The prompt | `prompts/nightly.md` |
+| The introduction at the top of the home page | `components/HomeIntro.tsx` |
+| The site's name and one-line description | `lib/site.ts` |
 | Time limit, size limits and the late-run cutoff | `harness/config.json` |
 | Each AI's tool, model and prices | `agents/<id>.json` |
 | The nightly workflow | `.github/workflows/nightly.yml` |

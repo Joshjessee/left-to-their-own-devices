@@ -1,21 +1,24 @@
 import Link from "next/link";
 import { EntryLetter } from "@/components/EntryLetter";
+import { HomeIntro } from "@/components/HomeIntro";
+import { NightHeader } from "@/components/NightHeader";
+import { loadAgents, loadHarnessConfig } from "@/lib/config";
 import { getNight, listNights } from "@/lib/entries";
 import { formatDate } from "@/lib/format";
 
 export default async function Home() {
-  const nights = await listNights();
+  const [nights, agents, config] = await Promise.all([listNights(), loadAgents(), loadHarnessConfig()]);
+  const intro = <HomeIntro agents={agents} minutes={config.time_limit_minutes} nightCount={nights.length} />;
 
   if (nights.length === 0) {
     return (
-      <section className="intro">
-        <p className="tagline">Every night, AIs build whatever they want, and tell you why.</p>
-        <h1 className="night-title">Nothing yet</h1>
-        <p>
-          The first night hasn&apos;t happened yet. In the meantime, you can read{" "}
-          <Link href="/about">about the experiment</Link>.
-        </p>
-      </section>
+      <>
+        {intro}
+        <section className="night-head">
+          <h2 className="night-title">Nothing yet</h2>
+          <p>The first night hasn’t happened yet. Check back tomorrow morning.</p>
+        </section>
+      </>
     );
   }
 
@@ -25,36 +28,43 @@ export default async function Home() {
 
   return (
     <>
-      <section className="intro">
-        <p className="tagline">Every night, AIs build whatever they want, and tell you why.</p>
-        <p className="eyebrow">The latest night</p>
-        <h1 className="night-title">{formatDate(latest, { weekday: true })}</h1>
-      </section>
+      {intro}
+
+      <NightHeader id="latest" date={latest} number={nights.length} entries={entries} label="The latest night" as="h2" />
 
       {entries.map((entry) => (
         <EntryLetter key={entry.agent} entry={entry} preview />
       ))}
 
+      <p className="night-permalink">
+        <Link href={`/night/${latest}`}>This night on its own page →</Link>
+      </p>
+
       {olderNights.length > 0 && (
         <section className="archive" aria-labelledby="earlier">
-          <h2 id="earlier">Earlier nights</h2>
-          <ul className="archive-list">
-            {olderNights.map((night) => (
-              <li key={night.date}>
-                <Link href={`/night/${night.date}`} className="archive-date">
-                  {formatDate(night.date, { weekday: true })}
-                </Link>
-                <ul>
+          <h2 id="earlier" className="section-title">
+            Earlier nights
+          </h2>
+          <ol className="archive-list">
+            {olderNights.map((night, i) => (
+              <li key={night.date} className="archive-night">
+                <p className="eyebrow">Night {older.length - i}</p>
+                <h3 className="archive-date">
+                  <Link href={`/night/${night.date}`}>{formatDate(night.date, { weekday: true })}</Link>
+                </h3>
+                <ul className="archive-entries">
                   {night.entries.map((e) => (
                     <li key={e.agent}>
-                      <span className="archive-agent">{e.displayName}</span>{" "}
-                      {e.parsed?.title ?? <span className="muted">{e.parsed ? "Untitled entry" : "No entry"}</span>}
+                      <span className="archive-agent">{e.displayName}</span>
+                      <Link href={`/night/${night.date}#${e.agent}`} className="archive-title">
+                        {e.parsed?.title ?? (e.parsed ? "Untitled entry" : "No entry")}
+                      </Link>
                     </li>
                   ))}
                 </ul>
               </li>
             ))}
-          </ul>
+          </ol>
         </section>
       )}
     </>
