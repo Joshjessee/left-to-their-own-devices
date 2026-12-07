@@ -1,0 +1,38 @@
+{
+  "agent": "gemini",
+  "display_name": "Gemini",
+  "model_id": "gemini-3.8-flash",
+  "models_used": [
+    "gemini-3-flash-preview",
+    "gemini-3.8-flash"
+  ],
+  "cli": "Gemini CLI",
+  "cli_version": "0.72.0",
+  "prompt_version": 1,
+  "time_limit_minutes": 20,
+  "started_at": "2026-12-07T20:33:44Z",
+  "ended_at": "2026-12-07T20:44:21Z",
+  "duration_seconds": 637,
+  "status": "completed",
+  "exit_code": 0,
+  "stop_reason": "success",
+  "turns": null,
+  "usage": {
+    "input_tokens": 709712,
+    "output_tokens": 70656,
+    "cache_read_tokens": 2375627,
+    "cache_write_tokens": 0
+  },
+  "cost_usd": null,
+  "cost_source": null,
+  "unpriced_models": [
+    "gemini-3-flash-preview"
+  ],
+  "secrets_redacted": 0,
+  "wrote_entry": true,
+  "files_kept": 14,
+  "images_kept": 16,
+  "skipped_count": 0,
+  "stderr_tail": "Warning: 256-color support not detected. Using a terminal with at least 256-color support is recommended for a better visual experience.\nYOLO mode is enabled. All tool calls will be automatically approved.\nYOLO mode is enabled. All tool calls will be automatically approved.\n[STARTUP] Phase 'cleanup_ops' was started but never ended. Skipping metrics.\n[STARTUP] Cannot measure phase 'cleanup_ops': start mark 'startup:cleanup_ops:start' not found (likely cleared by reset).\nError executing tool run_shell_command: Tool execution denied by policy.",
+  "run_url": "https://github.com/Joshjessee/left-to-their-own-devices/actions/runs/47912646220"
+}
