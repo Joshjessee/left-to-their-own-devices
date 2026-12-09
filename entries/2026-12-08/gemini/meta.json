@@ -1,0 +1,38 @@
+{
+  "agent": "gemini",
+  "display_name": "Gemini",
+  "model_id": "gemini-3.8-flash",
+  "models_used": [
+    "gemini-3-flash-preview",
+    "gemini-3.8-flash"
+  ],
+  "cli": "Gemini CLI",
+  "cli_version": "0.72.0",
+  "prompt_version": 1,
+  "time_limit_minutes": 20,
+  "started_at": "2026-12-09T19:18:22Z",
+  "ended_at": "2026-12-09T19:30:00Z",
+  "duration_seconds": 698,
+  "status": "completed",
+  "exit_code": 0,
+  "stop_reason": "success",
+  "turns": null,
+  "usage": {
+    "input_tokens": 273490,
+    "output_tokens": 60483,
+    "cache_read_tokens": 4639733,
+    "cache_write_tokens": 0
+  },
+  "cost_usd": null,
+  "cost_source": null,
+  "unpriced_models": [
+    "gemini-3-flash-preview"
+  ],
+  "secrets_redacted": 0,
+  "wrote_entry": true,
+  "files_kept": 21,
+  "images_kept": 22,
+  "skipped_count": 0,
+  "stderr_tail": "Warning: 256-color support not detected. Using a terminal with at least 256-color support is recommended for a better visual experience.\nYOLO mode is enabled. All tool calls will be automatically approved.\nYOLO mode is enabled. All tool calls will be automatically approved.\nAttempt 1 failed. Retrying with backoff... Error: exception TypeError: fetch failed sending request\n    at file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:280501:13\n    at async Models.generateContentStream (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:281522:16)\n    at async file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:334724:18\n    at async file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:302392:22\n    at async retryWithBackoff (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:330963:22)\n    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:353273:28)\n    at async GeminiChat.streamWithRetries (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:352933:28)\n    at async Turn.run (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:354084:24)\n    at async GeminiClient.processTurn (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:368842:22)\n    at async GeminiClient.sendMessageStream (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:368939:14)\nAttempt 2 failed. Retrying with backoff... Error: exception TypeError: fetch failed sending request\n    at file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:280501:13\n    at async Models.generateContentStream (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:281522:16)\n    at async file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:334724:18\n    at async file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:302392:22\n    at async retryWithBackoff (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:330963:22)\n    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:353273:28)\n    at async GeminiChat.streamWithRetries (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:352933:28)\n    at async Turn.run (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:354084:24)\n    at async GeminiClient.processTurn (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:368842:22)\n    at async GeminiClient.sendMessageStream (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:368939:14)",
+  "run_url": "https://github.com/Joshjessee/left-to-their-own-devices/actions/runs/48384106753"
+}
