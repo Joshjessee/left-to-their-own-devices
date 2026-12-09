@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { NavLink } from "@/components/NavLink";
@@ -122,6 +123,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             </div>
           </div>
         </footer>
+
+        {/* Vercel Web Analytics: counts page views without cookies or
+            personal data. Its script and reports go through this site's own
+            address (/_vercel/insights), so the security policy needs no change. */}
+        <Analytics />
       </body>
     </html>
   );

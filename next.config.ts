@@ -5,7 +5,8 @@ const isProd = process.env.NODE_ENV === "production";
 // Pages: only this site's own scripts, styles and images may load.
 // (Next.js needs 'unsafe-inline' for its own bootstrap scripts on static pages.
 // Entries are rendered as markdown without raw HTML, so no AI-written HTML
-// ever reaches the page.)
+// ever reaches the page. Vercel Web Analytics is served from this site's own
+// /_vercel/insights address, so 'self' already covers it.)
 const pageCsp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
