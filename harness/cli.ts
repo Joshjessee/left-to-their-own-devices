@@ -1,6 +1,7 @@
 // Command-line entry points used by .github/workflows/nightly.yml.
 //
 //   node harness/cli.ts setup     --agents claude,codex,gemini [--only codex,...] [--night YYYY-MM-DD] [--scheduled] [--skip-existing] [--test]
+//                                 (reads GITHUB_REPOSITORY and GITHUB_TOKEN to look for nights waiting in a pull request)
 //   node harness/cli.ts prepare   --agent ID --night D --workspace W --state S [--test]
 //   node harness/cli.ts collect   --agent ID --workspace W --state S --out O [--test]
 //   node harness/cli.ts publish   --agents claude,codex,gemini --night D --artifacts A --state S [--test]
@@ -15,7 +16,8 @@ import { collectWorkspace, copyLog, tailText } from "./lib/collect.ts";
 import { isValidAgentId, isValidDate, readJson, walk, writeJson } from "./lib/files.ts";
 import { buildMeta, summarizeLog, type AgentConfig } from "./lib/meta.ts";
 import { fillPrompt, nightFor, prepareWorkspace, type JournalManifest } from "./lib/prepare.ts";
-import { isReplaceable, publishNight, pullRequestText } from "./lib/publish.ts";
+import { githubBranchReader, nightInBranches, planNight } from "./lib/plan.ts";
+import { publishNight, pullRequestText } from "./lib/publish.ts";
 import { REDACTED, redactDir, redactText } from "./lib/redact.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -115,7 +117,7 @@ function pickAgents(): AgentConfig[] {
   return ids.map(loadAgent);
 }
 
-function setup() {
+async function setup() {
   const c = config();
   const now = new Date();
   // GitHub sometimes starts the 1:07 a.m. scheduled run hours late, so a
@@ -128,27 +130,23 @@ function setup() {
     const started = new Intl.DateTimeFormat("en-US", { timeZone: c.timezone, timeStyle: "short" }).format(now);
     console.log(`Scheduled run started at ${started} (${c.timezone}): the night of ${night}.`);
   }
-  const agents: AgentConfig[] = [];
-  for (const a of pickAgents()) {
-    const existing = path.join(ROOT, "entries", night, a.id);
-    if (!fs.existsSync(existing)) {
-      agents.push(a);
-    } else if (values["skip-existing"]) {
-      // Scheduled runs: that AI already has this night (for example, it was
-      // run by hand earlier the same evening), so leave it out.
-      console.log(`Skipping ${a.id}: entries/${night}/${a.id} already exists.`);
-    } else if (isReplaceable(existing)) {
-      // A run started by hand may redo a night whose earlier run never got to
-      // work. Nothing the AI did is lost: that record holds no work of its own.
-      console.log(`Re-running ${a.id}: its earlier run for ${night} never got to work, so it will be replaced.`);
-      agents.push(a);
-    } else {
-      throw new Error(
-        `entries/${night}/${a.id} already exists. Choose a different night, or leave that AI out of "Which AIs". ` +
-          `(Only a run that never got to work can be redone.)`,
-      );
-    }
-  }
+  // A night an earlier run already made may not be merged yet: look for it in
+  // the night/<date>-run<N> branches too. The workflow runs on a schedule
+  // several times a night, and this is how the later runs know to stop.
+  const reader = githubBranchReader({
+    repo: process.env.GITHUB_REPOSITORY ?? "",
+    token: process.env.GITHUB_TOKEN ?? "",
+    apiUrl: process.env.GITHUB_API_URL,
+  });
+  const inBranches = await nightInBranches(night, reader);
+  const { run: agents, notes } = planNight({
+    agents: pickAgents(),
+    night,
+    entriesDir: path.join(ROOT, "entries"),
+    inBranches,
+    skipExisting: values["skip-existing"] ?? false,
+  });
+  for (const note of notes) console.log(note);
   if (agents.length === 0) {
     console.log(`Every AI already has the night of ${night}. Nothing to run.`);
     if (process.env.GITHUB_STEP_SUMMARY) {
@@ -297,14 +295,14 @@ function publish() {
   }
 }
 
-const commands: Record<string, () => void> = { setup, prepare, collect, publish };
+const commands: Record<string, () => void | Promise<void>> = { setup, prepare, collect, publish };
 const cmd = commands[positionals[0] ?? ""];
 if (!cmd) {
   console.error(`Usage: node harness/cli.ts <${Object.keys(commands).join("|")}> [options]`);
   process.exit(2);
 }
 try {
-  cmd();
+  await cmd();
 } catch (err) {
   console.error(`::error::${err instanceof Error ? err.message : String(err)}`);
   process.exit(1);
