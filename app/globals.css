@@ -899,6 +899,88 @@ h1 .badge {
   font-size: 0.9rem;
 }
 
+/* ---------- Weekly rundown ---------- */
+
+.weekly {
+  max-width: 41rem;
+  margin: 0 auto;
+  padding-top: 3.25rem;
+}
+.weekly > .page-lede {
+  margin-bottom: 2rem;
+}
+.week-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 1.6rem 1.75rem 1.5rem;
+  box-shadow: var(--shadow);
+}
+.week-latest .eyebrow {
+  color: var(--accent);
+}
+.week-card-title {
+  font-size: 1.65rem;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+  margin: 0.4rem 0 0.3rem;
+  text-wrap: balance;
+}
+.week-card-title a {
+  color: var(--text);
+  text-decoration: none;
+}
+.week-card-title a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.week-summary {
+  margin-top: 1rem;
+}
+.week-summary-small {
+  font-size: 1.02rem;
+  margin-top: 0.6rem;
+}
+.week-summary-small > :last-child {
+  margin-bottom: 0;
+}
+.week-page > .week-summary {
+  font-size: 1.2rem;
+  margin-top: 1.5rem;
+}
+.week-more {
+  margin: 1.5rem 0 0;
+}
+.weekly .archive-night .page-meta {
+  margin-top: -0.45rem;
+}
+.week-body h2,
+.week-nights > h2 {
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin: 2.75rem 0 0.85rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+.week-body h3 {
+  margin-top: 1.75rem;
+}
+.week-nights > h2 {
+  margin-bottom: 1.25rem;
+}
+.week-byline {
+  margin: 2.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--faint);
+}
+
 /* ---------- Behind the scenes (details layer) ---------- */
 
 body:has(.details) .wrap {
@@ -1225,6 +1307,18 @@ body:has(.details) .wrap {
   }
   .archive-night {
     padding: 1.1rem 1.1rem 1.2rem;
+  }
+  .weekly {
+    padding-top: 2.5rem;
+  }
+  .week-card {
+    padding: 1.25rem 1.15rem 1.2rem;
+  }
+  .week-card-title {
+    font-size: 1.4rem;
+  }
+  .week-page > .week-summary {
+    font-size: 1.12rem;
   }
   .archive-entries li {
     grid-template-columns: minmax(0, 1fr);

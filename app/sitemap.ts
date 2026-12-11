@@ -5,9 +5,10 @@ import type { MetadataRoute } from "next";
 import { loadAgents } from "@/lib/config";
 import { getNight, listNights } from "@/lib/entries";
 import { SITE_URL } from "@/lib/site";
+import { listWeeks } from "@/lib/weeks";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [nights, agents] = await Promise.all([listNights(), loadAgents()]);
+  const [nights, agents, weeks] = await Promise.all([listNights(), loadAgents(), listWeeks()]);
   const url = (path: string) => new URL(path, SITE_URL).toString();
   const latest = nights[0];
 
@@ -15,6 +16,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: url("/"), lastModified: latest, changeFrequency: "daily", priority: 1 },
     { url: url("/about"), changeFrequency: "monthly", priority: 0.7 },
     ...agents.map((a) => ({ url: url(`/agent/${a.id}`), lastModified: latest, changeFrequency: "daily" as const, priority: 0.7 })),
+    { url: url("/weeks"), lastModified: weeks[0]?.end, changeFrequency: "weekly", priority: 0.7 },
+    ...weeks.map((w) => ({ url: url(`/weeks/${w.start}`), lastModified: w.end, priority: 0.6 })),
   ];
 
   for (const date of nights) {

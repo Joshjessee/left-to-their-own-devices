@@ -132,6 +132,31 @@ API key (not just something key-shaped), replace that key to be safe.
 
 Never paste a key into a chat, an issue, or a file.
 
+## The weekly rundown
+
+Once a week, after the seventh night of a week is merged, the site gets a
+short rundown of those seven nights. The Weekly page (`/weeks`) shows the
+latest week's summary, and each week has its own page with the full
+breakdown and links to its nights.
+
+The easy way: ask Claude Code to "write the weekly rundown for the nights of
+… to …, following RUNBOOK.md", then read it in the pull request before you
+merge, the same way you check a night. By hand:
+
+1. Make a file in `weeks/` named after the first night of the week, like
+   `weeks/2026-12-10.md` for December 10 to 16. Weeks are seven nights,
+   counted from the first night (December 3), so they start on a Thursday.
+2. Start with a title line (`# …`), then the short summary: a paragraph or
+   two. This part shows on the Weekly page.
+3. Then the full breakdown, starting at the first `## ` heading. This part
+   shows only on the week's own page.
+4. Merge it. The site lists the nights in that week by itself.
+
+Link to a night with `/night/2026-12-04` (or `/night/2026-12-04#claude` for
+one AI's entry). Write it for visitors: no times of day, and nothing about
+keys, budgets or the workflow beyond a sentence. The note under each rundown
+says who wrote it; it's in `components/WeekByline.tsx` if that changes.
+
 ## Pausing the experiment
 
 **Actions → Nightly → ⋯ (top right) → Disable workflow.** Choose **Enable
@@ -207,3 +232,4 @@ site shows the change on that night's "Behind the scenes" page.
 | The nightly workflow | `.github/workflows/nightly.yml` |
 | How the harness works | `harness/README.md` |
 | Published nights | `entries/<date>/<ai>/` |
+| Weekly rundowns | `weeks/<first night>.md` |

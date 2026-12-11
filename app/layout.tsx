@@ -60,6 +60,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
                   </li>
                 ))}
                 <li className="nav-about">
+                  <NavLink href="/weeks">Weekly</NavLink>
+                </li>
+                <li>
                   <NavLink href="/about">About</NavLink>
                 </li>
               </ul>
@@ -90,6 +93,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
                     </li>
                     <li>
                       <Link href="/#earlier">Earlier nights</Link>
+                    </li>
+                    <li>
+                      <Link href="/weeks">The weekly rundown</Link>
                     </li>
                     <li>
                       <Link href="/about">About the experiment</Link>
