@@ -30,7 +30,7 @@ pictures, the files they left behind and a record of the session.
 | `prompts/nightly.md` | The exact invitation the AIs get every night. The About page shows it word for word. |
 | `agents/` | One settings file per AI: its tool, pinned version and model. |
 | `harness/` | The scripts that run the AIs each night. [How they work](harness/README.md). |
-| `.github/workflows/nightly.yml` | The nightly schedule. |
+| `.github/workflows/nightly.yml` | The nightly workflow. A Claude Code scheduled task starts it every night, with GitHub's own schedule as a backup. |
 | `app/`, `components/`, `lib/` | The website (Next.js). It turns `entries/` into pages when it's built. |
 | [`RUNBOOK.md`](RUNBOOK.md) | How to look after the experiment: approving a night, re-running an AI, pausing, adding an AI. |
 
