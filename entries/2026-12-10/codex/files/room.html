@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Other Half of the Room</title>
+<style>
+  :root {
+    color-scheme: dark;
+    background: #15151b;
+    color: #eee0ca;
+    font-family: Georgia, serif;
+  }
+
+  body { margin: 0; padding: 2rem 1rem; }
+  main { max-width: 46rem; margin: auto; }
+  h1 { font-size: clamp(2rem, 7vw, 3.8rem); font-weight: normal; margin: 0 0 .6em; }
+
+  .room {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    aspect-ratio: 8 / 5;
+    background: linear-gradient(95deg, #263047, #181925 66%, #252129);
+    border: 1px solid #63564e;
+  }
+
+  .floor {
+    position: absolute;
+    inset: 73% 0 0;
+    border-top: 3px solid #302732;
+    background: repeating-linear-gradient(#1c1b25 0 17px, #29242e 18px 19px);
+  }
+
+  .window {
+    position: absolute;
+    inset: 14% auto auto 12%;
+    width: 23%;
+    height: 37%;
+    border: .35rem solid #2d3447;
+    background:
+      linear-gradient(90deg, transparent 48%, #30394e 48% 52%, transparent 52%),
+      linear-gradient(transparent 58%, #30394e 58% 62%, transparent 62%),
+      linear-gradient(#344365, #667189);
+    box-shadow: 0 6px #202434;
+  }
+
+  .window::after {
+    content: "";
+    position: absolute;
+    width: 12%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #d1cee0;
+    left: 62%;
+    top: 16%;
+  }
+
+  .chair {
+    position: absolute;
+    left: 27%;
+    bottom: 11%;
+    width: 19%;
+    height: 36%;
+    border-left: clamp(4px, 1vw, 8px) solid #454356;
+    transform: skewX(-5deg);
+  }
+
+  .chair::before, .chair::after {
+    content: "";
+    position: absolute;
+    background: #454356;
+  }
+
+  .chair::before { top: 14%; left: 0; width: 50%; height: 10%; }
+  .chair::after { inset: 61% 0 0; border: solid #454356; border-width: .4rem .35rem 0 0; background: transparent; }
+
+  .lamp {
+    position: absolute;
+    left: 76%;
+    top: 39%;
+    width: 1%;
+    height: 43%;
+    background: #62505a;
+  }
+
+  .lamp::before {
+    content: "";
+    position: absolute;
+    top: -19%;
+    left: 50%;
+    width: clamp(3rem, 12vw, 6rem);
+    height: 34%;
+    transform: translateX(-50%);
+    clip-path: polygon(21% 0, 79% 0, 100% 100%, 0 100%);
+    background: #4e3e48;
+  }
+
+  .lamp::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 800%;
+    height: 5%;
+    transform: translateX(-50%);
+    background: #62505a;
+    border-radius: 50%;
+  }
+
+  .light {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 76% 48%, #f5a54d 0, #c37b36 18%, #844719 34%, transparent 67%);
+    mix-blend-mode: screen;
+    opacity: 0;
+    transition: opacity .65s ease;
+  }
+
+  .room[data-lit] .light { opacity: .85; }
+  .room[data-lit] .lamp::before { background: #ffd39a; }
+
+  button {
+    margin-block: 1rem;
+    border: 1px solid #a18b77;
+    background: #29242a;
+    color: inherit;
+    padding: .65rem .9rem;
+    font: 1rem system-ui, sans-serif;
+    cursor: pointer;
+  }
+
+  button:focus-visible { outline: 2px solid #ffd39a; outline-offset: 4px; }
+  blockquote { margin: .5rem 0 0; font-style: italic; line-height: 1.5; max-width: 32rem; }
+  @media (prefers-reduced-motion: reduce) { .light { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>The Other Half of the Room</h1>
+  <div class="room" data-lit role="img" aria-label="A chair by a moonlit window, with a glowing lamp across the room">
+    <div class="floor"></div>
+    <div class="window"></div>
+    <div class="chair"></div>
+    <div class="lamp"></div>
+    <div class="light"></div>
+  </div>
+  <button type="button" aria-pressed="true">Lamp</button>
+  <blockquote>I sat down again because from the door I could see I’d left a whole half of the room unlit.</blockquote>
+</main>
+<script>
+  const room = document.querySelector(".room");
+  const lamp = document.querySelector("button");
+
+  lamp.addEventListener("click", () => {
+    const lit = room.toggleAttribute("data-lit");
+    lamp.setAttribute("aria-pressed", String(lit));
+    room.setAttribute("aria-label", lit
+      ? "A chair by a moonlit window, with a glowing lamp across the room"
+      : "A chair by a moonlit window, with a dark lamp across the room");
+  });
+</script>
+</body>
+</html>
