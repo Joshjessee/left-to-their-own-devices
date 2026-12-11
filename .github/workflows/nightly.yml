@@ -1,9 +1,10 @@
 # Runs the AIs for one night and opens a pull request with what they made.
 #
-# Runs every night at 1:07 a.m. Phoenix time (08:07 UTC; Phoenix never
-# changes its clocks), with backup times in case GitHub starts that run late
-# or skips it (see "schedule" below). Can also be started by hand: Actions
-# tab → Nightly → Run workflow. Choose a "test run" to try the whole pipeline for free with a
+# Started every night at 1:07 a.m. Phoenix time by a Claude Code scheduled
+# task ("Start the nightly run"), which starts it the same way as by hand
+# (see "workflow_dispatch" below). GitHub's own timer is kept as a backup
+# (see "schedule"). Can also be started by hand: Actions tab → Nightly → Run
+# workflow. Choose a "test run" to try the whole pipeline for free with a
 # stand-in program instead of the real AIs (no API keys are used).
 # See RUNBOOK.md.
 #
@@ -19,20 +20,15 @@
 name: Nightly
 
 on:
-  # GitHub starts scheduled runs when it has room: in December 2026, 9 to 15
-  # hours late, and it may skip one altogether. So besides 1:07 a.m. Phoenix
-  # (08:07 UTC), there are backups at 1:37, 2:07 and 2:37 a.m.: four chances
-  # for GitHub to start it. Whichever starts first runs the AIs. The rest wait
-  # their turn (see "concurrency"), find the night already made, merged or
-  # waiting in a pull request, and stop after "Set up the night". Keep them
-  # all early in the night, so that even a very late start comes before
-  # scheduled_run_cutoff_hour (harness/config.json) and still counts for the
-  # night before, rather than starting tonight's night early.
+  # Only a backup. GitHub starts scheduled runs when it has room, and in
+  # December 2026 that was 9 to 17 hours late, or not at all, so the real start
+  # comes from the Claude Code scheduled task at 1:07 a.m. Phoenix. If this
+  # backup arrives after that run, it finds the night already made, merged or
+  # waiting in a pull request, and stops after "Set up the night". If the
+  # scheduled task ever fails to start the night, this still makes it, as long
+  # as it arrives before scheduled_run_cutoff_hour (harness/config.json).
   schedule:
-    - cron: "7 8 * * *"
-    - cron: "37 8 * * *"
-    - cron: "7 9 * * *"
-    - cron: "37 9 * * *"
+    - cron: "7 8 * * *" # 1:07 a.m. Phoenix (08:07 UTC; Phoenix never changes its clocks)
   workflow_dispatch:
     inputs:
       night:
@@ -48,14 +44,18 @@ on:
         description: "Which AIs, comma-separated: claude, codex, gemini (leave blank for all)"
         required: false
         default: ""
+      skip_existing:
+        description: "Leave out AIs that already have this night, instead of stopping (the automatic start uses this)"
+        type: boolean
+        default: false
 
 permissions: {}
 
 # One run at a time, so a run always sees the pull request branch of the one
 # before it. GitHub keeps only one run waiting in line: if another arrives, the
-# one that was waiting shows as "cancelled". For scheduled runs that's
-# harmless, since they all do the same thing. A run started by hand that ends
-# up "cancelled" just needs starting again.
+# one that was waiting shows as "cancelled". That's harmless for GitHub's
+# backup run, which would only find the night already made. Any other run
+# that ends up "cancelled" just needs starting again.
 concurrency:
   group: nightly
   cancel-in-progress: false
@@ -64,10 +64,13 @@ env:
   # A scheduled run has no form, so its inputs are blank. Blank means "off"
   # (a real run), which is why every check below reads (inputs.test_run || 'off').
   TEST_FLAG: ${{ (inputs.test_run || 'off') != 'off' && '--test' || '' }}
-  # Scheduled runs leave out any AI that already has the night, merged or
-  # waiting in a pull request (for example, made by an earlier scheduled run
-  # or one started by hand), instead of failing.
-  SKIP_FLAG: ${{ github.event_name == 'schedule' && '--skip-existing' || '' }}
+  # Scheduled runs, and runs started with "skip_existing" (the automatic
+  # 1:07 a.m. start and the morning check), leave out any AI that already has
+  # the night, merged or waiting in a pull request, instead of failing. Other
+  # runs started by hand stop with a message instead. (format() turns the
+  # input into the text 'true' or 'false' whether it arrives as a true/false
+  # value or as text.)
+  SKIP_FLAG: ${{ (github.event_name == 'schedule' || format('{0}', inputs.skip_existing) == 'true') && '--skip-existing' || '' }}
   # GitHub sometimes starts scheduled runs hours late. A scheduled run still
   # counts for the previous evening until scheduled_run_cutoff_hour in
   # harness/config.json (11 p.m. Phoenix); a run started by hand, until noon.
