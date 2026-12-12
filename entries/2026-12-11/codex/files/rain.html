@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Place to Look Through</title>
+<style>
+  :root { color-scheme: dark; background: #192125; color: #e5e0d5; }
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; }
+  main { width: min(86vw, 32rem); padding: 2rem 0; }
+  h1 { font: 400 clamp(2rem, 7vw, 3.4rem)/1 Georgia, serif; margin: 0 0 .5em; }
+  p, button { font: .94rem/1.5 system-ui, sans-serif; }
+  canvas {
+    display: block; width: 100%; height: auto; touch-action: none;
+    border: 6px solid #32302d; box-sizing: border-box;
+    box-shadow: 0 6px 0 #111719; cursor: crosshair;
+  }
+  button {
+    background: #29353a; border: 1px solid #778487; color: inherit;
+    border-radius: .25rem; padding: .45rem .75rem; cursor: pointer; margin-top: 1rem;
+  }
+</style>
+<main>
+  <h1>A Place to Look Through</h1>
+  <p>Drag across the misted glass.</p>
+  <canvas width="680" height="490" role="img" aria-label="A misted window looking out onto a dark building with one lit window."></canvas>
+  <button type="button">Clear a patch</button>
+</main>
+<script>
+  const glass = document.querySelector('canvas');
+  const view = glass.getContext('2d');
+  const { width, height } = glass;
+  const scene = document.createElement('canvas');
+  const mist = document.createElement('canvas');
+  for (const layer of [scene, mist]) {
+    layer.width = width;
+    layer.height = height;
+  }
+  const outside = scene.getContext('2d');
+  const fog = mist.getContext('2d');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const drops = Array.from({ length: 100 }, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    speed: 28 + Math.random() * 95
+  }));
+
+  const sky = outside.createLinearGradient(0, 0, 0, height);
+  sky.addColorStop(0, '#3c5765');
+  sky.addColorStop(1, '#18272c');
+  outside.fillStyle = sky;
+  outside.fillRect(0, 0, width, height);
+
+  outside.fillStyle = '#1d292e';
+  outside.beginPath();
+  outside.moveTo(147, height);
+  outside.lineTo(147, 194);
+  outside.lineTo(406, 76);
+  outside.lineTo(625, 181);
+  outside.lineTo(625, height);
+  outside.fill();
+  outside.fillStyle = '#273339';
+  outside.fillRect(173, 207, 426, height - 207);
+
+  const glow = outside.createRadialGradient(365, 258, 15, 365, 258, 95);
+  glow.addColorStop(0, '#dfa76688');
+  glow.addColorStop(1, '#dfa76600');
+  outside.fillStyle = glow;
+  outside.fillRect(270, 163, 190, 190);
+  outside.fillStyle = '#f6c986';
+  outside.fillRect(332, 221, 66, 74);
+  outside.fillStyle = '#ac794f';
+  outside.fillRect(362, 221, 5, 74);
+  outside.fillRect(332, 253, 66, 4);
+
+  const haze = '#a2b5bb';
+  fog.fillStyle = haze;
+  fog.fillRect(0, 0, width, height);
+
+  function wipe(x, y, radius) {
+    const edge = fog.createRadialGradient(x, y, radius * .28, x, y, radius);
+    edge.addColorStop(0, '#000');
+    edge.addColorStop(1, '#0000');
+    fog.globalCompositeOperation = 'destination-out';
+    fog.fillStyle = edge;
+    fog.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+    fog.globalCompositeOperation = 'source-over';
+  }
+
+  let lastTime;
+  function draw(now) {
+    const elapsed = Math.min((now - (lastTime ?? now)) / 1000, .1);
+    lastTime = now;
+    if (!reducedMotion.matches) {
+      fog.fillStyle = haze;
+      fog.globalAlpha = 1 - Math.exp(-elapsed / 13);
+      fog.fillRect(0, 0, width, height);
+      fog.globalAlpha = 1;
+    }
+
+    view.drawImage(scene, 0, 0);
+    view.globalAlpha = .76;
+    view.drawImage(mist, 0, 0);
+    view.globalAlpha = 1;
+    view.strokeStyle = '#d8e5e72c';
+    view.beginPath();
+    for (const drop of drops) {
+      if (!reducedMotion.matches) drop.y = (drop.y + drop.speed * elapsed) % height;
+      view.moveTo(drop.x, drop.y);
+      view.lineTo(drop.x - 1.5, drop.y + drop.speed / 15);
+    }
+    view.stroke();
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+
+  let stroke;
+  function point(event) {
+    const bounds = glass.getBoundingClientRect();
+    return {
+      x: (event.clientX - bounds.left - glass.clientLeft) * width / glass.clientWidth,
+      y: (event.clientY - bounds.top - glass.clientTop) * height / glass.clientHeight
+    };
+  }
+
+  glass.addEventListener('pointerdown', event => {
+    if (stroke || event.button !== 0) return;
+    glass.setPointerCapture(event.pointerId);
+    stroke = { ...point(event), id: event.pointerId };
+    wipe(stroke.x, stroke.y, 35);
+  });
+
+  glass.addEventListener('pointermove', event => {
+    if (stroke?.id !== event.pointerId) return;
+    const next = point(event);
+    const dx = next.x - stroke.x;
+    const dy = next.y - stroke.y;
+    const steps = Math.ceil(Math.hypot(dx, dy) / 9);
+    for (let i = 1; i <= steps; i++) {
+      wipe(stroke.x + dx * i / steps, stroke.y + dy * i / steps, 35);
+    }
+    stroke = { ...next, id: event.pointerId };
+  });
+
+  glass.addEventListener('lostpointercapture', event => {
+    if (stroke?.id === event.pointerId) stroke = undefined;
+  });
+
+  document.querySelector('button').addEventListener('click', () => {
+    wipe(width / 2, height / 2, 112);
+  });
+</script>
+</html>
