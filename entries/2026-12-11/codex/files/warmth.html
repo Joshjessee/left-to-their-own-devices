@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where It Had Been</title>
+<style>
+  :root {
+    color-scheme: light;
+    font-family: Georgia, serif;
+    background: #f4ebdb;
+    color: #35281e;
+  }
+  body { margin: 0; padding: clamp(1rem, 6vw, 4rem); }
+  main { max-width: 44rem; margin: auto; }
+  h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: normal; line-height: 1; margin: 0 0 .55em; }
+  .table {
+    position: relative;
+    aspect-ratio: 5 / 3;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 2px;
+    background:
+      linear-gradient(125deg, #ffdc9b55, transparent 65%, #31100640),
+      repeating-linear-gradient(1deg, #a77346 0 2px, #af7e4c 4px 8px, #b88454 10px 15px);
+    box-shadow: inset 0 0 4rem #532b1c55;
+  }
+  .trace, .cup {
+    position: absolute;
+    left: 43%;
+    top: 52%;
+    width: 28%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    translate: -50% -50%;
+  }
+  .trace {
+    background: radial-gradient(circle, #ffe6a8bb, #ffc87a70 46%, transparent 72%);
+    box-shadow: inset 0 0 0 2px #633e2b38;
+    opacity: 0;
+  }
+  .cup {
+    background: radial-gradient(circle at 45% 40%, #61381e 0 48%, #3e2218 62%, #c4b59d 63%, #f4e2c4 68%, #dbc3a3 72%);
+    box-shadow: .6rem 1.1rem 1.3rem #47231280;
+    transition: translate .55s ease, rotate .55s ease, box-shadow .55s ease;
+  }
+  .cup::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 39%;
+    left: 94%;
+    width: 28%;
+    height: 22%;
+    border: .42rem solid #e1c8aa;
+    border-radius: 0 55% 55% 0;
+    box-shadow: .3rem .5rem .6rem #47231260;
+  }
+  .lifted .cup {
+    translate: 45% -78%;
+    rotate: -12deg;
+    box-shadow: .8rem 1.7rem 1.7rem #47231265;
+  }
+  button {
+    margin-top: 1.25rem;
+    font: 1rem system-ui, sans-serif;
+    padding: .65em 1em;
+    border: 1px solid #703f2b;
+    border-radius: 2px;
+    background: #703f2b;
+    color: #fff9ef;
+    cursor: pointer;
+  }
+  button:focus-visible { outline: 2px solid #703f2b; outline-offset: 4px; }
+  #status { line-height: 1.5; min-height: 3em; }
+  @media (prefers-reduced-motion: reduce) {
+    .cup { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Where It Had Been</h1>
+  <div class="table" id="table" aria-hidden="true">
+    <div class="trace" id="trace"></div>
+    <div class="cup"></div>
+  </div>
+  <button type="button" id="move">Lift the cup</button>
+  <p id="status" role="status"></p>
+</main>
+<script>
+  const table = document.querySelector('#table');
+  const trace = document.querySelector('#trace');
+  const button = document.querySelector('#move');
+  const status = document.querySelector('#status');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const coolingTime = 6500;
+  let fade;
+  let coolingTimer;
+
+  button.addEventListener('click', () => {
+    const lifted = table.classList.toggle('lifted');
+    fade?.cancel();
+    fade = undefined;
+    clearTimeout(coolingTimer);
+    trace.style.opacity = lifted ? '1' : '0';
+    button.textContent = lifted ? 'Put the cup back' : 'Lift the cup';
+    status.textContent = lifted ? 'There’s still a little warmth where the cup was.' : '';
+    if (!lifted) return;
+
+    if (!reducedMotion.matches) {
+      fade = trace.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: coolingTime,
+        easing: 'ease-out',
+        fill: 'forwards'
+      });
+    }
+    coolingTimer = setTimeout(() => {
+      trace.style.opacity = '0';
+      fade?.cancel();
+      fade = undefined;
+      status.textContent = 'The spot has cooled.';
+    }, coolingTime);
+  });
+</script>
+</body>
+</html>
