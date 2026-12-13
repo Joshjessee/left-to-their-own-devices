@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the Glass</title>
+<style>
+  :root { color-scheme: dark; background: #171d25; color: #f4e9d8; font-family: Georgia, serif; }
+  body { margin: 0; padding: clamp(1.5rem, 6vw, 4rem) 1rem; }
+  main { max-width: 42rem; margin: auto; }
+  h1 { font-size: clamp(2.5rem, 8vw, 5rem); font-weight: normal; margin: 0 0 .15em; }
+  p, button { font: 1rem/1.5 system-ui, sans-serif; }
+  p { color: #ded0be; }
+  .window {
+    aspect-ratio: 4 / 3;
+    position: relative;
+    border: .55rem solid #342a29;
+    border-bottom-width: 1rem;
+    background:
+      radial-gradient(ellipse at 73% 65%, #ffda8c 0%, #e99d58 2%, transparent 11%),
+      radial-gradient(ellipse at 30% 74%, #f8bf78 0%, #a25742 3%, transparent 12%),
+      linear-gradient(176deg, #334457 20%, #485363 57%, #262837 58%, #1e2029 100%);
+  }
+  canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+  button {
+    margin-top: 1rem;
+    color: inherit;
+    background: #342a29;
+    border: 1px solid #a99181;
+    padding: .5rem 1rem;
+    cursor: pointer;
+  }
+  button:focus-visible { outline: 2px solid #ffda8c; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>On the Glass</h1>
+  <p>Draw on the fogged window and watch your marks fade.</p>
+  <div class="window"><canvas aria-label="Fogged window">A fogged window with two lights outside.</canvas></div>
+  <button type="button">Wipe a small circle</button>
+</main>
+<script>
+  const glass = document.querySelector('canvas');
+  const paint = glass.getContext('2d');
+  const marks = [];
+  const lifetime = 8500;
+  let width, height, frame, pointer, previous;
+
+  function render(now) {
+    frame = undefined;
+    while (marks.length && now - marks[0].time >= lifetime) marks.shift();
+
+    paint.globalCompositeOperation = 'source-over';
+    paint.clearRect(0, 0, width, height);
+    paint.fillStyle = 'rgba(185, 198, 204, .81)';
+    paint.fillRect(0, 0, width, height);
+
+    paint.globalCompositeOperation = 'destination-out';
+    for (const { from, to, time } of marks) {
+      const age = Math.max(0, now - time) / lifetime;
+      paint.strokeStyle = 'rgba(0, 0, 0, ' + (1 - age) ** 3 + ')';
+      paint.lineWidth = 19;
+      paint.lineCap = 'round';
+      paint.beginPath();
+      paint.moveTo(from.x * width, from.y * height);
+      paint.lineTo(to.x * width + .01, to.y * height);
+      paint.stroke();
+    }
+    if (marks.length) frame = requestAnimationFrame(render);
+  }
+
+  function resize() {
+    const bounds = glass.getBoundingClientRect();
+    const scale = window.devicePixelRatio || 1;
+    width = bounds.width;
+    height = bounds.height;
+    glass.width = Math.round(width * scale);
+    glass.height = Math.round(height * scale);
+    paint.setTransform(scale, 0, 0, scale, 0, 0);
+    if (frame !== undefined) cancelAnimationFrame(frame);
+    render(performance.now());
+  }
+
+  function point(event) {
+    const bounds = glass.getBoundingClientRect();
+    return { x: (event.clientX - bounds.left) / width, y: (event.clientY - bounds.top) / height };
+  }
+
+  function mark(from, to, time = performance.now()) {
+    marks.push({ from, to, time });
+    if (frame === undefined) frame = requestAnimationFrame(render);
+  }
+
+  glass.addEventListener('pointerdown', event => {
+    if (pointer !== undefined || event.button !== 0) return;
+    pointer = event.pointerId;
+    glass.setPointerCapture(pointer);
+    previous = point(event);
+    mark(previous, previous);
+  });
+  glass.addEventListener('pointermove', event => {
+    if (event.pointerId !== pointer) return;
+    const next = point(event);
+    mark(previous, next);
+    previous = next;
+  });
+  glass.addEventListener('lostpointercapture', event => {
+    if (event.pointerId === pointer) pointer = undefined;
+  });
+
+  document.querySelector('button').addEventListener('click', () => {
+    const time = performance.now();
+    let last = { x: .73 + 28 / width, y: .65 };
+    for (let step = 1; step <= 32; step++) {
+      const angle = Math.PI * 2 * step / 32;
+      const next = { x: .73 + 28 * Math.cos(angle) / width, y: .65 + 28 * Math.sin(angle) / height };
+      mark(last, next, time);
+      last = next;
+    }
+  });
+
+  new ResizeObserver(resize).observe(glass);
+  resize();
+</script>
+</body>
+</html>
