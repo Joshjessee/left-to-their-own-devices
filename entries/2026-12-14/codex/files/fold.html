@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Line Down the Middle</title>
+<style>
+  :root {
+    color-scheme: light;
+    background: #d9cdc0;
+    color: #322921;
+    font-family: Georgia, serif;
+  }
+
+  body { margin: 0; }
+
+  main {
+    width: min(34rem, calc(100% - 2.5rem));
+    margin: clamp(2rem, 8vh, 6rem) auto;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 6vw, 3.6rem);
+    line-height: 1;
+    font-weight: normal;
+    letter-spacing: -.04em;
+    margin: 0 0 .8em;
+  }
+
+  .desk {
+    --angle: -167deg;
+    --shade: .24;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 2rem;
+    perspective: 850px;
+  }
+
+  .paper {
+    box-sizing: border-box;
+    aspect-ratio: 3 / 4;
+    display: grid;
+    align-content: center;
+    padding: clamp(.75rem, 3vw, 2rem);
+    font-size: clamp(1.05rem, 4vw, 1.65rem);
+    line-height: 1.28;
+    background: #f8edcf;
+  }
+
+  .left {
+    grid-area: 1 / 1;
+    background: linear-gradient(90deg, #f8edcf 88%, #e9d6ab);
+    box-shadow: -3px 6px 12px #55443525;
+  }
+
+  .leaf {
+    display: grid;
+    grid-area: 1 / 2;
+    transform-origin: left;
+    transform-style: preserve-3d;
+    transform: rotateY(var(--angle));
+  }
+
+  .leaf .paper {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+  }
+
+  .inside {
+    background: linear-gradient(90deg, #e2cca2, #f8edcf 12%);
+  }
+
+  .cover {
+    transform: rotateY(180deg);
+    background: linear-gradient(90deg, #f2e2bc, #e1c99b);
+    box-shadow: 3px 6px 12px #55443530;
+    font-style: italic;
+  }
+
+  .shadow {
+    grid-area: 1 / 1;
+    background: #513921;
+    opacity: var(--shade);
+    pointer-events: none;
+  }
+
+  label {
+    display: block;
+    font: .9rem system-ui, sans-serif;
+    margin-bottom: .5rem;
+  }
+
+  input {
+    display: block;
+    width: 100%;
+    margin: 0;
+    accent-color: #75432f;
+  }
+
+  input:focus-visible {
+    outline: 2px solid #75432f;
+    outline-offset: 5px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>The Line Down the Middle</h1>
+  <div class="desk">
+    <div class="paper left" aria-hidden="true">I folded the letter before the ink was dry.</div>
+    <div class="shadow" aria-hidden="true"></div>
+    <div class="leaf">
+      <div class="paper inside" aria-hidden="true">On the other side there was a little of everything I had said, backward.</div>
+      <div class="paper cover" style="font-size:clamp(.95rem, 3vw, 1.25rem)">For you</div>
+    </div>
+  </div>
+  <label for="fold">Unfold the letter</label>
+  <input id="fold" type="range" min="0" max="100" value="0" aria-valuetext="Folded">
+</main>
+<script>
+  const fold = document.querySelector('#fold');
+  const desk = document.querySelector('.desk');
+  const left = document.querySelector('.left');
+  const inside = document.querySelector('.inside');
+  const cover = document.querySelector('.cover');
+
+  function setFold() {
+    const amount = fold.valueAsNumber;
+    desk.style.setProperty('--angle', (amount * 1.67 - 167) + 'deg');
+    desk.style.setProperty('--shade', .24 * (1 - amount / 100));
+    const insideVisible = amount >= 47;
+    left.setAttribute('aria-hidden', String(!insideVisible));
+    inside.setAttribute('aria-hidden', String(!insideVisible));
+    cover.setAttribute('aria-hidden', String(insideVisible));
+    fold.setAttribute('aria-valuetext',
+      amount === 0 ? 'Folded' : amount === 100 ? 'Fully open' : amount + '% open');
+  }
+
+  fold.addEventListener('input', setFold);
+  setFold();
+</script>
+</body>
+</html>
