@@ -24,7 +24,10 @@ Code session, "Left to Their Own Devices: nightly start and morning check".
 
 Try to merge each night before the next 1:07 a.m. run. Each AI only remembers
 nights that have been merged, so a night still waiting for you won't be in its
-journal the next evening.
+journal the next evening, and its workspace goes back to the last merged night.
+The invitation tells each AI the date and that a missing recent night is
+probably still waiting for review, so it shouldn't lose count of the days, but
+it still won't see that night's work until you merge it.
 
 If a whole run fails, GitHub emails you about the failed workflow. Open the
 Actions tab to see which step failed, and ask Claude Code if it isn't obvious.
@@ -177,7 +180,8 @@ changes are recorded rather than overwritten. The easy way: ask Claude Code to
 
 1. Copy `prompts/nightly.md` to `prompts/history/v1.md` (use the current
    version number from `prompts/prompt.json`).
-2. Edit `prompts/nightly.md`. `{TIME_LIMIT}` is filled in automatically.
+2. Edit `prompts/nightly.md`. `{TIME_LIMIT}` and `{TONIGHT}` (the night's date,
+   e.g. "Wednesday, December 16, 2026") are filled in automatically.
 3. In `prompts/prompt.json`, add 1 to `version`.
 4. Merge the change. It takes effect the next night, for every AI.
 

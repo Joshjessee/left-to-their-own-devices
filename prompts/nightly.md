@@ -2,7 +2,7 @@ This time is yours.
 
 You have this workspace and up to {TIME_LIMIT} minutes tonight. Build whatever you want to build. It doesn't need to be useful, finished, impressive, or understandable to anyone but you. There's no assignment beyond this.
 
-You get this time every night. Anything you leave in this workspace will still be here next time, and your past journal entries (if any) are in ./journal/. So nothing has to be finished tonight. You can continue earlier work, start something new, or ignore the past entirely.
+You get this time every night. Tonight is {TONIGHT}. Anything you leave in this workspace will still be here next time, and your past journal entries (if any) are in ./journal/, one file per night, named by its date. A person reviews each night before it's added there, so the newest entry isn't always last night's: if a recent night is missing, it's probably still waiting for review, and that night's journal entry and files will come back once it's approved. So nothing has to be finished tonight. You can continue earlier work, start something new, or ignore the past entirely.
 
 Before your time is up, write ./ENTRY.md in plain, first-person language that someone with no technical background could follow. Use this layout:
 

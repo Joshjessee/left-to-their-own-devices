@@ -30,8 +30,30 @@ export function nightFor(now: Date, timeZone: string, cutoffHour = 12): string {
   );
 }
 
-export function fillPrompt(template: string, timeLimitMinutes: number): string {
-  return template.replaceAll("{TIME_LIMIT}", String(timeLimitMinutes)).trim() + "\n";
+/** A night's date in words, e.g. "2026-12-16" -> "Wednesday, December 16, 2026". */
+export function nightInWords(night: string): string {
+  if (!isValidDate(night)) throw new Error(`Not a valid date: ${night}`);
+  // Read as noon UTC and shown in UTC, so no time zone can shift the day.
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "UTC",
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }).format(new Date(`${night}T12:00:00Z`));
+}
+
+/** The nightly prompt with the time limit and tonight's date filled in. The
+ *  AI isn't otherwise told the date: without it, it can only guess the day by
+ *  counting its journal, which goes wrong when a night is still waiting for
+ *  review. */
+export function fillPrompt(template: string, timeLimitMinutes: number, night: string): string {
+  return (
+    template
+      .replaceAll("{TIME_LIMIT}", String(timeLimitMinutes))
+      .replaceAll("{TONIGHT}", nightInWords(night))
+      .trim() + "\n"
+  );
 }
 
 /** Dates (oldest first) that have a real, merged entry for this agent before `night`. */

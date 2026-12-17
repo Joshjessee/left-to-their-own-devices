@@ -16,7 +16,7 @@ import {
   unpricedModels,
   type AgentConfig,
 } from "./meta.ts";
-import { nightFor, pastNights, prepareWorkspace } from "./prepare.ts";
+import { fillPrompt, nightFor, nightInWords, pastNights, prepareWorkspace } from "./prepare.ts";
 import { githubBranchReader, nightInBranches, planNight, type BranchReader } from "./plan.ts";
 import { isReplaceable, publishNight, pullRequestText } from "./publish.ts";
 import { redactDir, redactText } from "./redact.ts";
@@ -120,6 +120,16 @@ test("redactDir removes a file whose name contains a key, without repeating the 
 });
 
 // ---------- night date and workspace preparation ----------
+
+test("fillPrompt: fills in the time limit and tonight's date in words", () => {
+  assert.equal(nightInWords("2026-12-16"), "Wednesday, December 16, 2026");
+  assert.equal(nightInWords("2027-01-01"), "Friday, January 1, 2027");
+  assert.equal(
+    fillPrompt("  Up to {TIME_LIMIT} minutes. Tonight is {TONIGHT}.  ", 20, "2026-12-13"),
+    "Up to 20 minutes. Tonight is Sunday, December 13, 2026.\n",
+  );
+  assert.throws(() => fillPrompt("{TONIGHT}", 20, "2026-13-01"));
+});
 
 test("nightFor: the scheduled 08:07 UTC run counts as the previous Phoenix evening", () => {
   assert.equal(nightFor(new Date("2026-12-03T08:07:00Z"), "America/Phoenix"), "2026-12-02");
