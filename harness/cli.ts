@@ -193,7 +193,7 @@ function prepare() {
   fs.mkdirSync(state, { recursive: true });
   writeJson(path.join(state, "manifest.json"), report.manifest);
   const template = fs.readFileSync(path.join(ROOT, "prompts", "nightly.md"), "utf8");
-  fs.writeFileSync(path.join(state, "prompt.txt"), fillPrompt(template, timeLimit(test)));
+  fs.writeFileSync(path.join(state, "prompt.txt"), fillPrompt(template, timeLimit(test), night));
   console.log(
     `Workspace ready: ${report.journalEntries} journal entries, ${report.restoredFiles} files restored` +
       (report.restoredFrom ? ` from ${report.restoredFrom}.` : " (first night)."),

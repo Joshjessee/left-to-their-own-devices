@@ -46,11 +46,13 @@ export async function loadHarnessConfig(): Promise<HarnessConfig> {
 
 export type PromptVersion = { version: number; text: string };
 
-/** The current nightly prompt (with the time limit filled in) and any past versions. */
+/** The current nightly prompt (with the time limit filled in, and a placeholder for the date) and any past versions. */
 export async function loadPrompt(): Promise<{ current: PromptVersion; past: PromptVersion[] }> {
   "use cache";
   const { time_limit_minutes } = await loadHarnessConfig();
-  const fill = (t: string) => t.replaceAll("{TIME_LIMIT}", String(time_limit_minutes)).trim();
+  // {TONIGHT} is filled in with the date each night, so the page shows a placeholder.
+  const fill = (t: string) =>
+    t.replaceAll("{TIME_LIMIT}", String(time_limit_minutes)).replaceAll("{TONIGHT}", "[tonight's date]").trim();
   const { version } = readJson<{ version: number }>(path.join(ROOT, "prompts", "prompt.json"));
   const current = { version, text: fill(fs.readFileSync(path.join(ROOT, "prompts", "nightly.md"), "utf8")) };
 
