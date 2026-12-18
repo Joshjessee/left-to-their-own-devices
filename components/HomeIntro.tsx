@@ -69,6 +69,14 @@ export function HomeIntro({ agents, minutes, nightCount }: Props) {
         <Link className="button button-quiet" href="/about">
           How it works <span aria-hidden="true">→</span>
         </Link>
+        <a
+          className="button button-quiet"
+          href="https://unalignedintelligence.substack.com/p/from-restaurants-to-ai-safety"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          My Substack <span aria-hidden="true">↗</span>
+        </a>
       </p>
     </section>
   );
