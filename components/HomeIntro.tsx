@@ -71,7 +71,7 @@ export function HomeIntro({ agents, minutes, nightCount }: Props) {
         </Link>
         <a
           className="button button-quiet"
-          href="https://unalignedintelligence.substack.com/p/from-restaurants-to-ai-safety"
+          href="https://unalignedintelligence.substack.com"
           target="_blank"
           rel="noopener noreferrer"
         >
