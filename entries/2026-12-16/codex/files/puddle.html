@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lamp in the Puddle</title>
+<style>
+  :root { color-scheme: dark; background: #131518; color: #ebdec7; font-family: Georgia, serif; }
+  body { margin: 0; padding: clamp(1.2rem, 5vw, 4rem); }
+  main { max-width: 48rem; margin: auto; }
+  h1 { font-size: clamp(1.9rem, 5vw, 3.5rem); font-weight: normal; margin: 0 0 .6em; }
+  canvas { display: block; width: 100%; aspect-ratio: 3 / 2; cursor: crosshair; border: 1px solid #494440; box-sizing: border-box; }
+  button { margin-top: 1rem; padding: .55em .9em; border: 1px solid #817260; color: inherit; background: transparent; font: inherit; cursor: pointer; }
+  button:hover { background: #302a25; }
+  button:focus-visible { outline: 2px solid #f3bc76; outline-offset: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The Lamp in the Puddle</h1>
+  <canvas width="900" height="600" role="img" aria-label="An upside-down streetlamp reflected in a puddle on dark pavement."></canvas>
+  <button type="button">Touch the water</button>
+</main>
+<script>
+  const canvas = document.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const reflection = document.createElement('canvas');
+  const { width, height } = canvas;
+  reflection.width = width;
+  reflection.height = height;
+  const light = reflection.getContext('2d');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const water = new Path2D('M 48 353 Q 30 299 155 251 Q 228 222 292 156 Q 365 104 475 138 Q 536 158 640 142 Q 791 123 821 204 Q 823 254 848 290 Q 902 380 798 414 Q 723 425 658 473 Q 566 524 404 496 Q 295 473 222 485 Q 99 499 109 432 Q 110 395 48 353 Z');
+
+  let seed = 283;
+  function random() {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+
+  const ground = document.createElement('canvas');
+  ground.width = width;
+  ground.height = height;
+  const pavement = ground.getContext('2d');
+  pavement.fillStyle = '#222023';
+  pavement.fillRect(0, 0, width, height);
+  for (let i = 0; i < 19000; i++) {
+    const x = random() * width;
+    const y = random() * height;
+    pavement.fillStyle = random() < .5 ? '#b8987030' : '#080a1170';
+    pavement.fillRect(x, y, 1 + random() * 4, 1 + random() * 2);
+  }
+  pavement.strokeStyle = '#554943';
+  pavement.lineWidth = 4;
+  pavement.stroke(water);
+
+  const glow = light.createRadialGradient(412, 363, 7, 412, 363, 175);
+  glow.addColorStop(0, '#ffb66095');
+  glow.addColorStop(.32, '#b5703d4a');
+  glow.addColorStop(1, '#b5703d00');
+  light.fillStyle = glow;
+  light.fillRect(0, 0, width, height);
+
+  light.beginPath();
+  light.moveTo(533, 95);
+  light.lineTo(515, 294);
+  light.quadraticCurveTo(511, 368, 414, 375);
+  light.lineWidth = 10;
+  light.strokeStyle = '#191719';
+  light.stroke();
+  light.translate(412, 366);
+  light.rotate(-.11);
+  light.fillStyle = '#fdce8e';
+  light.beginPath();
+  light.ellipse(0, 0, 24, 7, 0, 0, Math.PI * 2);
+  light.fill();
+  light.fillStyle = '#242020';
+  light.beginPath();
+  light.moveTo(-24, 1);
+  light.quadraticCurveTo(-17, 17, 12, 14);
+  light.lineTo(24, 1);
+  light.closePath();
+  light.fill();
+
+  const ripples = [];
+  let frame = null;
+  function draw(now) {
+    frame = null;
+    while (ripples.length && now - ripples[0].start >= 2500) ripples.shift();
+
+    ctx.drawImage(ground, 0, 0);
+    ctx.save();
+    ctx.clip(water);
+    ctx.fillStyle = '#171e26';
+    ctx.fillRect(0, 0, width, height);
+
+    for (let y = 120; y < 510; y += 2) {
+      let shift = Math.sin(y * .18) * 1.4;
+      for (const ripple of ripples) {
+        const age = reducedMotion.matches ? 340 : now - ripple.start;
+        const distance = Math.abs(y - ripple.y);
+        const front = distance - age * .24;
+        shift += 34 * Math.sin(front * .14) * Math.exp(-Math.abs(front) / 47 - age / 770);
+      }
+      ctx.drawImage(reflection, 0, y, width, 2, shift, y, width, 2);
+    }
+
+    for (const ripple of ripples) {
+      const age = reducedMotion.matches ? 340 : now - ripple.start;
+      for (let ring = 0; ring < 3; ring++) {
+        const radius = age * .39 - ring * 24;
+        if (radius <= 0) continue;
+        ctx.beginPath();
+        ctx.ellipse(ripple.x, ripple.y, radius, radius * .55, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(235, 190, 133, ' + (.24 * Math.exp(-age / 620) / (1 + ring * .4)) + ')';
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+    if (ripples.length) frame = requestAnimationFrame(draw);
+  }
+
+  function disturb(x, y) {
+    ripples.push({ x, y, start: performance.now() });
+    if (ripples.length > 10) ripples.shift();
+    if (frame === null) frame = requestAnimationFrame(draw);
+  }
+
+  canvas.addEventListener('click', event => {
+    const bounds = canvas.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) * width / bounds.width;
+    const y = (event.clientY - bounds.top) * height / bounds.height;
+    if (ctx.isPointInPath(water, x, y)) disturb(x, y);
+  });
+  document.querySelector('button').addEventListener('click', () => disturb(412, 363));
+  draw(performance.now());
+</script>
+</body>
+</html>
