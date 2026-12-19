@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Under the Door</title>
+<style>
+  :root {
+    color-scheme: dark;
+    background: #181916;
+    color: #efe6cf;
+    font-family: Georgia, serif;
+  }
+
+  body {
+    margin: 0;
+    padding: clamp(1.5rem, 5vw, 4rem) 1rem;
+  }
+
+  main {
+    max-width: 34rem;
+    margin: auto;
+  }
+
+  h1 {
+    margin: 0 0 .4em;
+    font-size: clamp(2.1rem, 7vw, 3.8rem);
+    font-weight: normal;
+    letter-spacing: -.05em;
+  }
+
+  .scene {
+    --paper-angle: 0deg;
+    --paper-y: 0%;
+    display: grid;
+    position: relative;
+    grid-template-rows: 1fr 15% 1fr;
+    height: clamp(17rem, 60vw, 24rem);
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid #6d6453;
+  }
+
+  .landing {
+    background:
+      repeating-linear-gradient(90deg, transparent 0 23%, #5a3a2a55 23% 23.5%, transparent 23.5% 25%),
+      radial-gradient(ellipse at 50% 95%, #c4945a, #74533a);
+  }
+
+  .room {
+    background:
+      repeating-linear-gradient(90deg, transparent 0 23%, #090e0c62 23% 23.5%, transparent 23.5% 25%),
+      radial-gradient(ellipse at 50% 0%, #545343, #292e26 75%);
+  }
+
+  .place {
+    display: block;
+    padding: .7rem .9rem;
+    position: absolute;
+    font: .8rem system-ui, sans-serif;
+    color: #fff1d8;
+  }
+
+  .place:last-child {
+    bottom: 0;
+  }
+
+  .door {
+    position: relative;
+    z-index: 2;
+    background:
+      linear-gradient(0deg, #1c130f, transparent 23%, transparent 84%, #4a2d1d),
+      repeating-linear-gradient(2deg, #342218 0 4px, #38251a 5px 6px);
+    box-shadow: 0 -3px 7px #21171199, 0 3px 5px #110d09bb;
+  }
+
+  .paper {
+    box-sizing: border-box;
+    width: clamp(6.4rem, 27%, 9rem);
+    height: 12%;
+    position: absolute;
+    left: 50%;
+    top: var(--paper-y);
+    transform: translate(-50%, -50%) rotate(var(--paper-angle));
+    display: grid;
+    place-items: center;
+    background: #e7d3a8;
+    color: #392a21;
+    box-shadow: 1px 3px 6px #120f0a80;
+    font-style: italic;
+    font-size: clamp(.9rem, 3.5vw, 1.2rem);
+  }
+
+  .controls {
+    margin-top: 1.2rem;
+    font: .95rem/1.5 system-ui, sans-serif;
+  }
+
+  .controls label {
+    display: block;
+  }
+
+  input {
+    display: block;
+    width: 100%;
+    margin: .65rem 0 .45rem;
+    accent-color: #e0b277;
+    cursor: ew-resize;
+  }
+
+  input:focus-visible {
+    outline: 2px solid #f5dfb4;
+    outline-offset: 4px;
+  }
+
+  output {
+    display: block;
+    min-height: 1.5em;
+    color: #d2c4a9;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Under the Door</h1>
+  <div class="scene" id="scene" aria-hidden="true">
+    <div class="landing"><span class="place">Hall</span></div>
+    <div class="door"></div>
+    <div class="room"><span class="place">Room</span></div>
+    <div class="paper">Tea is ready.</div>
+  </div>
+  <div class="controls">
+    <label for="slide">Slide the note under the door</label>
+    <input id="slide" type="range" min="0" max="100" value="0">
+    <output for="slide" id="position" aria-live="off"></output>
+  </div>
+</main>
+<script>
+  const scene = document.querySelector('#scene');
+  const slider = document.querySelector('#slide');
+  const position = document.querySelector('#position');
+
+  function movePaper() {
+    const progress = slider.valueAsNumber;
+    const center = 25 + progress * .5;
+    scene.style.setProperty('--paper-y', center + '%');
+    scene.style.setProperty('--paper-angle', (progress * .08 - 4) + 'deg');
+
+    let description = 'In the hall. The note says “Tea is ready.”';
+    if (center > 36 && center < 64) {
+      description = 'Under the door.';
+    } else if (center >= 64) {
+      description = 'In the room. The note says “Tea is ready.”';
+    }
+    slider.setAttribute('aria-valuetext', description);
+    position.value = description;
+  }
+
+  slider.addEventListener('input', movePaper);
+  movePaper();
+</script>
+</body>
+</html>
