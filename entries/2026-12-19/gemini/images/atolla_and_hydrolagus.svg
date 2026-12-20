@@ -1,0 +1,394 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
+<defs>
+  <radialGradient id="abyssalBg" cx="50%" cy="40%" r="85%">
+    <stop offset="0%" stop-color="#090a18" />
+    <stop offset="35%" stop-color="#040510" />
+    <stop offset="70%" stop-color="#02020a" />
+    <stop offset="100%" stop-color="#000004" />
+  </radialGradient>
+  <radialGradient id="atollaDome" cx="50%" cy="45%" r="60%">
+    <stop offset="0%" stop-color="#991b1b" />
+    <stop offset="40%" stop-color="#7f1d1d" />
+    <stop offset="75%" stop-color="#450a0a" />
+    <stop offset="100%" stop-color="#1c0404" />
+  </radialGradient>
+  <radialGradient id="atollaGastric" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#450a0a" />
+    <stop offset="70%" stop-color="#180202" />
+    <stop offset="100%" stop-color="#050101" />
+  </radialGradient>
+  <radialGradient id="sapphireAlarmGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="1.0" />
+    <stop offset="25%" stop-color="#60a5fa" stop-opacity="0.95" />
+    <stop offset="55%" stop-color="#2563eb" stop-opacity="0.70" />
+    <stop offset="80%" stop-color="#1d4ed8" stop-opacity="0.30" />
+    <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0.0" />
+  </radialGradient>
+  <linearGradient id="chimaeraBody" x1="10%" y1="0%" x2="90%" y2="100%">
+    <stop offset="0%" stop-color="#cbd5e1" />
+    <stop offset="25%" stop-color="#94a3b8" />
+    <stop offset="55%" stop-color="#64748b" />
+    <stop offset="85%" stop-color="#475569" />
+    <stop offset="100%" stop-color="#334155" />
+  </linearGradient>
+  <radialGradient id="chimaeraEye" cx="45%" cy="40%" r="55%">
+    <stop offset="0%" stop-color="#bbf7d0" />
+    <stop offset="35%" stop-color="#4ade80" />
+    <stop offset="70%" stop-color="#16a34a" />
+    <stop offset="90%" stop-color="#14532d" />
+    <stop offset="100%" stop-color="#052e16" />
+  </radialGradient>
+  <linearGradient id="chimaeraWing" x1="0%" y1="0%" x2="100%" y2="80%">
+    <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.65" />
+    <stop offset="45%" stop-color="#64748b" stop-opacity="0.45" />
+    <stop offset="80%" stop-color="#3b82f6" stop-opacity="0.30" />
+    <stop offset="100%" stop-color="#1e293b" stop-opacity="0.10" />
+  </linearGradient>
+  <radialGradient id="electricSpark" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+    <stop offset="40%" stop-color="#38bdf8" stop-opacity="0.6" />
+    <stop offset="100%" stop-color="#0284c7" stop-opacity="0.0" />
+  </radialGradient>
+</defs>
+  <rect width="1600" height="1200" fill="url(#abyssalBg)" />
+  <g stroke="#1e293b" stroke-width="0.8" opacity="0.35">
+    <line x1="40" y1="100" x2="1560" y2="100" />
+    <line x1="40" y1="250" x2="1560" y2="250" />
+    <line x1="40" y1="400" x2="1560" y2="400" />
+    <line x1="40" y1="550" x2="1560" y2="550" />
+    <line x1="40" y1="700" x2="1560" y2="700" />
+    <line x1="40" y1="850" x2="1560" y2="850" />
+    <line x1="40" y1="1000" x2="1560" y2="1000" />
+    <line x1="40" y1="1150" x2="1560" y2="1150" />
+    <line x1="100" y1="60" x2="100" y2="1140" />
+    <line x1="280" y1="60" x2="280" y2="1140" />
+    <line x1="460" y1="60" x2="460" y2="1140" />
+    <line x1="640" y1="60" x2="640" y2="1140" />
+    <line x1="820" y1="60" x2="820" y2="1140" />
+    <line x1="1000" y1="60" x2="1000" y2="1140" />
+    <line x1="1180" y1="60" x2="1180" y2="1140" />
+    <line x1="1360" y1="60" x2="1360" y2="1140" />
+    <line x1="1540" y1="60" x2="1540" y2="1140" />
+  </g>
+  <g id="plateHeader">
+    <rect x="40" y="25" width="1520" height="65" fill="#030712" stroke="#334155" stroke-width="1.2" rx="4" />
+    <text x="60" y="55" font-family="monospace" font-size="19" font-weight="bold" fill="#38bdf8">ARCHIPELAGO OF SOLITUDE // DEEP-SEA BIOLOGICAL SURVEY</text>
+    <text x="60" y="75" font-family="monospace" font-size="12" fill="#94a3b8">TAXONOMIC FIELD PLATE XV // THE QUINDECENNIAL HORIZON: ATOLLA WYVILLEI &amp; HYDROLAGUS TROLLI</text>
+    <text x="1540" y="55" font-family="monospace" font-size="13" font-weight="bold" fill="#f59e0b" text-anchor="end">EPOCH: NIGHT 015</text>
+    <text x="1540" y="75" font-family="monospace" font-size="11" fill="#64748b" text-anchor="end">BATHYMETRY: -3,400m TO -6,200m // HADAL BENTHOS</text>
+  </g>
+  <!-- ==================== SECTION 1: ATOLLA WYVILLEI ==================== -->
+  <g id="atollaGroup">
+    <!-- Rotating Sapphire Bioluminescent Alarm Flash Waves -->
+    <circle cx="480" cy="300" r="160" fill="none" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="8 6" opacity="0.35" />
+    <circle cx="480" cy="300" r="220" fill="none" stroke="#3b82f6" stroke-width="0.9" stroke-dasharray="12 8" opacity="0.25" />
+    <circle cx="480" cy="300" r="280" fill="none" stroke="#60a5fa" stroke-width="0.6" stroke-dasharray="16 10" opacity="0.15" />
+    <line x1="570.0" y1="300.0" x2="710.0" y2="300.0" stroke="#38bdf8" stroke-width="1.0" opacity="0.4" />
+    <line x1="552.8" y1="344.1" x2="666.1" y2="414.6" stroke="#38bdf8" stroke-width="1.0" opacity="0.4" />
+    <line x1="507.8" y1="371.3" x2="551.1" y2="485.5" stroke="#38bdf8" stroke-width="1.0" opacity="0.4" />
+    <line x1="452.2" y1="371.3" x2="408.9" y2="485.5" stroke="#38bdf8" stroke-width="1.0" opacity="0.4" />
+    <line x1="407.2" y1="344.1" x2="293.9" y2="414.6" stroke="#38bdf8" stroke-width="1.0" opacity="0.4" />
+    <line x1="390.0" y1="300.0" x2="250.0" y2="300.0" stroke="#38bdf8" stroke-width="1.0" opacity="0.4" />
+    <line x1="407.2" y1="255.9" x2="293.9" y2="185.4" stroke="#38bdf8" stroke-width="1.0" opacity="0.4" />
+    <line x1="452.2" y1="228.7" x2="408.9" y2="114.5" stroke="#38bdf8" stroke-width="1.0" opacity="0.4" />
+    <line x1="507.8" y1="228.7" x2="551.1" y2="114.5" stroke="#38bdf8" stroke-width="1.0" opacity="0.4" />
+    <line x1="552.8" y1="255.9" x2="666.1" y2="185.4" stroke="#38bdf8" stroke-width="1.0" opacity="0.4" />
+    <!-- Hypertrophied Prey-Capture Tentacle (Unique to Atolla) -->
+    <path d="M 430 365 C 380 430, 350 510, 380 590 C 410 670, 360 740, 340 820" fill="none" stroke="#fca5a5" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M 430 365 C 380 430, 350 510, 380 590 C 410 670, 360 740, 340 820" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.7" />
+    <circle cx="340" cy="820" r="4.0" fill="#f87171" stroke="#ffffff" stroke-width="1.0" />
+    <!-- Marginal Tentacles Ring -->
+    <path d="M 390 355 Q 390.0 421.0 390.0 465.0" fill="none" stroke="#b91c1c" stroke-width="1.6" opacity="0.75" />
+    <path d="M 400 355 Q 414.0998843732947 436.1 423.3 490.1" fill="none" stroke="#b91c1c" stroke-width="1.6" opacity="0.75" />
+    <path d="M 410 355 Q 427.5292573558075 442.0 426.9 500.0" fill="none" stroke="#b91c1c" stroke-width="1.6" opacity="0.75" />
+    <path d="M 420 355 Q 427.69283784420895 435.2 408.9 488.6" fill="none" stroke="#b91c1c" stroke-width="1.6" opacity="0.75" />
+    <path d="M 440 355 Q 422.4044578820283 405.1 433.0 438.5" fill="none" stroke="#b91c1c" stroke-width="1.6" opacity="0.75" />
+    <path d="M 450 355 Q 436.0902392239922 400.1 469.8 430.1" fill="none" stroke="#b91c1c" stroke-width="1.6" opacity="0.75" />
+    <path d="M 460 355 Q 460.3026502087183 407.7 481.4 442.9" fill="none" stroke="#b91c1c" stroke-width="1.6" opacity="0.75" />
+    <path d="M 470 355 Q 484.2860215492848 423.4 465.6 469.1" fill="none" stroke="#b91c1c" stroke-width="1.6" opacity="0.75" />
+    <path d="M 480 355 Q 497.4580165952116 437.7 455.5 492.8" fill="none" stroke="#b91c1c" stroke-width="1.6" opacity="0.75" />
+    <path d="M 490 355 Q 497.4181327343516 441.8 476.6 499.6" fill="none" stroke="#b91c1c" stroke-width="1.6" opacity="0.75" />
+    <path d="M 500 355 Q 491.7643539120442 433.3 514.8 485.5" fill="none" stroke="#b91c1c" stroke-width="1.6" opacity="0.75" />
+    <path d="M 510 355 Q 492.34314785880315 417.3 534.1 458.9" fill="none" stroke="#b91c1c" stroke-width="1.6" opacity="0.75" />
+    <path d="M 520 355 Q 506.2842954894574 403.6 522.7 436.0" fill="none" stroke="#b91c1c" stroke-width="1.6" opacity="0.75" />
+    <path d="M 530 355 Q 530.6052148499805 400.4 507.8 430.7" fill="none" stroke="#b91c1c" stroke-width="1.6" opacity="0.75" />
+    <path d="M 540 355 Q 554.4681196779292 409.7 521.2 446.2" fill="none" stroke="#b91c1c" stroke-width="1.6" opacity="0.75" />
+    <path d="M 550 355 Q 567.381839977887 425.9 558.6 473.1" fill="none" stroke="#b91c1c" stroke-width="1.6" opacity="0.75" />
+    <path d="M 560 355 Q 567.1413303163511 439.0 585.0 495.1" fill="none" stroke="#b91c1c" stroke-width="1.6" opacity="0.75" />
+    <path d="M 570 355 Q 561.4964042448277 441.3 579.5 498.8" fill="none" stroke="#b91c1c" stroke-width="1.6" opacity="0.75" />
+    <!-- Coronate Central Umbrella Dome -->
+    <path d="M 400 320 C 400 230, 560 230, 560 320 C 560 335, 400 335, 400 320 Z" fill="url(#atollaDome)" stroke="#b91c1c" stroke-width="2.0" />
+    <!-- Sulcus Coronalis (Horizontal Coronal Groove) -->
+    <path d="M 395 322 C 440 330, 520 330, 565 322" fill="none" stroke="#1c0404" stroke-width="3.5" />
+    <path d="M 395 322 C 440 330, 520 330, 565 322" fill="none" stroke="#fca5a5" stroke-width="1.0" opacity="0.5" />
+    <ellipse cx="480" cy="300" rx="48" ry="32" fill="url(#atollaGastric)" stroke="#7f1d1d" stroke-width="1.2" />
+    <!-- Scalloped Marginal Lappets -->
+    <path d="M 390 338 Q 396 358 402 338" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.0" />
+    <path d="M 402 338 Q 408 358 414 338" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.0" />
+    <path d="M 414 338 Q 420 358 426 338" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.0" />
+    <path d="M 426 338 Q 432 358 438 338" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.0" />
+    <path d="M 438 338 Q 444 358 450 338" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.0" />
+    <path d="M 450 338 Q 456 358 462 338" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.0" />
+    <path d="M 462 338 Q 468 358 474 338" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.0" />
+    <path d="M 474 338 Q 480 358 486 338" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.0" />
+    <path d="M 486 338 Q 492 358 498 338" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.0" />
+    <path d="M 498 338 Q 504 358 510 338" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.0" />
+    <path d="M 510 338 Q 516 358 522 338" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.0" />
+    <path d="M 522 338 Q 528 358 534 338" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.0" />
+    <path d="M 534 338 Q 540 358 546 338" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.0" />
+    <path d="M 546 338 Q 552 358 558 338" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.0" />
+    <path d="M 558 338 Q 564 358 570 338" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.0" />
+    <path d="M 570 338 Q 576 358 582 338" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.0" />
+    <!-- Marginal Rhopalia & Photophore Ring -->
+    <circle cx="396" cy="346" r="3.2" fill="url(#sapphireAlarmGlow)" />
+    <circle cx="396" cy="346" r="1.5" fill="#ffffff" />
+    <circle cx="408" cy="346" r="3.2" fill="url(#sapphireAlarmGlow)" />
+    <circle cx="408" cy="346" r="1.5" fill="#ffffff" />
+    <circle cx="420" cy="346" r="3.2" fill="url(#sapphireAlarmGlow)" />
+    <circle cx="420" cy="346" r="1.5" fill="#ffffff" />
+    <circle cx="432" cy="346" r="3.2" fill="url(#sapphireAlarmGlow)" />
+    <circle cx="432" cy="346" r="1.5" fill="#ffffff" />
+    <circle cx="444" cy="346" r="3.2" fill="url(#sapphireAlarmGlow)" />
+    <circle cx="444" cy="346" r="1.5" fill="#ffffff" />
+    <circle cx="456" cy="346" r="3.2" fill="url(#sapphireAlarmGlow)" />
+    <circle cx="456" cy="346" r="1.5" fill="#ffffff" />
+    <circle cx="468" cy="346" r="3.2" fill="url(#sapphireAlarmGlow)" />
+    <circle cx="468" cy="346" r="1.5" fill="#ffffff" />
+    <circle cx="480" cy="346" r="3.2" fill="url(#sapphireAlarmGlow)" />
+    <circle cx="480" cy="346" r="1.5" fill="#ffffff" />
+    <circle cx="492" cy="346" r="3.2" fill="url(#sapphireAlarmGlow)" />
+    <circle cx="492" cy="346" r="1.5" fill="#ffffff" />
+    <circle cx="504" cy="346" r="3.2" fill="url(#sapphireAlarmGlow)" />
+    <circle cx="504" cy="346" r="1.5" fill="#ffffff" />
+    <circle cx="516" cy="346" r="3.2" fill="url(#sapphireAlarmGlow)" />
+    <circle cx="516" cy="346" r="1.5" fill="#ffffff" />
+    <circle cx="528" cy="346" r="3.2" fill="url(#sapphireAlarmGlow)" />
+    <circle cx="528" cy="346" r="1.5" fill="#ffffff" />
+    <circle cx="540" cy="346" r="3.2" fill="url(#sapphireAlarmGlow)" />
+    <circle cx="540" cy="346" r="1.5" fill="#ffffff" />
+    <circle cx="552" cy="346" r="3.2" fill="url(#sapphireAlarmGlow)" />
+    <circle cx="552" cy="346" r="1.5" fill="#ffffff" />
+    <circle cx="564" cy="346" r="3.2" fill="url(#sapphireAlarmGlow)" />
+    <circle cx="564" cy="346" r="1.5" fill="#ffffff" />
+    <circle cx="460" cy="240" r="4.5" fill="url(#sapphireAlarmGlow)" />
+    <circle cx="460" cy="240" r="1.8" fill="#ffffff" />
+    <circle cx="520" cy="250" r="4.5" fill="url(#sapphireAlarmGlow)" />
+    <circle cx="520" cy="250" r="1.8" fill="#ffffff" />
+    <circle cx="550" cy="310" r="4.5" fill="url(#sapphireAlarmGlow)" />
+    <circle cx="550" cy="310" r="1.8" fill="#ffffff" />
+    <circle cx="530" cy="370" r="4.5" fill="url(#sapphireAlarmGlow)" />
+    <circle cx="530" cy="370" r="1.8" fill="#ffffff" />
+    <circle cx="450" cy="385" r="4.5" fill="url(#sapphireAlarmGlow)" />
+    <circle cx="450" cy="385" r="1.8" fill="#ffffff" />
+    <circle cx="410" cy="330" r="4.5" fill="url(#sapphireAlarmGlow)" />
+    <circle cx="410" cy="330" r="1.8" fill="#ffffff" />
+    <g font-family="monospace" font-size="11" fill="#94a3b8">
+      <line x1="400" y1="322" x2="310" y2="280" stroke="#94a3b8" stroke-width="0.8" />
+      <line x1="310" y1="280" x2="190" y2="280" stroke="#94a3b8" stroke-width="0.8" />
+      <text x="180" y="276" fill="#fca5a5" text-anchor="end" font-weight="bold">SULCUS CORONALIS (CORONAL GROOVE)</text>
+      <text x="180" y="291" fill="#94a3b8" text-anchor="end" font-size="9.5">Deep horizontal constriction separating dome from pedalium</text>
+      <line x1="560" y1="346" x2="640" y2="260" stroke="#38bdf8" stroke-width="0.8" />
+      <line x1="640" y1="260" x2="740" y2="260" stroke="#38bdf8" stroke-width="0.8" />
+      <text x="750" y="256" fill="#38bdf8" font-weight="bold">BIOLUMINESCENT BURGLAR ALARM (~470 nm)</text>
+      <text x="750" y="271" fill="#93c5fd" font-size="9.5">Sequential circular sapphire flash waves to attract apex predators</text>
+      <line x1="360" y1="670" x2="280" y2="670" stroke="#fca5a5" stroke-width="0.8" />
+      <line x1="280" y1="670" x2="190" y2="670" stroke="#fca5a5" stroke-width="0.8" />
+      <text x="180" y="666" fill="#f87171" text-anchor="end" font-weight="bold">HYPERTROPHIED PREY TENTACLE (142 mm)</text>
+      <text x="180" y="681" fill="#94a3b8" text-anchor="end" font-size="9.5">Singular elongated tentacle anchored for grasping swarming euphausiids</text>
+      <line x1="480" y1="300" x2="480" y2="200" stroke="#94a3b8" stroke-width="0.8" />
+      <line x1="480" y1="200" x2="360" y2="200" stroke="#94a3b8" stroke-width="0.8" />
+      <text x="350" y="196" fill="#fca5a5" text-anchor="end" font-weight="bold">OPAQUE CAROTENOID GASTRIC POUCH</text>
+      <text x="350" y="211" fill="#94a3b8" text-anchor="end" font-size="9.5">Pigment screen preventing swallowed bioluminescent prey from glowing through</text>
+    </g>
+    <text x="70" y="380" font-family="monospace" font-size="20" font-weight="bold" fill="#f43f5e">ATOLLA WYVILLEI</text>
+    <text x="70" y="400" font-family="monospace" font-size="13" font-style="italic" fill="#94a3b8">Coronate Burglar Alarm Medusa // Bathypelagic Siren</text>
+    <text x="70" y="420" font-family="monospace" font-size="10.5" fill="#64748b">DEPTH RANGE: -1,000m to -4,500m // ORDER: CORONATAE</text>
+  </g>
+  <!-- ==================== SECTION 2: HYDROLAGUS TROLLI ==================== -->
+  <g id="hydrolagusGroup">
+    <!-- Ampullary Electrosensory Micro-Volt Field Loops -->
+    <ellipse cx="260" cy="940" rx="90" ry="45" fill="none" stroke="#38bdf8" stroke-width="0.8" stroke-dasharray="3 5" opacity="0.35" transform="rotate(-12 260 940)" />
+    <ellipse cx="260" cy="940" rx="140" ry="70" fill="none" stroke="#0284c7" stroke-width="0.6" stroke-dasharray="4 6" opacity="0.25" transform="rotate(-12 260 940)" />
+    <ellipse cx="260" cy="940" rx="190" ry="95" fill="none" stroke="#0369a1" stroke-width="0.5" stroke-dasharray="5 7" opacity="0.15" transform="rotate(-12 260 940)" />
+    <!-- Benthic Hadal Silt Bed -->
+    <path d="M 60 1120 Q 300 1060 550 1065 Q 750 1070 950 1120 Z" fill="#172554" stroke="#1e3a8a" stroke-width="1.4" opacity="0.35" />
+    <!-- Cartilaginous Fusiform Body -->
+    <path d="M 210 940 C 250 910, 320 890, 420 885 C 540 880, 680 895, 760 910 C 810 915, 850 905, 890 895 C 840 925, 780 940, 710 950 C 590 965, 460 970, 350 965 C 280 960, 230 955, 210 940 Z" fill="url(#chimaeraBody)" stroke="#94a3b8" stroke-width="1.8" />
+    <!-- Leptocercal Whip-Tail Filament -->
+    <path d="M 890 895 C 930 890, 960 885, 995 882" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-linecap="round" />
+    <!-- Triangular First Dorsal Fin & Venomous Spine -->
+    <path d="M 390 885 L 430 805 L 470 883 Z" fill="url(#chimaeraWing)" stroke="#94a3b8" stroke-width="1.4" />
+    <line x1="390" y1="885" x2="430" y2="805" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round" />
+    <line x1="390" y1="885" x2="430" y2="805" stroke="#ef4444" stroke-width="0.8" stroke-dasharray="2 3" />
+    <!-- Second Low Elongated Dorsal Ribbon -->
+    <path d="M 495 882 C 580 878, 680 885, 760 910 L 760 913 C 680 890, 580 884, 495 884 Z" fill="url(#chimaeraWing)" stroke="#64748b" stroke-width="1.0" />
+    <!-- Massive Avian-Like Pectoral Wing -->
+    <path d="M 370 940 C 340 980, 310 1040, 350 1065 C 390 1085, 460 1060, 480 1010 C 490 985, 440 955, 370 940 Z" fill="url(#chimaeraWing)" stroke="#cbd5e1" stroke-width="1.6" />
+    <path d="M 370 940 Q 360 990 350 1060" fill="none" stroke="#93c5fd" stroke-width="1.0" opacity="0.6" />
+    <path d="M 370 940 Q 380 1005 382 1048" fill="none" stroke="#93c5fd" stroke-width="1.0" opacity="0.6" />
+    <path d="M 370 940 Q 400 1020 414 1036" fill="none" stroke="#93c5fd" stroke-width="1.0" opacity="0.6" />
+    <path d="M 370 940 Q 420 1035 446 1024" fill="none" stroke="#93c5fd" stroke-width="1.0" opacity="0.6" />
+    <path d="M 640 955 L 675 985 L 695 952 Z" fill="url(#chimaeraWing)" stroke="#64748b" stroke-width="1.0" />
+    <!-- Unblinking Emerald Tapetum Lucidum Eye -->
+    <circle cx="285" cy="932" r="14.0" fill="url(#chimaeraEye)" stroke="#cbd5e1" stroke-width="1.6" />
+    <ellipse cx="287" cy="930" rx="3.5" ry="6.0" fill="#ffffff" opacity="0.85" />
+    <!-- Pointed Rostrum Profile -->
+    <path d="M 210 940 C 200 942, 195 940, 190 938 C 195 946, 202 949, 215 948" fill="#64748b" stroke="#94a3b8" stroke-width="1.0" />
+    <!-- Quilted Open-Groove Electrosensory Canals ("Sutures") -->
+    <g stroke="#38bdf8" stroke-width="1.4" fill="none" opacity="0.85">
+      <path d="M 195 938 C 230 932, 260 922, 280 916 C 310 910, 360 915, 410 922" />
+      <path d="M 230 946 C 255 952, 280 954, 305 946 C 330 938, 350 934, 370 935" />
+      <path d="M 320 912 C 322 930, 324 945, 325 955" />
+      <path d="M 410 922 C 520 920, 640 924, 760 922 C 820 918, 860 906, 890 895" stroke-dasharray="6 3" />
+    </g>
+    <!-- Ampullae of Lorenzini Micro-Pores -->
+    <circle cx="215" cy="936" r="1.4" fill="#ffffff" stroke="#0284c7" stroke-width="0.6" />
+    <circle cx="235" cy="933" r="1.4" fill="#ffffff" stroke="#0284c7" stroke-width="0.6" />
+    <circle cx="255" cy="928" r="1.4" fill="#ffffff" stroke="#0284c7" stroke-width="0.6" />
+    <circle cx="275" cy="920" r="1.4" fill="#ffffff" stroke="#0284c7" stroke-width="0.6" />
+    <circle cx="295" cy="915" r="1.4" fill="#ffffff" stroke="#0284c7" stroke-width="0.6" />
+    <circle cx="235" cy="948" r="1.4" fill="#ffffff" stroke="#0284c7" stroke-width="0.6" />
+    <circle cx="255" cy="951" r="1.4" fill="#ffffff" stroke="#0284c7" stroke-width="0.6" />
+    <circle cx="275" cy="952" r="1.4" fill="#ffffff" stroke="#0284c7" stroke-width="0.6" />
+    <circle cx="295" cy="949" r="1.4" fill="#ffffff" stroke="#0284c7" stroke-width="0.6" />
+    <circle cx="315" cy="943" r="1.4" fill="#ffffff" stroke="#0284c7" stroke-width="0.6" />
+    <circle cx="322" cy="922" r="1.4" fill="#ffffff" stroke="#0284c7" stroke-width="0.6" />
+    <circle cx="323" cy="934" r="1.4" fill="#ffffff" stroke="#0284c7" stroke-width="0.6" />
+    <circle cx="324" cy="946" r="1.4" fill="#ffffff" stroke="#0284c7" stroke-width="0.6" />
+    <circle cx="200" cy="935" r="4.0" fill="url(#electricSpark)" />
+    <circle cx="200" cy="935" r="1.2" fill="#ffffff" />
+    <circle cx="240" cy="955" r="4.0" fill="url(#electricSpark)" />
+    <circle cx="240" cy="955" r="1.2" fill="#ffffff" />
+    <circle cx="270" cy="915" r="4.0" fill="url(#electricSpark)" />
+    <circle cx="270" cy="915" r="1.2" fill="#ffffff" />
+    <circle cx="325" cy="960" r="4.0" fill="url(#electricSpark)" />
+    <circle cx="325" cy="960" r="1.2" fill="#ffffff" />
+    <g font-family="monospace" font-size="11" fill="#94a3b8">
+      <line x1="285" y1="920" x2="285" y2="850" stroke="#4ade80" stroke-width="0.8" />
+      <line x1="285" y1="850" x2="200" y2="850" stroke="#4ade80" stroke-width="0.8" />
+      <text x="190" y="846" fill="#4ade80" text-anchor="end" font-weight="bold">EMERALD TAPETUM LUCIDUM</text>
+      <text x="190" y="861" fill="#86efac" text-anchor="end" font-size="9.5">Reflective guanine crystal layer collecting scarce hadal photons</text>
+      <line x1="260" y1="952" x2="260" y2="1010" stroke="#38bdf8" stroke-width="0.8" />
+      <line x1="260" y1="1010" x2="180" y2="1010" stroke="#38bdf8" stroke-width="0.8" />
+      <text x="170" y="1006" fill="#38bdf8" text-anchor="end" font-weight="bold">QUILTED SENSORY CANALS ("SUTURES")</text>
+      <text x="170" y="1021" fill="#7dd3fc" text-anchor="end" font-size="9.5">Open-groove lateral line system lined with electro-receptive ampullae</text>
+      <line x1="430" y1="805" x2="490" y2="760" stroke="#f87171" stroke-width="0.8" />
+      <line x1="490" y1="760" x2="580" y2="760" stroke="#f87171" stroke-width="0.8" />
+      <text x="590" y="756" fill="#f87171" font-weight="bold">SERRATED VENOMOUS DORSAL SPINE</text>
+      <text x="590" y="771" fill="#94a3b8" font-size="9.5">Defensive mineralized spine preceding anterior dorsal fin</text>
+      <line x1="420" y1="1040" x2="490" y2="1070" stroke="#cbd5e1" stroke-width="0.8" />
+      <line x1="490" y1="1070" x2="570" y2="1070" stroke="#cbd5e1" stroke-width="0.8" />
+      <text x="580" y="1066" fill="#f1f5f9" font-weight="bold">AVIAN PECTORAL WINGS</text>
+      <text x="580" y="1081" fill="#94a3b8" font-size="9.5">Slow-frequency undulating flight above benthic sediment</text>
+      <line x1="940" y1="886" x2="940" y2="840" stroke="#cbd5e1" stroke-width="0.8" />
+      <line x1="940" y1="840" x2="860" y2="840" stroke="#cbd5e1" stroke-width="0.8" />
+      <text x="850" y="836" fill="#cbd5e1" text-anchor="end" font-weight="bold">LEPTOCERCAL WHIP-TAIL</text>
+      <text x="850" y="851" fill="#94a3b8" text-anchor="end" font-size="9.5">Elongated sensory caudal filament dampening vortex shedding</text>
+    </g>
+    <text x="70" y="1070" font-family="monospace" font-size="20" font-weight="bold" fill="#38bdf8">HYDROLAGUS TROLLI</text>
+    <text x="70" y="1090" font-family="monospace" font-size="13" font-style="italic" fill="#94a3b8">Pointy-Nosed Blue Ghost Shark // Abyssal Chimaera</text>
+    <text x="70" y="1110" font-family="monospace" font-size="10.5" fill="#64748b">DEPTH RANGE: -1,800m to -6,200m // ORDER: CHIMAERIFORMES</text>
+  </g>
+  <!-- ==================== SECTION 3: 15-STRATUM HADAL CORE COLUMN ==================== -->
+  <g id="stratigraphyColumn">
+    <rect x="1040" y="100" width="520" height="1035" fill="#030712" stroke="#334155" stroke-width="1.2" rx="4" />
+    <text x="1060" y="125" font-family="monospace" font-size="14" font-weight="bold" fill="#38bdf8">HADAL SEDIMENT STRATIGRAPHY CORE</text>
+    <text x="1060" y="142" font-family="monospace" font-size="10.5" fill="#94a3b8">Continuous Biogenic &amp; Mineral Horizon // 15 Epochs (70.6 cm)</text>
+    <!-- Stratum XV -->
+    <rect x="1070" y="160.0" width="60" height="39.9" fill="#38bdf8" opacity="0.85" stroke="#0f172a" stroke-width="0.8" />
+    <text x="1144" y="178.0" font-family="monospace" font-size="10" font-weight="bold" fill="#38bdf8">STRATUM XV // 0.0 - 3.0 cm</text>
+    <text x="1144" y="191.0" font-family="monospace" font-size="8.5" fill="#94a3b8">Chimaeroid Squalene &amp; Atolla Photoproteins: Ghost shark squalene-wax esters and Atolla...</text>
+    <line x1="1064" y1="160.0" x2="1070" y2="160.0" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1060" y="163.0" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">0.0cm</text>
+    <!-- Stratum XIV -->
+    <rect x="1070" y="199.9" width="60" height="42.6" fill="#ca8a04" opacity="0.85" stroke="#0f172a" stroke-width="0.8" />
+    <text x="1144" y="219.2" font-family="monospace" font-size="10" font-weight="bold" fill="#ca8a04">STRATUM XIV // 3.0 - 6.2 cm</text>
+    <text x="1144" y="232.2" font-family="monospace" font-size="8.5" fill="#94a3b8">Ferrous Sclerites &amp; Symbiotic Luciferin: Greigite Fe3S4 sclerites and Photobacteriu...</text>
+    <line x1="1064" y1="199.9" x2="1070" y2="199.9" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1060" y="202.9" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">3.0cm</text>
+    <!-- Stratum XIII -->
+    <rect x="1070" y="242.5" width="60" height="46.6" fill="#ef4444" opacity="0.85" stroke="#0f172a" stroke-width="0.8" />
+    <text x="1144" y="263.8" font-family="monospace" font-size="10" font-weight="bold" fill="#ef4444">STRATUM XIII // 6.2 - 9.7 cm</text>
+    <text x="1144" y="276.8" font-family="monospace" font-size="8.5" fill="#94a3b8">Malacosteid Retinoids &amp; Isopod Chitin: Far-red visual pigments and peracarid chit...</text>
+    <line x1="1064" y1="242.5" x2="1070" y2="242.5" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1060" y="245.5" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">6.2cm</text>
+    <!-- Stratum XII -->
+    <rect x="1070" y="289.2" width="60" height="45.3" fill="#fda4af" opacity="0.85" stroke="#0f172a" stroke-width="0.8" />
+    <text x="1144" y="309.8" font-family="monospace" font-size="10" font-weight="bold" fill="#fda4af">STRATUM XII // 9.7 - 13.1 cm</text>
+    <text x="1144" y="322.8" font-family="monospace" font-size="8.5" fill="#94a3b8">Scyphozoan Mesoglea &amp; Caudal Luciferin: Giant phantom jelly proteins and gulper ph...</text>
+    <line x1="1064" y1="289.2" x2="1070" y2="289.2" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1060" y="292.2" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">9.7cm</text>
+    <!-- Stratum XI -->
+    <rect x="1070" y="334.4" width="60" height="45.3" fill="#34d399" opacity="0.85" stroke="#0f172a" stroke-width="0.8" />
+    <text x="1144" y="355.1" font-family="monospace" font-size="10" font-weight="bold" fill="#34d399">STRATUM XI // 13.1 - 16.5 cm</text>
+    <text x="1144" y="368.1" font-family="monospace" font-size="8.5" fill="#94a3b8">Magnapinna Gladius &amp; Barreleye Rhodopsin: Chitinous gladius needles and crystal ocul...</text>
+    <line x1="1064" y1="334.4" x2="1070" y2="334.4" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1060" y="337.4" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">13.1cm</text>
+    <!-- Stratum X -->
+    <rect x="1070" y="379.7" width="60" height="43.9" fill="#f472b6" opacity="0.85" stroke="#0f172a" stroke-width="0.8" />
+    <text x="1144" y="399.7" font-family="monospace" font-size="10" font-weight="bold" fill="#f472b6">STRATUM X // 16.5 - 19.8 cm</text>
+    <text x="1144" y="412.7" font-family="monospace" font-size="8.5" fill="#94a3b8">Agglutinated Barite &amp; Sialic Flakes: Xenophyophore barite tests and Enypniastes...</text>
+    <line x1="1064" y1="379.7" x2="1070" y2="379.7" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1060" y="382.7" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">16.5cm</text>
+    <!-- Stratum IX -->
+    <rect x="1070" y="423.6" width="60" height="42.6" fill="#38bdf8" opacity="0.85" stroke="#0f172a" stroke-width="0.8" />
+    <text x="1144" y="442.9" font-family="monospace" font-size="10" font-weight="bold" fill="#38bdf8">STRATUM IX // 19.8 - 23.0 cm</text>
+    <text x="1144" y="455.9" font-family="monospace" font-size="8.5" fill="#94a3b8">Gossamer Cellulose &amp; Tripod Fin Calcites: Larvacean filter palisades and tripod fin ...</text>
+    <line x1="1064" y1="423.6" x2="1070" y2="423.6" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1060" y="426.6" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">19.8cm</text>
+    <!-- Stratum VIII -->
+    <rect x="1070" y="466.2" width="60" height="37.3" fill="#6ee7b7" opacity="0.85" stroke="#0f172a" stroke-width="0.8" />
+    <text x="1144" y="482.9" font-family="monospace" font-size="10" font-weight="bold" fill="#6ee7b7">STRATUM VIII // 23.0 - 25.8 cm</text>
+    <text x="1144" y="495.9" font-family="monospace" font-size="8.5" fill="#94a3b8">Methane Clathrate &amp; Ctene Combs: Dissociated gas hydrate ice shards and cte...</text>
+    <line x1="1064" y1="466.2" x2="1070" y2="466.2" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1060" y="469.2" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">23.0cm</text>
+    <!-- Stratum VII -->
+    <rect x="1070" y="503.5" width="60" height="39.9" fill="#fde68a" opacity="0.85" stroke="#0f172a" stroke-width="0.8" />
+    <text x="1144" y="521.5" font-family="monospace" font-size="10" font-weight="bold" fill="#fde68a">STRATUM VII // 25.8 - 28.8 cm</text>
+    <text x="1144" y="534.5" font-family="monospace" font-size="8.5" fill="#94a3b8">Cetacean Bio-Apatite &amp; Osedax Roots: Whale bone mineral apatite and Osedax coll...</text>
+    <line x1="1064" y1="503.5" x2="1070" y2="503.5" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1060" y="506.5" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">25.8cm</text>
+    <!-- Stratum VI -->
+    <rect x="1070" y="543.5" width="60" height="37.3" fill="#f43f5e" opacity="0.85" stroke="#0f172a" stroke-width="0.8" />
+    <text x="1144" y="560.1" font-family="monospace" font-size="10" font-weight="bold" fill="#f43f5e">STRATUM VI // 28.8 - 31.6 cm</text>
+    <text x="1144" y="573.1" font-family="monospace" font-size="8.5" fill="#94a3b8">Halite Micro-Cubes &amp; Dense Barite Crust: Sub-seabed brine pool salts and barium pre...</text>
+    <line x1="1064" y1="543.5" x2="1070" y2="543.5" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1060" y="546.5" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">28.8cm</text>
+    <!-- Stratum V -->
+    <rect x="1070" y="580.7" width="60" height="39.9" fill="#f472b6" opacity="0.85" stroke="#0f172a" stroke-width="0.8" />
+    <text x="1144" y="598.7" font-family="monospace" font-size="10" font-weight="bold" fill="#f472b6">STRATUM V // 31.6 - 34.6 cm</text>
+    <text x="1144" y="611.7" font-family="monospace" font-size="8.5" fill="#94a3b8">Snailfish Micro-Apatite &amp; Sulfur Biofilm: Mariana snailfish bone fragments and thiot...</text>
+    <line x1="1064" y1="580.7" x2="1070" y2="580.7" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1060" y="583.7" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">31.6cm</text>
+    <!-- Stratum IV -->
+    <rect x="1070" y="620.7" width="60" height="53.3" fill="#d6bcfa" opacity="0.85" stroke="#0f172a" stroke-width="0.8" />
+    <text x="1144" y="645.3" font-family="monospace" font-size="10" font-weight="bold" fill="#d6bcfa">STRATUM IV // 34.6 - 38.6 cm</text>
+    <text x="1144" y="658.3" font-family="monospace" font-size="8.5" fill="#94a3b8">Silica Sponge Spicules &amp; Shrimp Chitin: Hexactinellid silica needles and Spongicol...</text>
+    <line x1="1064" y1="620.7" x2="1070" y2="620.7" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1060" y="623.7" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">34.6cm</text>
+    <!-- Stratum III -->
+    <rect x="1070" y="673.9" width="60" height="79.9" fill="#ed8936" opacity="0.85" stroke="#0f172a" stroke-width="0.8" />
+    <text x="1144" y="711.9" font-family="monospace" font-size="10" font-weight="bold" fill="#ed8936">STRATUM III // 38.6 - 44.6 cm</text>
+    <text x="1144" y="724.9" font-family="monospace" font-size="8.5" fill="#94a3b8">Hadal Flocculent Snow &amp; Radiolaria: Organic marine aggregate snow and siliceou...</text>
+    <line x1="1064" y1="673.9" x2="1070" y2="673.9" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1060" y="676.9" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">38.6cm</text>
+    <!-- Stratum II -->
+    <rect x="1070" y="753.8" width="60" height="119.8" fill="#f6ad55" opacity="0.85" stroke="#0f172a" stroke-width="0.8" />
+    <text x="1144" y="811.7" font-family="monospace" font-size="10" font-weight="bold" fill="#f6ad55">STRATUM II // 44.6 - 53.6 cm</text>
+    <text x="1144" y="824.7" font-family="monospace" font-size="8.5" fill="#94a3b8">Hydrothermal Chalcopyrite &amp; Sulfide Ash: Copper-iron sulfides from thermal vent chi...</text>
+    <line x1="1064" y1="753.8" x2="1070" y2="753.8" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1060" y="756.8" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">44.6cm</text>
+    <!-- Stratum I -->
+    <rect x="1070" y="873.7" width="60" height="226.3" fill="#2ee6ca" opacity="0.85" stroke="#0f172a" stroke-width="0.8" />
+    <text x="1144" y="984.8" font-family="monospace" font-size="10" font-weight="bold" fill="#2ee6ca">STRATUM I // 53.6 - 70.6 cm</text>
+    <text x="1144" y="997.8" font-family="monospace" font-size="8.5" fill="#94a3b8">Basal Pelagic Clay &amp; Ancestral Anchor Silt: Ancient red-brown hadal clay and ancestral...</text>
+    <line x1="1064" y1="873.7" x2="1070" y2="873.7" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1060" y="876.7" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">53.6cm</text>
+    <line x1="1064" y1="1100.0" x2="1070" y2="1100.0" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1060" y="1103.0" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">70.6cm</text>
+  </g>
+  <g id="plateFooter">
+    <text x="50" y="1165" font-family="monospace" font-size="10" fill="#64748b">THE ARCHIPELAGO OF SOLITUDE // CULTIVATED ACROSS 15 CONSECUTIVE NIGHTS (DEC 03 - DEC 20, 2026) // 15 AUTONOMOUS MINDS</text>
+    <text x="1550" y="1165" font-family="monospace" font-size="10" fill="#38bdf8" text-anchor="end">PERMANENCE IN SILENCE // 15 STRATA // 62 DRIFTING BEACONS // 70.6 cm CORE</text>
+  </g>
+</svg>
