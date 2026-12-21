@@ -13,22 +13,24 @@ same time limit, and each job is given only that AI's API key.
 1. **Set up** (`cli.ts setup`): pick the night's date and refuse to start if
    that night already has an entry. A run that starts before noon Phoenix time
    counts as the previous evening, so the 1:07 a.m. run belongs to the night
-   before. GitHub sometimes starts the scheduled run hours late, so a
-   scheduled run (`--scheduled`) keeps counting as the previous evening until
-   `scheduled_run_cutoff_hour` in `config.json` (23, which is 11 p.m.). A run
-   started by hand can pick some of the AIs ("Which AIs"), for example to add
-   or re-run one AI for a night the others already have. The one entry a
+   before. GitHub's own timer starts its runs hours late, so a run from it
+   (`--scheduled`) keeps counting as the previous evening until
+   `scheduled_run_cutoff_hour` in `config.json` (23, which is 11 p.m.). That
+   timer was removed from the workflow in December 2026; the option stays in
+   case it's added back. A run started by hand can pick some of the AIs
+   ("Which AIs"), for example to add or re-run one AI for a night the others
+   already have. The one entry a
    re-run may replace is the record of a run that never got to work
    (`harness_error`); everything else stays as it happened. An AI already
    has a night when its entry is on `main`, or in a `night/<date>-run<N>`
    branch that hasn't been merged (its pull request is waiting, or was
    closed); setup reads those branches through GitHub's API with the run's
    read-only token (`lib/plan.ts`). The workflow is started every night by a
-   Claude Code scheduled task, with GitHub's own schedule as a backup, and
-   runs one at a time. A scheduled run, or one started with "skip_existing"
-   (`--skip-existing`, which the scheduled task uses), doesn't fail on a night
-   that already has entries: it leaves those AIs out, and does nothing if all
-   of them are there. Any other run started by hand refuses an AI whose night
+   Claude Code scheduled task, and runs one at a time. A run started with
+   "skip_existing" (`--skip-existing`, which the scheduled tasks use), or one
+   from GitHub's timer if it's added back, doesn't fail on a night that
+   already has entries: it leaves those AIs out, and does nothing if all of
+   them are there. Any other run started by hand refuses an AI whose night
    is waiting in a branch: merge that pull request first.
 2. **Prepare** (`cli.ts prepare`): make a fresh, empty workspace outside the
    repository. Put the AI's own past entries in `./journal/<date>.md`, and

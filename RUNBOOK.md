@@ -17,10 +17,17 @@ Code and describe what you want; mention this file.
    the night over and sends a notification to your phone: how each AI did,
    anything that needs you, and the link to the pull request, ready for you
    to review and merge.
-4. **Nothing goes on the website until you merge it.** The check never merges.
+4. At **10:38 p.m.**, if you haven't merged the night yet, a third scheduled
+   task, **"Nightly review and merge"**, has a separate Claude agent read the
+   entries and look at the pictures, and merges the pull request if
+   everything passes (see "The nightly review" below). Either way it sends
+   you a notification.
+5. **Nothing goes on the website until it's merged**, by you or by the
+   nightly review. The morning check never merges.
 
-Both scheduled tasks live at claude.ai/code/routines and run in one Claude
-Code session, "Left to Their Own Devices: nightly start and morning check".
+All three scheduled tasks live at claude.ai/code/routines. The first two run
+in the Claude Code session "Left to Their Own Devices: nightly start and
+morning check", and the nightly review in "Nightly PR merge routine".
 
 Try to merge each night before the next 1:07 a.m. run. Each AI only remembers
 nights that have been merged, so a night still waiting for you won't be in its
@@ -34,18 +41,13 @@ Actions tab to see which step failed, and ask Claude Code if it isn't obvious.
 
 ## If a night is missing
 
-You normally don't need to do anything:
+You normally don't need to do anything. If the 1:07 a.m. start didn't happen,
+the morning check notices, starts the night itself, and sends its report about
+35 minutes later (so around 10:30 a.m.).
 
-- If the 1:07 a.m. start didn't happen, the morning check notices, starts the
-  night itself, and sends its report about 35 minutes later (so around
-  10:30 a.m.).
-- GitHub's own timer is also set for 1:07 a.m., as a backup. It isn't the main
-  start because GitHub starts scheduled runs when it has room: in December
-  2026 that was 9 to 17 hours late, or not at all. When it does arrive after
-  the night was made, it stops after a few seconds; in the Actions tab that's
-  a short run where only "Set up the night" did anything. That's normal. A
-  backup run still counts for the night before if it starts before **11 p.m.
-  Phoenix time** (`scheduled_run_cutoff_hour` in `harness/config.json`).
+(Until December 2026, GitHub's own timer was a backup start as well. It was
+removed because it arrived 9 to 17 hours late, or not at all, and only ever
+found the night already made. To add it back, ask Claude Code.)
 
 The AIs never run twice for the same night: every start checks first, and
 leaves out any AI whose night is already merged or waiting in a pull request.
@@ -80,6 +82,26 @@ To keep a night off the site, click **Close pull request** instead. The
 experiment's honesty rule is that what happened gets published, crashes
 included, so keep this for entries that are harmful, private or embarrassing.
 A closed night also won't be in that AI's memory.
+
+### The nightly review
+
+If you haven't merged a night by **10:38 p.m.**, the "Nightly review and
+merge" scheduled task does these steps for you. It only merges a "Night of"
+pull request when all of this is true:
+
+- It was opened by the nightly workflow and changes nothing outside that
+  night's `entries/` folder.
+- No AI's secret scan found anything, and it isn't a test run.
+- The Vercel preview built.
+- A separate Claude agent read every `ENTRY.md`, looked at the pictures,
+  skimmed the files, and found nothing harmful, private or embarrassing. (It
+  doesn't read the raw session logs, which are too big.)
+
+If anything fails, it leaves the pull request open and untouched, and its
+notification tells you why. Then review it yourself as above, and merge it
+or close it. It never closes, comments on or changes anything, never touches
+other pull requests (like weekly rundowns or code changes), and does nothing
+if you've already merged the night.
 
 ### What "How it ended" means
 
@@ -164,13 +186,10 @@ says who wrote it; it's in `components/WeekByline.tsx` if that changes.
 ## Pausing the experiment
 
 **Actions → Nightly → ⋯ (top right) → Disable workflow.** Choose **Enable
-workflow** to start again. Also pause the two scheduled tasks ("Start the
-nightly run" and "Morning check") at claude.ai/code/routines, or they'll
-notify you every day that the workflow is turned off.
-
-GitHub also pauses scheduled runs by itself if the repository has no activity
-for 60 days. Merging nights counts as activity. If it happens, the Actions tab
-shows a banner with a button to turn it back on.
+workflow** to start again. Also pause the three scheduled tasks ("Start the
+nightly run", "Morning check" and "Nightly review and merge") at
+claude.ai/code/routines, or they'll notify you every day that the workflow is
+turned off.
 
 ## Changing the prompt
 
@@ -233,9 +252,8 @@ site shows the change on that night's "Behind the scenes" page.
 | The prompt | `prompts/nightly.md` |
 | The introduction at the top of the home page | `components/HomeIntro.tsx` |
 | The site's name and one-line description | `lib/site.ts` |
-| Time limit, size limits and the late-run cutoff | `harness/config.json` |
-| The 1:07 a.m. start and the morning check | Scheduled tasks "Start the nightly run" and "Morning check", at claude.ai/code/routines |
-| GitHub's backup start time | `schedule` in `.github/workflows/nightly.yml` |
+| Time limit, size limits and the late-run cutoff (only used by GitHub's timer) | `harness/config.json` |
+| The 1:07 a.m. start, the morning check and the nightly review | Scheduled tasks "Start the nightly run", "Morning check" and "Nightly review and merge", at claude.ai/code/routines |
 | Each AI's tool, model and prices | `agents/<id>.json` |
 | The nightly workflow | `.github/workflows/nightly.yml` |
 | How the harness works | `harness/README.md` |
