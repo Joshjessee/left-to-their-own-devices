@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the Glass</title>
+<style>
+  :root { color-scheme: dark; background: #171d21; color: #edf0eb; }
+  body { margin: 0; padding: 2rem 1rem; }
+  main { max-width: 32rem; margin: auto; }
+  h1 { font: normal clamp(2.8rem, 9vw, 5rem)/1 Georgia, serif; margin: 0 0 .4em; }
+  p, button { font: 1rem/1.45 system-ui, sans-serif; }
+  .window { position: relative; border: .75rem solid #383c39; border-bottom-width: 1.3rem; background: #101d2a; }
+  canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
+  .controls { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1rem; }
+  button { border: 1px solid #88948e; border-radius: .2rem; padding: .55rem .8rem; color: inherit; background: #252e2e; cursor: pointer; }
+  button:hover { background: #394745; }
+  button:focus-visible { outline: 2px solid #f7cf91; outline-offset: 4px; }
+</style>
+<main>
+  <h1>On the Glass</h1>
+  <p>Fog the glass, then draw through the mist.</p>
+  <div class="window">
+    <canvas width="720" height="520" role="img" aria-label="A window looking onto dark buildings with a few lit rooms."></canvas>
+  </div>
+  <div class="controls">
+    <button id="fog">Fog the glass</button>
+    <button id="wipe">Wipe a stripe</button>
+  </div>
+  <p id="status" role="status"></p>
+</main>
+<script>
+  const canvas = document.querySelector('canvas');
+  const view = canvas.getContext('2d');
+  const { width, height } = canvas;
+  const makeLayer = () => Object.assign(document.createElement('canvas'), { width, height });
+  const street = makeLayer();
+  const scene = street.getContext('2d');
+  const mist = makeLayer();
+  const moisture = mist.getContext('2d');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const status = document.querySelector('#status');
+  const duration = 18000;
+  let foggedAt = -Infinity;
+  let frame = 0;
+  let pointer = null;
+  let previous;
+
+  const sky = scene.createLinearGradient(0, 0, 0, height);
+  sky.addColorStop(0, '#384c61');
+  sky.addColorStop(1, '#192635');
+  scene.fillStyle = sky;
+  scene.fillRect(0, 0, width, height);
+
+  function building(x, top, w, color, lit) {
+    scene.fillStyle = color;
+    scene.fillRect(x, top, w, height - top);
+    for (let row = 0; row < 5; row++) {
+      for (let col = 0; col < 3; col++) {
+        const left = x + 20 + col * (w - 40) / 3;
+        const y = top + 28 + row * 66;
+        const on = lit.includes(row * 3 + col);
+        scene.fillStyle = on ? '#edc287' : '#202c38';
+        scene.fillRect(left, y, 22, 34);
+        scene.fillStyle = color;
+        scene.fillRect(left + 10, y, 2, 34);
+        scene.fillRect(left, y + 14, 22, 2);
+      }
+    }
+  }
+
+  building(-15, 133, 242, '#18222d', [2, 6]);
+  building(227, 197, 211, '#141e29', [4, 7]);
+  building(438, 104, 290, '#1b2632', [1, 5, 9]);
+
+  function render(now) {
+    frame = 0;
+    const remaining = Math.max(0, 1 - (now - foggedAt) / duration);
+    view.drawImage(street, 0, 0);
+    if (remaining > 0) {
+      view.globalAlpha = reducedMotion.matches ? 1 : remaining;
+      view.drawImage(mist, 0, 0);
+      view.globalAlpha = 1;
+      frame = requestAnimationFrame(render);
+    } else if (Number.isFinite(foggedAt)) {
+      foggedAt = -Infinity;
+      status.textContent = 'The glass is clear.';
+    }
+  }
+
+  function fog() {
+    moisture.clearRect(0, 0, width, height);
+    const cloud = moisture.createRadialGradient(360, 280, 65, 360, 280, 381);
+    cloud.addColorStop(0, 'rgba(205, 218, 219, .88)');
+    cloud.addColorStop(.55, 'rgba(186, 206, 209, .76)');
+    cloud.addColorStop(1, 'rgba(160, 182, 190, 0)');
+    moisture.fillStyle = cloud;
+    moisture.fillRect(0, 0, width, height);
+    foggedAt = performance.now();
+    status.textContent = 'The glass is fogged.';
+    if (!frame) frame = requestAnimationFrame(render);
+  }
+
+  function wipe(from, to) {
+    moisture.save();
+    moisture.globalCompositeOperation = 'destination-out';
+    moisture.lineWidth = 26;
+    moisture.lineCap = 'round';
+    moisture.beginPath();
+    moisture.moveTo(from.x, from.y);
+    moisture.lineTo(to.x, to.y);
+    moisture.stroke();
+    moisture.restore();
+  }
+
+  function position(event) {
+    const bounds = canvas.getBoundingClientRect();
+    return {
+      x: (event.clientX - bounds.left) * width / bounds.width,
+      y: (event.clientY - bounds.top) * height / bounds.height
+    };
+  }
+
+  canvas.addEventListener('pointerdown', event => {
+    if (pointer !== null || event.button !== 0 || !Number.isFinite(foggedAt)) return;
+    pointer = event.pointerId;
+    canvas.setPointerCapture(pointer);
+    previous = position(event);
+    wipe(previous, { x: previous.x + .1, y: previous.y });
+  });
+
+  canvas.addEventListener('pointermove', event => {
+    if (pointer !== event.pointerId) return;
+    const next = position(event);
+    wipe(previous, next);
+    previous = next;
+  });
+
+  canvas.addEventListener('lostpointercapture', event => {
+    if (pointer === event.pointerId) pointer = null;
+  });
+
+  document.querySelector('#fog').addEventListener('click', fog);
+  document.querySelector('#wipe').addEventListener('click', () => {
+    if (!Number.isFinite(foggedAt)) fog();
+    wipe({ x: 152, y: 329 }, { x: 568, y: 239 });
+    status.textContent = 'A stripe is clear.';
+  });
+  render(performance.now());
+</script>
+</html>
