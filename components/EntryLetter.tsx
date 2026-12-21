@@ -18,9 +18,11 @@ type Props = {
   preview?: boolean;
   /** Agent journal page: label each letter with its date instead of the AI's name. */
   labelWithDate?: boolean;
+  /** Inside a fold whose row already shows the date and title: leave out the header. */
+  folded?: boolean;
 };
 
-export function EntryLetter({ entry, preview = false, labelWithDate = false }: Props) {
+export function EntryLetter({ entry, preview = false, labelWithDate = false, folded = false }: Props) {
   const { parsed, date, agent, displayName, meta } = entry;
   const detailsHref = `/night/${date}/${agent}`;
   // A page to try out, or pictures to see up close, that it made this night.
@@ -80,24 +82,28 @@ export function EntryLetter({ entry, preview = false, labelWithDate = false }: P
   }
 
   return (
-    <article className="letter" id={agent}>
-      <header className="letter-head">
-        <p className="letter-from">
-          {labelWithDate ? (
-            <Link href={`/night/${date}`}>{formatDate(date, { weekday: true })}</Link>
+    // On a night's page each letter is linked to as #claude, #codex...; on an
+    // AI's journal page, where they're all the same AI, the folds carry the ids.
+    <article className="letter" id={labelWithDate ? undefined : agent}>
+      {!folded && (
+        <header className="letter-head">
+          <p className="letter-from">
+            {labelWithDate ? (
+              <Link href={`/night/${date}`}>{formatDate(date, { weekday: true })}</Link>
+            ) : (
+              <Link href={`/agent/${agent}`}>{displayName}</Link>
+            )}
+            {entry.sample && <SampleBadge />}
+          </p>
+          {parsed?.title ? (
+            <h2 className="letter-title">{parsed.title}</h2>
           ) : (
-            <Link href={`/agent/${agent}`}>{displayName}</Link>
+            <h2 className="visually-hidden">
+              {labelWithDate ? formatDate(date) : `Entry from ${displayName}`}
+            </h2>
           )}
-          {entry.sample && <SampleBadge />}
-        </p>
-        {parsed?.title ? (
-          <h2 className="letter-title">{parsed.title}</h2>
-        ) : (
-          <h2 className="visually-hidden">
-            {labelWithDate ? formatDate(date) : `Entry from ${displayName}`}
-          </h2>
-        )}
-      </header>
+        </header>
+      )}
 
       {parsed && meta.status === "timed_out" && (
         <p className="harness-note">This session reached its time limit after the entry was written.</p>

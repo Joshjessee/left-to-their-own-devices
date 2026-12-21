@@ -149,6 +149,40 @@ export function splitPreview(
 }
 
 /**
+ * The first paragraph of an entry, for a one-line preview of it. Skips
+ * headings, pictures on their own, code, tables and rules; a list counts,
+ * without its bullets. Null if there's no such paragraph.
+ */
+export function firstParagraph(md: string): string | null {
+  const blocks: string[][] = [];
+  let cur: string[] = [];
+  const end = () => {
+    if (cur.length) blocks.push(cur);
+    cur = [];
+  };
+  for (const line of scanLines(md)) {
+    if (line.inFence || line.text.trim() === "") end();
+    else if (heading(line)) end();
+    else cur.push(line.text);
+  }
+  end();
+
+  const skip = (text: string) =>
+    /^\s*!\[[^\]]*\]\([^)]*\)\s*$/.test(text) || // a picture on its own
+    /^\s*\|/.test(text) || // a table
+    /^\s*([-*_])(\s*\1){2,}\s*$/.test(text) || // a rule
+    /^\s*</.test(text); // raw HTML
+  for (const block of blocks) {
+    if (block.every(skip)) continue;
+    return block
+      .filter((text) => !skip(text))
+      .map((text) => text.replace(/^\s*(?:[-*+]|\d+[.)])\s+/, ""))
+      .join("\n");
+  }
+  return null;
+}
+
+/**
  * Names of files under images/ that the markdown embeds as pictures
  * (`![alt](images/x.png)`), so they're already shown inline. A path merely
  * named in a sentence or used as a plain link doesn't count: those pictures

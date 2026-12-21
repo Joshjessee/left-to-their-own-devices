@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildLinkLabel, isDrawing, isWebPage, mentions, NO_BUILD, splitByNight, titleFromHtml } from "./builds.ts";
+import { buildLinkLabel, buildTag, isDrawing, isWebPage, mentions, NO_BUILD, splitByNight, titleFromHtml } from "./builds.ts";
 
 test("isWebPage: .html and .htm files only", () => {
   assert.equal(isWebPage("glass.html"), true);
@@ -55,4 +55,13 @@ test("buildLinkLabel: a page to try beats pictures; nothing new means no link", 
   assert.equal(buildLinkLabel({ ...NO_BUILD, newImages: ["a.png"] }), "See the picture up close");
   assert.equal(buildLinkLabel({ ...NO_BUILD, newImages: ["a.png", "b.jpg"] }), "See the pictures up close");
   assert.equal(buildLinkLabel({ ...NO_BUILD, otherPages: [page], olderImages: ["a.png"] }), null);
+});
+
+test("buildTag: a short tag for a night in a list", () => {
+  const page = { path: "glass.html", title: null, repairs: [] };
+  assert.equal(buildTag({ ...NO_BUILD, pages: [page], newImages: ["a.svg"] }), "A page to try");
+  assert.equal(buildTag({ ...NO_BUILD, newImages: ["a.png", "weave.svg"] }), "A drawing to watch");
+  assert.equal(buildTag({ ...NO_BUILD, newImages: ["a.png"] }), "A picture");
+  assert.equal(buildTag({ ...NO_BUILD, newImages: ["a.png", "b.jpg", "c.webp"] }), "3 pictures");
+  assert.equal(buildTag({ ...NO_BUILD, otherPages: [page], olderImages: ["a.png"] }), null);
 });

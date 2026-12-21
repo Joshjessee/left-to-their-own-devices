@@ -680,6 +680,133 @@ h1 .badge {
   font-size: 0.85rem;
 }
 
+/* ---------- An AI's journal: each night folded to one row ---------- */
+
+.journal-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.75rem 0 0;
+}
+.journal-night {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  scroll-margin-top: 1.25rem;
+}
+.journal-night:hover,
+.journal-night[open] {
+  border-color: var(--rule-strong);
+}
+.journal-night[open] {
+  box-shadow: var(--shadow);
+}
+.journal-night > summary {
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+  padding: 1.15rem 3.5rem 1.2rem 1.6rem;
+  border-radius: 14px;
+}
+.journal-night > summary::-webkit-details-marker {
+  display: none;
+}
+/* A chevron on the right that turns when the night is open. */
+.journal-night > summary::after {
+  content: "";
+  position: absolute;
+  right: 1.6rem;
+  top: 50%;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-top: -0.45rem;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+.journal-night[open] > summary::after {
+  margin-top: -0.1rem;
+  transform: rotate(-135deg);
+}
+.journal-night > summary:hover {
+  background: var(--accent-soft);
+}
+.journal-night > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.journal-night[open] > summary {
+  border-bottom: 1px solid var(--rule);
+  border-radius: 14px 14px 0 0;
+}
+.journal-night-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.journal-night-tag {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--rule-strong);
+  color: var(--muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+}
+.journal-night-title {
+  font-size: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 0.4rem 0 0;
+  text-wrap: balance;
+}
+.journal-night > summary:hover .journal-night-title {
+  color: var(--accent-hover);
+}
+/* "Untitled" or "No entry": the site's words, not the AI's. */
+.journal-night-title-site {
+  color: var(--muted);
+  font-style: italic;
+}
+.journal-night-preview {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+.journal-night-preview.harness-note {
+  margin: 0.5rem 0 0;
+}
+/* Open, the entry itself starts right below, so the preview goes. */
+.journal-night[open] .journal-night-preview {
+  display: none;
+}
+.journal-night > .letter {
+  margin: 0;
+  padding: 1.75rem 2.75rem 1.6rem;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .journal-night > summary::after {
+    transition: none;
+  }
+}
+
 /* ---------- After the letters: archive and other nights ---------- */
 
 .night-permalink {
@@ -1311,6 +1438,15 @@ body:has(.details) .wrap {
   .letter {
     padding: 1.75rem 1.25rem 1.25rem;
     border-radius: 12px;
+  }
+  .journal-night > summary {
+    padding: 1rem 2.75rem 1.05rem 1.1rem;
+  }
+  .journal-night > summary::after {
+    right: 1.1rem;
+  }
+  .journal-night > .letter {
+    padding: 1.25rem 1.1rem 1.1rem;
   }
   .letter-head {
     margin-bottom: 1.25rem;

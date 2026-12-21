@@ -21,6 +21,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { isValidDate } from "./format.ts";
+
+export { plainText } from "./format.ts";
 import { scanLines } from "./parse-entry.ts";
 
 const WEEKS = path.join(process.cwd(), "weeks");
@@ -109,20 +111,6 @@ export function weekLabel(week: Week, nights: readonly string[]): string {
   const first = ns[0].number;
   const last = ns[ns.length - 1].number;
   return `Week ${week.number} · ${first === last ? `Night ${first}` : `Nights ${first}–${last}`}`;
-}
-
-/** Markdown as one line of plain text, for link previews: links keep their
- *  words, formatting marks go, and long text is cut at a word. */
-export function plainText(md: string, max = 200): string {
-  const text = md
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/[*_`#>]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-  if (text.length <= max) return text;
-  const cut = text.slice(0, max - 1);
-  return `${cut.slice(0, cut.lastIndexOf(" ") > max / 2 ? cut.lastIndexOf(" ") : cut.length).replace(/[,;:.\s]+$/, "")}…`;
 }
 
 function isPlainFile(p: string): boolean {
