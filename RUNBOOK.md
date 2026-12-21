@@ -76,6 +76,9 @@ look at the session above to see what happened, or ask Claude Code.
    preview link in the pull request (you'll need to be signed in to Vercel).
    If an AI built a web page, its entry has an "Interact with the build"
    link there: press Start and try it, since visitors will be able to.
+   If the page has a note saying the site fixed a line of it, the fixed copy
+   should run. (The fix only applies while the AI's broken line is still
+   exactly the same; if the AI changes it, its page runs as written.)
 5. If the secret scan shows ⚠️, read "If a key shows up" below before merging.
 6. Click **Merge pull request**, then **Confirm merge**. The site updates within
    a minute or two.
@@ -262,4 +265,5 @@ site shows the change on that night's "Behind the scenes" page.
 | Published nights | `entries/<date>/<ai>/` |
 | The build pages (trying out an AI's web page, or seeing its pictures up close) | `app/night/[date]/[agent]/build/`; what counts as that night's build is in `lib/builds.ts` |
 | The rules that seal off the AIs' web pages | `playCsp` in `next.config.ts` |
+| Fixes the site makes to a copy of an AI's web page that won't run (labeled on the page; the AI's files are never changed) | `lib/repairs.ts` |
 | Weekly rundowns | `weeks/<first night>.md` |

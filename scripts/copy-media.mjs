@@ -9,6 +9,10 @@
 //   entries/2026-12-02/codex/files/glass.html
 //     -> public/play/2026-12-02/codex/glass.html
 //
+// If the site repairs one of those pages (see lib/repairs.ts), the fixed copy
+// is written next to the original, e.g. public/play/.../index.repaired-by-site.html.
+// The AI's own files in entries/ are never changed.
+//
 // Only plain files are copied (no links), only allowed types, and only from
 // correctly named folders. next.config.ts serves everything under /media
 // with headers that stop it from running any code, and everything under
@@ -16,6 +20,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { applyRepairs, repairedPath, repairsFor } from "../lib/repairs.ts";
 
 const root = process.cwd();
 const entriesDir = path.join(root, "entries");
@@ -71,7 +76,7 @@ function walkFiles(dir) {
 const extOf = (name) => path.extname(name).slice(1).toLowerCase();
 
 /** Copies an entry's workspace files into public/play if it holds a web page. */
-function copyPlayable(src, dest) {
+function copyPlayable(src, dest, agent) {
   const filesDir = path.join(src, "files");
   if (!isPlainDir(filesDir)) return 0;
   const files = walkFiles(filesDir);
@@ -102,6 +107,19 @@ function copyPlayable(src, dest) {
       if (allowed.has(extOf(name)) && isPlainFile(from)) copy(from, `images/${name}`);
     }
   }
+
+  // The site's fixed copies of pages that stop with an error as they open.
+  const taken = (rel) => fs.existsSync(path.join(filesDir, ...rel.split("/")));
+  for (const p of pages) {
+    const html = fs.readFileSync(p.abs, "utf8");
+    const repairs = repairsFor(agent, p.rel, html, taken);
+    if (repairs.length === 0) continue;
+    const to = path.join(dest, ...repairedPath(p.rel).split("/"));
+    if (fs.existsSync(to) || !fs.existsSync(path.dirname(to))) continue;
+    fs.writeFileSync(to, applyRepairs(html, repairs));
+    n++;
+    repaired++;
+  }
   return n;
 }
 
@@ -110,6 +128,7 @@ fs.rmSync(playDir, { recursive: true, force: true });
 
 let copied = 0;
 let played = 0;
+let repaired = 0;
 if (isPlainDir(entriesDir)) {
   for (const date of fs.readdirSync(entriesDir).filter(isDate)) {
     const nightDir = path.join(entriesDir, date);
@@ -137,8 +156,11 @@ if (isPlainDir(entriesDir)) {
         copied++;
       }
 
-      played += copyPlayable(src, path.join(playDir, date, agent));
+      played += copyPlayable(src, path.join(playDir, date, agent), agent);
     }
   }
 }
-console.log(`copy-media: copied ${copied} file(s) into public/media and ${played} into public/play`);
+console.log(
+  `copy-media: copied ${copied} file(s) into public/media and ${played} into public/play` +
+    (repaired ? ` (${repaired} of them the site's fixed copies of broken pages)` : ""),
+);

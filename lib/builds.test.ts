@@ -49,7 +49,7 @@ test("isDrawing: SVG pictures only", () => {
 });
 
 test("buildLinkLabel: a page to try beats pictures; nothing new means no link", () => {
-  const page = { path: "glass.html", title: null };
+  const page = { path: "glass.html", title: null, repairs: [] };
   assert.equal(buildLinkLabel({ ...NO_BUILD, pages: [page], newImages: ["a.svg"] }), "Interact with the build");
   assert.equal(buildLinkLabel({ ...NO_BUILD, newImages: ["a.png", "weave.svg"] }), "Watch it being drawn");
   assert.equal(buildLinkLabel({ ...NO_BUILD, newImages: ["a.png"] }), "See the picture up close");

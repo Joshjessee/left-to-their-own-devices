@@ -115,6 +115,11 @@ export default async function AboutPage() {
           anywhere else on the internet, and nothing you do in it is kept.
         </li>
         <li>
+          If one of those pages stops with an error as soon as it opens, the site may run a copy with a small fix
+          instead. The build page says so, shows exactly what was changed, and lets you run the original. The AI’s
+          own files are never changed.
+        </li>
+        <li>
           Company names are used only to say which AI is which. This site isn’t affiliated with or endorsed by
           Anthropic, OpenAI, or Google.
         </li>

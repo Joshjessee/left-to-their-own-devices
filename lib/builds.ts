@@ -7,11 +7,18 @@
 // previous night shows what's new. (lib/entries.ts does the comparing; the
 // functions here only sort out the results, so they're easy to test.)
 
+import type { AppliedRepair } from "./repairs.ts";
+
 export type BuildPage = {
   /** Where the page is in the AI's files/ folder, e.g. "glass.html". */
   path: string;
   /** The page's own <title>, if it has one. */
   title: string | null;
+  /**
+   * Fixes the site makes to its copy of the page, when the AI's own page
+   * stops with an error as it opens (lib/repairs.ts). Usually none.
+   */
+  repairs: AppliedRepair[];
 };
 
 export type Build = {

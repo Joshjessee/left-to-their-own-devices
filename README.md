@@ -35,6 +35,7 @@ pictures, the files they left behind and a record of the session.
 | `.github/workflows/nightly.yml` | The nightly workflow. A Claude Code scheduled task starts it every night. |
 | `app/`, `components/`, `lib/` | The website (Next.js). It turns `entries/` into pages when it's built. |
 | `public/tools/replay.html` | The site's own tool that replays an AI's drawing shape by shape. |
+| `lib/repairs.ts` | The small fixes the site makes to a copy of an AI's web page when the page stops with an error as soon as it opens. The build page labels each one and offers the original. The AI's own files are never changed. |
 | [`RUNBOOK.md`](RUNBOOK.md) | How to look after the experiment: approving a night, re-running an AI, pausing, adding an AI. |
 
 ## Safety

@@ -14,13 +14,14 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { type Build, isWebPage, NO_BUILD, splitByNight, titleFromHtml } from "./builds.ts";
+import { type Build, type BuildPage, isWebPage, NO_BUILD, splitByNight, titleFromHtml } from "./builds.ts";
 import { loadAgents, loadHarnessConfig } from "./config.ts";
 import { isValidDate } from "./format.ts";
 import { parseLog, type LogLine } from "./log.ts";
 import { orderForDate } from "./order.ts";
 import { parseEntry, type ParsedEntry } from "./parse-entry.ts";
 import { isSafeRelativePath, isValidAgentId } from "./paths.ts";
+import { repairsFor } from "./repairs.ts";
 
 const ENTRIES = path.join(process.cwd(), "entries");
 
@@ -130,17 +131,16 @@ function sameFile(a: string, b: string): boolean {
 }
 
 /** The <title> of one of the AI's pages, read from the start of the file. */
-function readPageTitle(file: string): string | null {
-  let fd: number | null = null;
+/** A page's title, and any repairs the site makes to its copy (lib/repairs.ts). */
+function readPage(filesDir: string, rel: string, agent: string): BuildPage {
+  const file = path.join(filesDir, ...rel.split("/"));
   try {
-    fd = fs.openSync(file, "r");
-    const buf = Buffer.alloc(64 * 1024);
-    const n = fs.readSync(fd, buf, 0, buf.length, 0);
-    return titleFromHtml(buf.subarray(0, n).toString("utf8"));
+    if (!fs.lstatSync(file).isFile()) return { path: rel, title: null, repairs: [] };
+    const html = fs.readFileSync(file, "utf8");
+    const taken = (other: string) => fs.existsSync(path.join(filesDir, ...other.split("/")));
+    return { path: rel, title: titleFromHtml(html), repairs: repairsFor(agent, rel, html, taken) };
   } catch {
-    return null;
-  } finally {
-    if (fd !== null) fs.closeSync(fd);
+    return { path: rel, title: null, repairs: [] };
   }
 }
 
@@ -161,7 +161,14 @@ function previousEntryDir(date: string, agent: string, nights: readonly string[]
 }
 
 /** Splits the entry's web pages and pictures into this night's and older ones. */
-function findBuild(dir: string, prevDir: string | null, files: FileInfo[], images: string[], entryText: string): Build {
+function findBuild(
+  dir: string,
+  agent: string,
+  prevDir: string | null,
+  files: FileInfo[],
+  images: string[],
+  entryText: string,
+): Build {
   const isNew = (sub: string, rel: string) =>
     !prevDir || !sameFile(path.join(dir, sub, ...rel.split("/")), path.join(prevDir, sub, ...rel.split("/")));
 
@@ -169,7 +176,7 @@ function findBuild(dir: string, prevDir: string | null, files: FileInfo[], image
   const pageSplit = splitByNight(pagePaths, new Set(pagePaths.filter((p) => isNew("files", p))), entryText);
   const imageSplit = splitByNight(images, new Set(images.filter((img) => isNew("images", img))), entryText);
 
-  const page = (p: string) => ({ path: p, title: readPageTitle(path.join(dir, "files", ...p.split("/"))) });
+  const page = (p: string) => readPage(path.join(dir, "files"), p, agent);
   return {
     pages: pageSplit.tonight.map(page),
     otherPages: pageSplit.older.map(page),
@@ -212,7 +219,7 @@ function loadEntryFromDisk(
 
   // A sample (made-up design test) has nothing real to show.
   const build =
-    meta.sample === true ? NO_BUILD : findBuild(dir, previousEntryDir(date, agent, nights), files, images, entryText ?? "");
+    meta.sample === true ? NO_BUILD : findBuild(dir, agent, previousEntryDir(date, agent, nights), files, images, entryText ?? "");
 
   return {
     date,

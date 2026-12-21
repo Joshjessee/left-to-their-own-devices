@@ -1451,6 +1451,49 @@ body:has(.details) .wrap {
 .player-path {
   overflow-wrap: anywhere;
 }
+.player-path-note {
+  color: var(--muted);
+}
+
+/* Written by the site: it fixed a line of an AI's page so the page runs. */
+.player-repair {
+  margin: 0 0 0.9rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--rule-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent-soft);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.player-repair p {
+  margin: 0 0 0.5rem;
+}
+.player-repair details > summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+.player-repair-change {
+  margin-top: 0.6rem;
+}
+.player-repair p.player-repair-label {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.player-repair pre code {
+  padding: 0;
+  background: none;
+}
+.player-repair pre {
+  margin: 0 0 0.6rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .player-actions {
   display: flex;
   flex-wrap: wrap;
