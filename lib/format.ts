@@ -106,3 +106,23 @@ export function noEntrySentence(name: string, status: string | undefined): strin
       return `${name}'s session ended without an entry.`;
   }
 }
+
+/** Markdown as one line of plain text, for previews: links keep their
+ *  words, formatting marks go, and long text is cut at a word. Marks inside
+ *  words stay, so "scratch_check.png" and "C#" read as written. */
+export function plainText(md: string, max = 200): string {
+  const text = md
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    // Heading and quote marks at the start of a line.
+    .replace(/^[ \t]{0,3}(?:#{1,6}[ \t]+|>[ \t]?)/gm, "")
+    .replace(/`+/g, "")
+    // Emphasis marks around words, not inside them.
+    .replace(/(^|[^\w*])[*_]+(?=[^\s*_])/gm, "$1")
+    .replace(/([^\s*_])[*_]+(?=[^\w*]|$)/gm, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ") > max / 2 ? cut.lastIndexOf(" ") : cut.length).replace(/[,;:.\s]+$/, "")}…`;
+}

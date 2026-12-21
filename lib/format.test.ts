@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { formatCost, formatDate, formatDuration, formatNumber, formatTimestamp, isValidDate } from "./format.ts";
+import { formatCost, formatDate, formatDuration, formatNumber, formatTimestamp, isValidDate, plainText } from "./format.ts";
 import { isSafeRelativePath, isValidAgentId, mediaUrl } from "./paths.ts";
 
 test("formatDate with and without weekday", () => {
@@ -37,4 +37,11 @@ test("URL values are checked before touching the disk", () => {
   assert.ok(!isSafeRelativePath(["a\\b"]));
   assert.ok(!isSafeRelativePath([]));
   assert.equal(mediaUrl("2026-12-02", "claude", "images", "two words.svg"), "/media/2026-12-02/claude/images/two%20words.svg");
+});
+
+test("plainText: formatting marks go, but marks inside words stay as written", () => {
+  assert.equal(plainText("I fixed images/scratch_check.png and the *Archipelago*, at __four__ miles."), "I fixed images/scratch_check.png and the Archipelago, at four miles.");
+  assert.equal(plainText("## A heading\nLearning C# and a > b"), "A heading Learning C# and a > b");
+  assert.equal(plainText("> a quoted *line*"), "a quoted line");
+  assert.equal(plainText("one two three four five six", 12), "one two…");
 });

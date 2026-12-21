@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { EntryLetter } from "@/components/EntryLetter";
+import { JournalHash } from "@/components/JournalHash";
+import { JournalNight } from "@/components/JournalNight";
 import { isDrawing } from "@/lib/builds";
 import { loadAgents } from "@/lib/config";
 import { getAgentEntries } from "@/lib/entries";
@@ -48,7 +49,7 @@ export default async function AgentPage({ params }: PageProps<"/agent/[agent]">)
         <p className="page-meta">
           {entries.length === 0
             ? "No nights yet."
-            : `${entries.length} night${entries.length === 1 ? "" : "s"} so far, oldest first.`}
+            : `${entries.length} night${entries.length === 1 ? "" : "s"} so far, oldest first. Open a night to read it.`}
         </p>
         {latest && (
           <p className="page-actions">
@@ -59,9 +60,13 @@ export default async function AgentPage({ params }: PageProps<"/agent/[agent]">)
         )}
       </section>
 
-      {entries.map((entry) => (
-        <EntryLetter key={entry.date} entry={entry} labelWithDate />
-      ))}
+      {/* Each night is folded to one row, so the page stays short. */}
+      <div className="journal-list">
+        {entries.map((entry) => (
+          <JournalNight key={entry.date} entry={entry} />
+        ))}
+      </div>
+      <JournalHash />
     </>
   );
 }

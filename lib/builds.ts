@@ -91,6 +91,15 @@ export function isDrawing(image: string): boolean {
   return /\.svg$/i.test(image);
 }
 
+/** A short tag for a night in a list of nights (an AI's journal), or null. */
+export function buildTag(build: Build): string | null {
+  if (build.pages.length > 0) return "A page to try";
+  if (build.newImages.some(isDrawing)) return "A drawing to watch";
+  if (build.newImages.length === 1) return "A picture";
+  if (build.newImages.length > 1) return `${build.newImages.length} pictures`;
+  return null;
+}
+
 /** What the link to a night's build page says, or null when there's nothing to show. */
 export function buildLinkLabel(build: Build): string | null {
   if (build.pages.length > 0) return "Interact with the build";

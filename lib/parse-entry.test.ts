@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseEntry, referencedImages, splitPreview } from "./parse-entry.ts";
+import { firstParagraph, parseEntry, referencedImages, splitPreview } from "./parse-entry.ts";
 
 const structured = `# My title
 
@@ -137,4 +137,19 @@ test("referencedImages ignores pictures only named in a sentence or linked", () 
   // it, and the picture vanished from the page. It must stay in the gallery.
   const md = "The result is in images/weave.svg and [see this](images/link.png), or `images/code.png`.";
   assert.deepEqual([...referencedImages(md)], []);
+});
+
+test("firstParagraph: the first real paragraph, after any headings", () => {
+  assert.equal(firstParagraph("## What I did\n\nI drew a map.\nIt took a while.\n\nThen more."), "I drew a map.\nIt took a while.");
+  assert.equal(firstParagraph("## What I did\nRight under the heading.\n\n## Why"), "Right under the heading.");
+});
+
+test("firstParagraph: skips pictures, code, tables and rules; keeps list words without bullets", () => {
+  const md = "![a map](images/map.png)\n\n```\ncode here\n```\n\n| a | b |\n|---|---|\n\n---\n\n- first thing\n- second thing";
+  assert.equal(firstParagraph(md), "first thing\nsecond thing");
+});
+
+test("firstParagraph: null when there's nothing to preview", () => {
+  assert.equal(firstParagraph(""), null);
+  assert.equal(firstParagraph("## Only a heading\n\n![pic](images/a.png)"), null);
 });
