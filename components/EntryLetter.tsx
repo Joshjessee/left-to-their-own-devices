@@ -4,10 +4,11 @@
 // "harness-note" style so it's never mistaken for the AI's words.
 
 import Link from "next/link";
+import { buildLinkLabel } from "@/lib/builds";
 import type { Entry } from "@/lib/entries";
 import { formatDate, noEntrySentence } from "@/lib/format";
 import { referencedImages, splitPreview } from "@/lib/parse-entry";
-import { mediaUrl } from "@/lib/paths";
+import { buildPageUrl, mediaUrl } from "@/lib/paths";
 import { Markdown } from "./Markdown";
 import { SampleBadge } from "./SampleBadge";
 
@@ -22,6 +23,8 @@ type Props = {
 export function EntryLetter({ entry, preview = false, labelWithDate = false }: Props) {
   const { parsed, date, agent, displayName, meta } = entry;
   const detailsHref = `/night/${date}/${agent}`;
+  // A page to try out, or pictures to see up close, that it made this night.
+  const buildLabel = buildLinkLabel(entry.build);
   const files = entry.files.map((f) => f.path);
   const md = (source: string) => (
     <Markdown source={source} date={date} agent={agent} images={entry.images} files={files} />
@@ -110,10 +113,15 @@ export function EntryLetter({ entry, preview = false, labelWithDate = false }: P
 
       {!galleryInBody && galleryEl}
 
-      {/* With no entry, "See what happened" above already links there. */}
-      {parsed && (
+      {(parsed || buildLabel) && (
         <footer className="letter-foot">
-          <Link href={detailsHref}>Behind the scenes →</Link>
+          {buildLabel && (
+            <Link href={buildPageUrl(date, agent)} className="letter-build">
+              {buildLabel} →
+            </Link>
+          )}
+          {/* With no entry, "See what happened" above already links there. */}
+          {parsed && <Link href={detailsHref}>Behind the scenes →</Link>}
           {labelWithDate ? (
             <Link href={`/night/${date}#${agent}`}>The whole night →</Link>
           ) : (

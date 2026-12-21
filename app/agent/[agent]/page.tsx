@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { EntryLetter } from "@/components/EntryLetter";
+import { isDrawing } from "@/lib/builds";
 import { loadAgents } from "@/lib/config";
 import { getAgentEntries } from "@/lib/entries";
+import { buildPageUrl } from "@/lib/paths";
 import { pageMetadata } from "@/lib/site";
 
 export async function generateStaticParams() {
@@ -26,6 +29,13 @@ export default async function AgentPage({ params }: PageProps<"/agent/[agent]">)
   if (!config) notFound();
   const entries = await getAgentEntries(agent);
 
+  // Its most recent night with something to try out or see up close.
+  const latest = entries.findLast((e) => e.build.pages.length > 0 || e.build.newImages.length > 0);
+  let latestLabel = "";
+  if (latest?.build.pages.length) latestLabel = "Interact with its latest build";
+  else if (latest?.build.newImages.some(isDrawing)) latestLabel = "Watch its latest picture being drawn";
+  else if (latest) latestLabel = "See its latest pictures up close";
+
   return (
     <>
       <section className="night-head">
@@ -40,6 +50,13 @@ export default async function AgentPage({ params }: PageProps<"/agent/[agent]">)
             ? "No nights yet."
             : `${entries.length} night${entries.length === 1 ? "" : "s"} so far, oldest first.`}
         </p>
+        {latest && (
+          <p className="page-actions">
+            <Link className="button" href={buildPageUrl(latest.date, latest.agent)}>
+              {latestLabel} <span aria-hidden="true">→</span>
+            </Link>
+          </p>
+        )}
       </section>
 
       {entries.map((entry) => (

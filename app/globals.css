@@ -384,6 +384,9 @@ summary:focus-visible {
   color: var(--faint);
   margin: 0;
 }
+.page-actions {
+  margin: 1.25rem 0 0;
+}
 
 .night-contents {
   list-style: none;
@@ -490,6 +493,14 @@ summary:focus-visible {
 .letter-foot a:hover {
   color: var(--text);
   text-decoration: underline;
+}
+/* The link to what it made that night: the one to notice. */
+.letter-foot a.letter-build {
+  color: var(--accent);
+  font-weight: 600;
+}
+.letter-foot a.letter-build:hover {
+  color: var(--accent-hover);
 }
 
 /* Sentences written by the site itself, never by an AI. */
@@ -1336,4 +1347,270 @@ body:has(.details) .wrap {
   .site-footer {
     margin-top: 3.5rem;
   }
+}
+
+/* ---------- A night's build: what an AI made, to try or see up close ---------- */
+
+.button-small {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.82rem;
+}
+.text-button,
+.player-actions button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+.text-button:hover,
+.player-actions button:hover {
+  color: var(--accent-hover);
+}
+.text-button:focus-visible,
+.player-actions button:focus-visible,
+.player-list button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.player {
+  margin: 1.25rem 0 0;
+}
+.player-stage {
+  position: relative;
+  height: min(78vh, 44rem);
+  min-height: 22rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #11100e;
+}
+.player-stage:fullscreen {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+.player-stage iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  /* A page that sets no background of its own gets a browser's usual white. */
+  background: #fff;
+}
+.player-cover {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  color: #ece7dd;
+  background: radial-gradient(ellipse at 50% 40%, #2a241b, #11100e 70%);
+}
+.player-cover .button {
+  background: #ece7dd;
+  border-color: #ece7dd;
+  color: #11100e;
+  font-size: 1rem;
+  padding: 0.8rem 1.6rem;
+}
+.player-cover .button:hover {
+  background: #dcb984;
+  border-color: #dcb984;
+}
+.player-cover-title {
+  margin: 0;
+  font-size: clamp(1.3rem, 1.1rem + 1vw, 1.8rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.player-cover-note {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: #b0a89b;
+}
+.player-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1.25rem;
+  margin-top: 0.6rem;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+}
+.player-path {
+  overflow-wrap: anywhere;
+}
+.player-path-note {
+  color: var(--muted);
+}
+
+/* Written by the site: it fixed a line of an AI's page so the page runs. */
+.player-repair {
+  margin: 0 0 0.9rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--rule-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent-soft);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.player-repair p {
+  margin: 0 0 0.5rem;
+}
+.player-repair details > summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+.player-repair-change {
+  margin-top: 0.6rem;
+}
+.player-repair p.player-repair-label {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.player-repair pre code {
+  padding: 0;
+  background: none;
+}
+.player-repair pre {
+  margin: 0 0 0.6rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.player-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+}
+.player-more {
+  margin-top: 1.5rem;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+}
+.player-more h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+details.player-more > summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+.player-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.player-list button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+  width: 100%;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.player-list button:hover {
+  border-color: var(--rule-strong);
+  background: var(--accent-soft);
+}
+.player-list button[aria-current="true"] {
+  border-color: var(--accent);
+}
+.player-list-title {
+  font-family: var(--serif);
+  font-size: 1rem;
+}
+
+.picture {
+  margin: 1.5rem 0 2.5rem;
+}
+.picture-link,
+.picture img {
+  display: block;
+}
+.picture img,
+.picture-replay {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+.picture-replay {
+  overflow: hidden;
+  background: var(--surface);
+}
+.picture-replay iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.picture figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 0.6rem;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+}
+.picture-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.1rem;
+}
+.picture .harness-note {
+  margin-top: 0.75rem;
+}
+
+.older-pictures {
+  margin-top: 2rem;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+}
+.older-pictures > summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+.older-pictures .gallery a {
+  display: block;
+}
+
+.build-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 3rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.85rem;
 }

@@ -8,16 +8,20 @@
 //                              log.jsonl  the raw session log
 //
 // Every function here runs only while the site is being built. Nothing the
-// AIs wrote is ever executed: it is only read as text.
+// AIs wrote is ever executed here: it is only read as text. (Web pages an AI
+// built can be tried out on the site, but only in visitors' browsers, inside
+// a sealed frame. See components/BuildPlayer.tsx.)
 
 import fs from "node:fs";
 import path from "node:path";
+import { type Build, type BuildPage, isWebPage, NO_BUILD, splitByNight, titleFromHtml } from "./builds.ts";
 import { loadAgents, loadHarnessConfig } from "./config.ts";
 import { isValidDate } from "./format.ts";
 import { parseLog, type LogLine } from "./log.ts";
 import { orderForDate } from "./order.ts";
 import { parseEntry, type ParsedEntry } from "./parse-entry.ts";
 import { isSafeRelativePath, isValidAgentId } from "./paths.ts";
+import { repairsFor } from "./repairs.ts";
 
 const ENTRIES = path.join(process.cwd(), "entries");
 
@@ -70,6 +74,8 @@ export type Entry = {
   files: FileInfo[];
   hasLog: boolean;
   logBytes: number;
+  /** What it made or changed this night, for the night's build page. */
+  build: Build;
 };
 
 /** A real file or folder (not a link pointing somewhere else). */
@@ -116,7 +122,76 @@ function listFiles(dir: string): FileInfo[] {
   return out;
 }
 
-function loadEntryFromDisk(date: string, agent: string, allowedImages: string[], names: Map<string, string>): Entry | null {
+/** True if the two paths are plain files with exactly the same contents. */
+function sameFile(a: string, b: string): boolean {
+  const sa = lstatSafe(a);
+  const sb = lstatSafe(b);
+  if (!sa?.isFile() || !sb?.isFile() || sa.size !== sb.size) return false;
+  return fs.readFileSync(a).equals(fs.readFileSync(b));
+}
+
+/** The <title> of one of the AI's pages, read from the start of the file. */
+/** A page's title, and any repairs the site makes to its copy (lib/repairs.ts). */
+function readPage(filesDir: string, rel: string, agent: string): BuildPage {
+  const file = path.join(filesDir, ...rel.split("/"));
+  try {
+    if (!fs.lstatSync(file).isFile()) return { path: rel, title: null, repairs: [] };
+    const html = fs.readFileSync(file, "utf8");
+    const taken = (other: string) => fs.existsSync(path.join(filesDir, ...other.split("/")));
+    return { path: rel, title: titleFromHtml(html), repairs: repairsFor(agent, rel, html, taken) };
+  } catch {
+    return { path: rel, title: null, repairs: [] };
+  }
+}
+
+/**
+ * The folder of the AI's previous night that its workspace was most likely
+ * restored from: the same rule as harness/lib/prepare.ts (the most recent
+ * earlier night in which it got to work; samples never count).
+ */
+function previousEntryDir(date: string, agent: string, nights: readonly string[]): string | null {
+  for (const night of nights) {
+    if (night >= date) continue;
+    const dir = path.join(ENTRIES, night, agent);
+    const meta = readJsonSafe<Meta>(path.join(dir, "meta.json"));
+    if (!meta || typeof meta.status !== "string" || meta.sample === true) continue;
+    if (meta.status !== "harness_error") return dir;
+  }
+  return null;
+}
+
+/** Splits the entry's web pages and pictures into this night's and older ones. */
+function findBuild(
+  dir: string,
+  agent: string,
+  prevDir: string | null,
+  files: FileInfo[],
+  images: string[],
+  entryText: string,
+): Build {
+  const isNew = (sub: string, rel: string) =>
+    !prevDir || !sameFile(path.join(dir, sub, ...rel.split("/")), path.join(prevDir, sub, ...rel.split("/")));
+
+  const pagePaths = files.map((f) => f.path).filter(isWebPage);
+  const pageSplit = splitByNight(pagePaths, new Set(pagePaths.filter((p) => isNew("files", p))), entryText);
+  const imageSplit = splitByNight(images, new Set(images.filter((img) => isNew("images", img))), entryText);
+
+  const page = (p: string) => readPage(path.join(dir, "files"), p, agent);
+  return {
+    pages: pageSplit.tonight.map(page),
+    otherPages: pageSplit.older.map(page),
+    newImages: imageSplit.tonight,
+    olderImages: imageSplit.older,
+  };
+}
+
+function loadEntryFromDisk(
+  date: string,
+  agent: string,
+  allowedImages: string[],
+  names: Map<string, string>,
+  nights: readonly string[],
+): Entry | null {
   if (!isValidDate(date) || !isValidAgentId(agent)) return null;
   const dir = path.join(ENTRIES, date, agent);
   if (!lstatSafe(dir)?.isDirectory()) return null;
@@ -125,7 +200,8 @@ function loadEntryFromDisk(date: string, agent: string, allowedImages: string[],
   if (!meta || typeof meta.status !== "string") return null;
 
   const entryPath = path.join(dir, "ENTRY.md");
-  const parsed = lstatSafe(entryPath)?.isFile() ? parseEntry(fs.readFileSync(entryPath, "utf8")) : null;
+  const entryText = lstatSafe(entryPath)?.isFile() ? fs.readFileSync(entryPath, "utf8") : null;
+  const parsed = entryText !== null ? parseEntry(entryText) : null;
 
   const imagesDir = path.join(dir, "images");
   const images = lstatSafe(imagesDir)?.isDirectory()
@@ -141,6 +217,10 @@ function loadEntryFromDisk(date: string, agent: string, allowedImages: string[],
 
   const logStat = lstatSafe(path.join(dir, "log.jsonl"));
 
+  // A sample (made-up design test) has nothing real to show.
+  const build =
+    meta.sample === true ? NO_BUILD : findBuild(dir, agent, previousEntryDir(date, agent, nights), files, images, entryText ?? "");
+
   return {
     date,
     agent,
@@ -152,14 +232,16 @@ function loadEntryFromDisk(date: string, agent: string, allowedImages: string[],
     files,
     hasLog: !!logStat?.isFile(),
     logBytes: logStat?.isFile() ? logStat.size : 0,
+    build,
   };
 }
 
 async function context() {
-  const [config, agents] = await Promise.all([loadHarnessConfig(), loadAgents()]);
+  const [config, agents, nights] = await Promise.all([loadHarnessConfig(), loadAgents(), listNights()]);
   return {
     allowed: config.allowed_image_extensions.map((e) => e.toLowerCase()),
     names: new Map(agents.map((a) => [a.id, a.display_name])),
+    nights,
   };
 }
 
@@ -180,28 +262,29 @@ export async function getNight(date: string): Promise<Entry[]> {
   if (!isValidDate(date)) return [];
   const dir = path.join(ENTRIES, date);
   if (!lstatSafe(dir)?.isDirectory()) return [];
-  const { allowed, names } = await context();
+  const { allowed, names, nights } = await context();
   const entries = fs
     .readdirSync(dir)
-    .map((agent) => loadEntryFromDisk(date, agent, allowed, names))
+    .map((agent) => loadEntryFromDisk(date, agent, allowed, names, nights))
     .filter((e): e is Entry => e !== null);
   return orderForDate(date, entries, (e) => e.agent);
 }
 
 export async function getEntry(date: string, agent: string): Promise<Entry | null> {
   "use cache";
-  const { allowed, names } = await context();
-  return loadEntryFromDisk(date, agent, allowed, names);
+  const { allowed, names, nights } = await context();
+  return loadEntryFromDisk(date, agent, allowed, names, nights);
 }
 
 /** One AI's entries, oldest first, like a journal. */
 export async function getAgentEntries(agent: string): Promise<Entry[]> {
   "use cache";
   if (!isValidAgentId(agent)) return [];
-  const { allowed, names } = await context();
-  const nights = (await listNights()).slice().reverse();
+  const { allowed, names, nights } = await context();
   return nights
-    .map((date) => loadEntryFromDisk(date, agent, allowed, names))
+    .slice()
+    .reverse()
+    .map((date) => loadEntryFromDisk(date, agent, allowed, names, nights))
     .filter((e): e is Entry => e !== null);
 }
 
