@@ -10,7 +10,7 @@
 // if it's opened in its own tab.
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type PlayerPage = {
   path: string;
@@ -36,6 +36,21 @@ export function BuildPlayer({ agentName, pages }: Props) {
   // Changing this starts the page again from the beginning.
   const [run, setRun] = useState(0);
   const stage = useRef<HTMLDivElement>(null);
+  const wasFullScreen = useRef(false);
+
+  // Many pages measure the window once, when they start. So when the frame
+  // goes in or out of full screen, start the page again at its new size.
+  useEffect(() => {
+    const onChange = () => {
+      const isFullScreen = document.fullscreenElement !== null && document.fullscreenElement === stage.current;
+      if (isFullScreen === wasFullScreen.current) return;
+      wasFullScreen.current = isFullScreen;
+      setStarted(true);
+      setRun((r) => r + 1);
+    };
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
 
   const page = pages[current];
   if (!page) return null;

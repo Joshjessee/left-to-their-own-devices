@@ -38,8 +38,7 @@ export function playUrl(date: string, agent: string, relPath: string): string {
   return ["/play", date, agent, ...relPath.split("/").map(encodeURIComponent)].join("/");
 }
 
-/** The site's own replay tool (public/tools/replay.html), set to replay one
- *  of an AI's SVG pictures shape by shape. */
-export function replayUrl(pictureUrl: string): string {
-  return `/tools/replay.html#${encodeURIComponent(pictureUrl)}`;
-}
+/** The site's own replay tool (public/tools/replay.html), which replays one
+ *  of an AI's SVG pictures shape by shape. The page showing it sends it the
+ *  picture (components/PictureReplay.tsx). */
+export const REPLAY_TOOL_URL = "/tools/replay.html";

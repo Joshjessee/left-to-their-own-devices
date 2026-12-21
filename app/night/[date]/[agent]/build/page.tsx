@@ -12,7 +12,7 @@ import { PictureReplay } from "@/components/PictureReplay";
 import { buildLinkLabel, isDrawing } from "@/lib/builds";
 import { getEntry, getNight, listNights } from "@/lib/entries";
 import { formatDate } from "@/lib/format";
-import { fileViewerUrl, mediaUrl, playUrl, replayUrl } from "@/lib/paths";
+import { fileViewerUrl, mediaUrl, playUrl } from "@/lib/paths";
 import { pageMetadata } from "@/lib/site";
 
 export async function generateStaticParams() {
@@ -93,7 +93,7 @@ export default async function BuildPage({ params }: PageProps<"/night/[date]/[ag
               <PictureReplay
                 key={img}
                 src={src}
-                replaySrc={isDrawing(img) ? replayUrl(src) : null}
+                canReplay={isDrawing(img)}
                 name={img}
                 alt={`A picture ${name} made: ${img}`}
                 agentName={name}

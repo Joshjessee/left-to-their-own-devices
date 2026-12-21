@@ -109,12 +109,6 @@ const nextConfig: NextConfig = {
         source: "/media/:date/:agent/log.jsonl",
         headers: [{ key: "Content-Type", value: "text/plain; charset=utf-8" }],
       },
-      {
-        // So the replay tool (sealed off, so it counts as another site) can
-        // read the pictures it replays. They're public anyway.
-        source: "/media/:date/:agent/images/:file",
-        headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
-      },
       // These two must come after the site-wide rule, which they override.
       { source: "/play/:path*", headers: playHeaders },
       { source: "/tools/:path*", headers: playHeaders },

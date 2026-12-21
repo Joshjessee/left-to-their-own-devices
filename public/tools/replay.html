@@ -4,11 +4,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Watch it being drawn</title>
 <!--
-  The site's own replay tool, written for the site, not by an AI. Given one
-  of an AI's SVG pictures (after the # in the address), it shows the picture
-  being painted one shape at a time, in the order the shapes appear in the
-  file, which is the order the AI's program wrote them. The picture itself
-  isn't changed.
+  The site's own replay tool, written for the site, not by an AI. The page
+  showing it sends it one of an AI's SVG pictures (components/PictureReplay.tsx),
+  and it shows the picture being painted one shape at a time, in the order
+  the shapes appear in the file, which is the order the AI's program wrote
+  them. The picture itself isn't changed. It never asks the site for
+  anything itself.
 
   It runs sealed off like the AIs' own pages (see /tools in next.config.ts),
   and only replays the drawing: any scripts, links or event handlers in the
@@ -26,36 +27,31 @@
 </style>
 <p id="count" hidden></p>
 <script>
-  (async () => {
+  const count = document.getElementById("count");
+  const fail = (message) => {
+    const p = document.createElement("p");
+    p.id = "error";
+    p.textContent = message;
+    document.body.replaceChildren(p);
+  };
+
+  let started = false;
+  window.addEventListener("message", (event) => {
+    // Only the page this tool is shown on can send it a picture, and only once.
+    if (started || event.source !== window.parent) return;
+    const data = event.data;
+    if (!data || data.type !== "replay" || typeof data.svg !== "string") return;
+    started = true;
+    replay(data.svg);
+  });
+
+  function replay(text) {
     const SECONDS_PER_SHAPE = 0.2;
     const MIN_SECONDS = 3;
     const MAX_SECONDS = 8;
     const SHAPES = "rect, path, line, circle, ellipse, polygon, polyline, text, use, image";
     // Shapes inside these are only used by other shapes, never drawn by themselves.
     const NOT_DRAWN = "defs, clipPath, mask, pattern, marker, symbol, linearGradient, radialGradient, filter";
-
-    const count = document.getElementById("count");
-    const fail = (message) => {
-      const p = document.createElement("p");
-      p.id = "error";
-      p.textContent = message;
-      document.body.replaceChildren(p);
-    };
-
-    let src = "";
-    try {
-      src = decodeURIComponent(location.hash.slice(1));
-    } catch {}
-    if (!/^\/media\/\d{4}-\d{2}-\d{2}\/[a-z0-9-]+\/images\/[^/?#]+\.svg$/i.test(src)) return fail("No picture to replay.");
-
-    let text;
-    try {
-      const response = await fetch(src);
-      if (!response.ok) throw new Error(String(response.status));
-      text = await response.text();
-    } catch {
-      return fail("The picture couldn’t be loaded.");
-    }
 
     const parsed = new DOMParser().parseFromString(text, "image/svg+xml");
     const root = parsed.documentElement;
@@ -104,6 +100,6 @@
       if (shown < total) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
-  })();
+  }
 </script>
 </html>
