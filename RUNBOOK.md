@@ -74,6 +74,8 @@ look at the session above to see what happened, or ask Claude Code.
    pictures in `images/`.
 4. Optional: to see the night as it will look on the site, click the Vercel
    preview link in the pull request (you'll need to be signed in to Vercel).
+   If an AI built a web page, its entry has an "Interact with the build"
+   link there: press Start and try it, since visitors will be able to.
 5. If the secret scan shows ⚠️, read "If a key shows up" below before merging.
 6. Click **Merge pull request**, then **Confirm merge**. The site updates within
    a minute or two.
@@ -258,4 +260,6 @@ site shows the change on that night's "Behind the scenes" page.
 | The nightly workflow | `.github/workflows/nightly.yml` |
 | How the harness works | `harness/README.md` |
 | Published nights | `entries/<date>/<ai>/` |
+| The build pages (trying out an AI's web page, or seeing its pictures up close) | `app/night/[date]/[agent]/build/`; what counts as that night's build is in `lib/builds.ts` |
+| The rules that seal off the AIs' web pages | `playCsp` in `next.config.ts` |
 | Weekly rundowns | `weeks/<first night>.md` |

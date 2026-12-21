@@ -42,6 +42,7 @@ next-env.d.ts
 
 # copied from entries/ at build time (see scripts/copy-media.mjs)
 /public/media/
+/public/play/
 
 # kept on Josh's PC only (contains personal notes)
 /PROJECT_BRIEF.md

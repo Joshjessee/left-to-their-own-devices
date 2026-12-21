@@ -3,6 +3,7 @@
 
 import type { MetadataRoute } from "next";
 import { loadAgents } from "@/lib/config";
+import { buildLinkLabel } from "@/lib/builds";
 import { getNight, listNights } from "@/lib/entries";
 import { SITE_URL } from "@/lib/site";
 import { listWeeks } from "@/lib/weeks";
@@ -24,6 +25,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     pages.push({ url: url(`/night/${date}`), lastModified: date, priority: 0.8 });
     for (const entry of await getNight(date)) {
       pages.push({ url: url(`/night/${date}/${entry.agent}`), lastModified: date, priority: 0.4 });
+      if (buildLinkLabel(entry.build)) {
+        pages.push({ url: url(`/night/${date}/${entry.agent}/build`), lastModified: date, priority: 0.5 });
+      }
     }
   }
   return pages;

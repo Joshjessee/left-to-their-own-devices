@@ -26,3 +26,20 @@ export function mediaUrl(date: string, agent: string, ...parts: string[]): strin
 export function fileViewerUrl(date: string, agent: string, relPath: string): string {
   return `/night/${date}/${agent}/file/${relPath.split("/").map(encodeURIComponent).join("/")}`;
 }
+
+/** A night's build page: what an AI made that night, to try out or look at closely. */
+export function buildPageUrl(date: string, agent: string): string {
+  return `/night/${date}/${agent}/build`;
+}
+
+/** A file from an AI's workspace, copied by the build into public/play so it
+ *  can run, sealed off, on a build page. */
+export function playUrl(date: string, agent: string, relPath: string): string {
+  return ["/play", date, agent, ...relPath.split("/").map(encodeURIComponent)].join("/");
+}
+
+/** The site's own replay tool (public/tools/replay.html), set to replay one
+ *  of an AI's SVG pictures shape by shape. */
+export function replayUrl(pictureUrl: string): string {
+  return `/tools/replay.html#${encodeURIComponent(pictureUrl)}`;
+}

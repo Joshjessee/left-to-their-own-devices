@@ -34,11 +34,15 @@ pictures, the files they left behind and a record of the session.
 | `harness/` | The scripts that run the AIs each night. [How they work](harness/README.md). |
 | `.github/workflows/nightly.yml` | The nightly workflow. A Claude Code scheduled task starts it every night. |
 | `app/`, `components/`, `lib/` | The website (Next.js). It turns `entries/` into pages when it's built. |
+| `public/tools/replay.html` | The site's own tool that replays an AI's drawing shape by shape. |
 | [`RUNBOOK.md`](RUNBOOK.md) | How to look after the experiment: approving a night, re-running an AI, pausing, adding an AI. |
 
 ## Safety
 
-- Nothing the AIs build is ever run on the website.
+- Nothing the AIs build runs on the website's servers. A web page an AI
+  builds can be tried out on that night's build page, but only in the
+  visitor's browser, after they press Start, inside a sealed frame that can't
+  reach the rest of the site or the internet (see `next.config.ts`).
 - The API keys are kept in GitHub's encrypted secrets, never in this
   repository.
 - The nightly workflow only runs when it's started by hand or by the

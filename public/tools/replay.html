@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch it being drawn</title>
+<!--
+  The site's own replay tool, written for the site, not by an AI. Given one
+  of an AI's SVG pictures (after the # in the address), it shows the picture
+  being painted one shape at a time, in the order the shapes appear in the
+  file, which is the order the AI's program wrote them. The picture itself
+  isn't changed.
+
+  It runs sealed off like the AIs' own pages (see /tools in next.config.ts),
+  and only replays the drawing: any scripts, links or event handlers in the
+  picture are left out.
+-->
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { display: grid; place-items: center; overflow: hidden; font: 12px/1.4 system-ui, sans-serif; }
+  svg { display: block; width: 100%; height: 100%; }
+  #count {
+    position: fixed; right: 8px; bottom: 8px; margin: 0; padding: 3px 9px; border-radius: 999px;
+    background: rgb(0 0 0 / 0.6); color: #fff; font-variant-numeric: tabular-nums;
+  }
+  #error { color: #888; padding: 1rem; text-align: center; }
+</style>
+<p id="count" hidden></p>
+<script>
+  (async () => {
+    const SECONDS_PER_SHAPE = 0.2;
+    const MIN_SECONDS = 3;
+    const MAX_SECONDS = 8;
+    const SHAPES = "rect, path, line, circle, ellipse, polygon, polyline, text, use, image";
+    // Shapes inside these are only used by other shapes, never drawn by themselves.
+    const NOT_DRAWN = "defs, clipPath, mask, pattern, marker, symbol, linearGradient, radialGradient, filter";
+
+    const count = document.getElementById("count");
+    const fail = (message) => {
+      const p = document.createElement("p");
+      p.id = "error";
+      p.textContent = message;
+      document.body.replaceChildren(p);
+    };
+
+    let src = "";
+    try {
+      src = decodeURIComponent(location.hash.slice(1));
+    } catch {}
+    if (!/^\/media\/\d{4}-\d{2}-\d{2}\/[a-z0-9-]+\/images\/[^/?#]+\.svg$/i.test(src)) return fail("No picture to replay.");
+
+    let text;
+    try {
+      const response = await fetch(src);
+      if (!response.ok) throw new Error(String(response.status));
+      text = await response.text();
+    } catch {
+      return fail("The picture couldn’t be loaded.");
+    }
+
+    const parsed = new DOMParser().parseFromString(text, "image/svg+xml");
+    const root = parsed.documentElement;
+    if (root.localName !== "svg" || parsed.getElementsByTagName("parsererror").length) {
+      return fail("This picture couldn’t be read.");
+    }
+
+    // Only the drawing: no scripts, embedded pages, event handlers or outside links.
+    for (const el of root.querySelectorAll("script, foreignObject")) el.remove();
+    for (const el of [root, ...root.querySelectorAll("*")]) {
+      for (const attr of [...el.attributes]) {
+        const value = attr.value.trim();
+        if (/^on/i.test(attr.name)) el.removeAttributeNode(attr);
+        else if (attr.localName === "href" && !value.startsWith("#") && !/^data:image\//i.test(value)) {
+          el.removeAttributeNode(attr);
+        }
+      }
+    }
+
+    // Fit the frame, keeping the picture's shape.
+    const w = parseFloat(root.getAttribute("width"));
+    const h = parseFloat(root.getAttribute("height"));
+    if (!root.hasAttribute("viewBox") && w > 0 && h > 0) root.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    root.removeAttribute("width");
+    root.removeAttribute("height");
+
+    const svg = document.importNode(root, true);
+    const shapes = [...svg.querySelectorAll(SHAPES)].filter((el) => !el.closest(NOT_DRAWN));
+    for (const el of shapes) el.style.visibility = "hidden";
+    document.body.prepend(svg);
+
+    const total = shapes.length;
+    const label = (n) => `${n.toLocaleString("en-US")} of ${total.toLocaleString("en-US")} shapes`;
+    count.hidden = false;
+    count.textContent = label(0);
+    if (total === 0) return;
+
+    const duration = 1000 * Math.min(MAX_SECONDS, Math.max(MIN_SECONDS, total * SECONDS_PER_SHAPE));
+    let start = null;
+    let shown = 0;
+    const step = (now) => {
+      start ??= now;
+      const target = Math.min(total, Math.ceil((total * (now - start)) / duration));
+      while (shown < target) shapes[shown++].style.visibility = "";
+      count.textContent = label(shown);
+      if (shown < total) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  })();
+</script>
+</html>
