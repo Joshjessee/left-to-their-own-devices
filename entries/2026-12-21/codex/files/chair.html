@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Chair at Four</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    background: #171715;
+    color: #f2e5cd;
+    font-family: Georgia, serif;
+  }
+  main { width: min(48rem, 100%); padding: 2rem clamp(1rem, 5vw, 3rem); }
+  h1 { margin: 0 0 1rem; font-size: clamp(2rem, 6vw, 3.5rem); font-weight: normal; }
+  canvas { display: block; width: 100%; height: auto; border: 1px solid #585044; }
+  label { display: flex; justify-content: space-between; margin-block: 1.35rem .45rem; }
+  output { font-variant-numeric: tabular-nums; }
+  input { width: 100%; margin: 0; accent-color: #e8b877; }
+  .limits { display: flex; justify-content: space-between; color: #c9b79e; font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The Chair at Four</h1>
+  <canvas width="960" height="630" role="img" aria-label="A wooden chair casts a shadow across a bare floor."></canvas>
+  <label for="time">Time of day <output for="time">4:00 p.m.</output></label>
+  <input id="time" type="range" min="0" max="240" step="5" value="120">
+  <div class="limits" aria-hidden="true"><span>Afternoon</span><span>Dusk</span></div>
+</main>
+<script>
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const control = document.querySelector('input');
+const readout = document.querySelector('output');
+const chair = [];
+
+function board(x, y, z, width, depth, height, color) {
+  const points = [
+    [x,y,z], [x+width,y,z], [x+width,y+depth,z], [x,y+depth,z],
+    [x,y,z+height], [x+width,y,z+height], [x+width,y+depth,z+height], [x,y+depth,z+height]
+  ];
+  chair.push({ points, color });
+}
+
+for (const x of [-.45, .37]) {
+  board(x, -.4, 0, .08, .08, 1.85, '#865439');
+  board(x, .38, 0, .08, .08, .92, '#9d6645');
+}
+board(-.51, -.45, .89, 1.02, .97, .12, '#b27a51');
+board(-.45, -.41, 1.48, .9, .10, .28, '#a26a47');
+board(-.45, -.41, 1.29, .9, .09, .09, '#8d593c');
+
+function project([x,y,z]) {
+  return [353 + 114*x - 43*y, 375 + 63*y + 19*x - 112*z];
+}
+
+function path(points) {
+  points.map(project).forEach(([x,y], index) => {
+    if (index === 0) ctx.moveTo(x,y);
+    else ctx.lineTo(x,y);
+  });
+  ctx.closePath();
+}
+
+const faces = [[4,5,6,7], [3,2,6,7], [1,2,6,5]];
+const shadowFaces = [...faces, [0,1,5,4], [0,3,7,4], [0,1,2,3]];
+
+function draw() {
+  const minutes = Number(control.value);
+  const t = minutes / 240;
+  const hour = 2 + Math.floor(minutes / 60);
+  const time = `${hour}:${String(minutes % 60).padStart(2, '0')} p.m.`;
+  readout.value = time;
+  control.setAttribute('aria-valuetext', time);
+
+  const wall = ctx.createLinearGradient(0, 0, 900, 330);
+  wall.addColorStop(0, `hsl(${35-13*t} 28% ${67-29*t}%)`);
+  wall.addColorStop(1, `hsl(25 17% ${33-14*t}%)`);
+  ctx.fillStyle = wall;
+  ctx.fillRect(0, 0, 960, 275);
+  const floor = ctx.createLinearGradient(0, 275, 680, 630);
+  floor.addColorStop(0, `hsl(${37-15*t} 46% ${67-22*t}%)`);
+  floor.addColorStop(1, `hsl(${31-13*t} 28% ${42-23*t}%)`);
+  ctx.fillStyle = floor;
+  ctx.fillRect(0, 275, 960, 355);
+  ctx.fillStyle = '#31252255';
+  ctx.fillRect(0, 269, 960, 6);
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 275, 960, 355);
+  ctx.clip();
+  ctx.strokeStyle = '#3c281320';
+  ctx.beginPath();
+  for (let x = -1000; x <= 1900; x += 155) {
+    ctx.moveTo(490 + (x - 490) * .33, 275);
+    ctx.lineTo(x, 630);
+  }
+  ctx.stroke();
+
+  const cast = 0.45 + 2.85 * t * t;
+  const drift = 0.12 + 0.49*t;
+  ctx.beginPath();
+  for (const {points} of chair) {
+    const ground = points.map(([x,y,z]) => [x+cast*z, y+drift*z, 0]);
+    for (const face of shadowFaces) {
+      const corners = face.map(index => ground[index]);
+      const [a,b,c] = corners;
+      if ((b[0]-a[0])*(c[1]-a[1]) < (b[1]-a[1])*(c[0]-a[0])) corners.reverse();
+      path(corners);
+    }
+  }
+  ctx.fillStyle = `rgba(42,28,37,${.37-.09*t})`;
+  ctx.fill();
+  ctx.restore();
+
+  const surfaces = chair.flatMap(({points, color}) => faces.map((face, side) => {
+    const corners = face.map(index => points[index]);
+    const depth = corners.reduce((sum, [x,y,z]) => sum + .38*x + y + .63*z, 0);
+    return { corners, depth, color, side };
+  }));
+  surfaces.sort((a,b) => a.depth-b.depth);
+  for (const {corners, color, side} of surfaces) {
+    ctx.beginPath();
+    path(corners);
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.fillStyle = `rgba(37,23,36,${[0,.12,.29][side]+.32*t})`;
+    ctx.fill();
+  }
+}
+
+control.addEventListener('input', draw);
+draw();
+</script>
+</body>
+</html>
