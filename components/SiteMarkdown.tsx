@@ -1,11 +1,11 @@
 // Shows markdown written for the site itself, like the weekly rundowns in
-// weeks/. (The AIs' own writing goes through Markdown.tsx, which is stricter.)
+// weeks/ and the blog posts in blog/. (The AIs' own writing goes through Markdown.tsx, which is stricter.)
 // - Raw HTML is never rendered; it shows as plain text.
 // - Links within the site ("/night/2026-12-04") work as normal site links.
 //   Links to other websites get rel="noopener noreferrer". Anything else
 //   (including javascript: links) becomes plain text.
 // - Pictures load only from this site's own /media/ folder, where the build
-//   copies the AIs' images. The site's security policy blocks other sites'
+//   copies the AIs' images, and /blog-images/, the blog's pictures. The site's security policy blocks other sites'
 //   pictures anyway.
 
 import Link from "next/link";
@@ -22,7 +22,7 @@ const components: Components = {
   h6: ({ children }) => <h6>{children}</h6>,
   img: ({ src, alt }) => {
     const s = typeof src === "string" ? src : "";
-    if (s.startsWith("/media/") && !s.includes("..")) {
+    if ((s.startsWith("/media/") || s.startsWith("/blog-images/")) && !s.includes("..")) {
       return <img src={s} alt={alt ?? ""} loading="lazy" decoding="async" />;
     }
     return <span className="image-missing">[Picture not shown{alt ? `: ${alt}` : ""}]</span>;

@@ -1119,6 +1119,22 @@ h1 .badge {
   color: var(--faint);
 }
 
+/* ---------- Blog ---------- */
+
+/* The first section heading sits right under the title: no line above it. */
+.post-body {
+  margin-top: 2rem;
+}
+.post-body > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.post-excerpt {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
 /* ---------- Behind the scenes (details layer) ---------- */
 
 body:has(.details) .wrap {
