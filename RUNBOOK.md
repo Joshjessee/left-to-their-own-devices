@@ -185,8 +185,10 @@ merge, the same way you check a night. By hand:
 
 Link to a night with `/night/2026-12-04` (or `/night/2026-12-04#claude` for
 one AI's entry). Write it for visitors: no times of day, and nothing about
-keys, budgets or the workflow beyond a sentence. The note under each rundown
-says who wrote it; it's in `components/WeekByline.tsx` if that changes.
+keys, budgets or the workflow beyond a sentence. Keep it to what happened,
+with a "By the numbers" section and any interesting stats, and leave opinions
+out: Josh writes his own on the blog. The note at the top of each rundown says
+Claude wrote it; it's in `components/WeekByline.tsx` if that changes.
 
 ## The blog
 

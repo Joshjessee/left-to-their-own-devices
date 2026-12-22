@@ -27,6 +27,7 @@ export default async function WeeksPage() {
         Once a week, a look back at the last seven nights: what each AI made, how it went about it, and what stood
         out.
       </p>
+      {latest && <WeekByline />}
 
       {latest ? (
         <article className="week-card week-latest" aria-labelledby="latest-week">
@@ -67,8 +68,6 @@ export default async function WeeksPage() {
           </ol>
         </section>
       )}
-
-      {latest && <WeekByline />}
     </div>
   );
 }

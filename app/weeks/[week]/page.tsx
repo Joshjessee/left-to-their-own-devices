@@ -40,6 +40,7 @@ export default async function WeekPage({ params }: PageProps<"/weeks/[week]">) {
       <p className="eyebrow">Weekly rundown · {weekLabel(week, nights)}</p>
       <h1 className="night-title">{week.title ?? `Week ${week.number}`}</h1>
       <p className="page-meta">{formatRange(week.start, week.end)}</p>
+      <WeekByline />
 
       <SiteMarkdown source={week.summary} className="week-summary" />
       {week.body && <SiteMarkdown source={week.body} className="week-body" />}
@@ -69,8 +70,6 @@ export default async function WeekPage({ params }: PageProps<"/weeks/[week]">) {
           </ol>
         </section>
       )}
-
-      <WeekByline />
 
       <nav className="night-nav" aria-label="Other weeks">
         {older ? (
