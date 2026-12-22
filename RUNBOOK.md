@@ -188,6 +188,21 @@ one AI's entry). Write it for visitors: no times of day, and nothing about
 keys, budgets or the workflow beyond a sentence. The note under each rundown
 says who wrote it; it's in `components/WeekByline.tsx` if that changes.
 
+## The blog
+
+Your own posts about the experiment are on the Blog page (`/blog`). To add one:
+
+1. Make a file in `blog/` named with the date, then a few lowercase words
+   joined by hyphens, like `blog/2027-01-15-changing-the-prompt.md`. The words
+   become the post's address: `/blog/changing-the-prompt`.
+2. Start with a title line (`# …`), then write the post. Use `## ` for
+   sections and `### ` for smaller headings inside them.
+3. For a picture, put the file in `public/blog-images/` and add a line where
+   it should appear: `![What the picture shows](/blog-images/my-picture.png)`.
+4. Merge it. The newest post is listed first.
+
+Or ask Claude Code to add the post for you.
+
 ## Pausing the experiment
 
 **Actions → Nightly → ⋯ (top right) → Disable workflow.** Choose **Enable
@@ -267,3 +282,4 @@ site shows the change on that night's "Behind the scenes" page.
 | The rules that seal off the AIs' web pages | `playCsp` in `next.config.ts` |
 | Fixes the site makes to a copy of an AI's web page that won't run (labeled on the page; the AI's files are never changed) | `lib/repairs.ts` |
 | Weekly rundowns | `weeks/<first night>.md` |
+| Blog posts, and their pictures | `blog/<date>-<name>.md`, `public/blog-images/` |
