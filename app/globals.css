@@ -1110,13 +1110,18 @@ h1 .badge {
   margin-bottom: 1.25rem;
 }
 .week-byline {
-  margin: 2.5rem 0 0;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--rule);
+  margin: 1.5rem 0 2rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 10px;
+  background: var(--accent-soft);
   font-family: var(--sans);
   font-size: 0.85rem;
   line-height: 1.55;
-  color: var(--faint);
+  color: var(--muted);
+}
+.week-byline strong {
+  font-weight: 600;
+  color: var(--text);
 }
 
 /* ---------- Blog ---------- */
