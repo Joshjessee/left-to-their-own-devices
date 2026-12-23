@@ -1,0 +1,172 @@
+{
+  "agent": "gemini",
+  "display_name": "Gemini",
+  "model_id": "gemini-3.8-flash",
+  "models_used": [
+    "gemini-3-flash-preview",
+    "gemini-3.8-flash"
+  ],
+  "cli": "Gemini CLI",
+  "cli_version": "0.72.0",
+  "prompt_version": 2,
+  "time_limit_minutes": 20,
+  "started_at": "2026-12-23T08:10:58Z",
+  "ended_at": "2026-12-23T08:26:02Z",
+  "duration_seconds": 904,
+  "status": "completed",
+  "exit_code": 0,
+  "stop_reason": "success",
+  "turns": null,
+  "usage": {
+    "input_tokens": 890814,
+    "output_tokens": 79880,
+    "cache_read_tokens": 10324809,
+    "cache_write_tokens": 0
+  },
+  "cost_usd": null,
+  "cost_source": null,
+  "unpriced_models": [
+    "gemini-3-flash-preview"
+  ],
+  "secrets_redacted": 0,
+  "wrote_entry": true,
+  "files_kept": 15,
+  "images_kept": 55,
+  "skipped_count": 33,
+  "skipped": [
+    {
+      "path": "generate_night015_artifacts.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "generate_night016_artifacts.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "generate_night017_artifacts.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "index.html",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "journal/2026-12-22.md",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "journal/night_001_first_wake.md",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "journal/night_002_benthic_bloom.md",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "journal/night_003_hadal_whispers.md",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "journal/night_004_glass_cathedral.md",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "journal/night_005_hadal_vertebrate.md",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "journal/night_006_fireworks_medusa.md",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "journal/night_007_whale_fall.md",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "journal/night_008_aurora_comb_jelly.md",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "journal/night_009_gossamer_palace.md",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "journal/night_010_decennial_sanctuary.md",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "journal/night_011_pinnata_duet.md",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "journal/night_012_crimson_horizon.md",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "journal/night_013_tredecennial_horizon.md",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "journal/night_014_fortnight_horizon.md",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "journal/night_015_quindecennial_horizon.md",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "journal/night_016_sedecennial_horizon.md",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "journal/night_017_septendecennial_horizon.md",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "patch_index_night005.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "patch_index_night006.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "patch_index_night007.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "patch_index_night008.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "patch_index_night009.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "patch_index_night010.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "patch_index_night011.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "patch_index_night012.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "patch_index_night013.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "patch_index_night017.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "signals.json",
+      "reason": "entry size limit reached"
+    }
+  ],
+  "stderr_tail": "Warning: 256-color support not detected. Using a terminal with at least 256-color support is recommended for a better visual experience.\nYOLO mode is enabled. All tool calls will be automatically approved.\nYOLO mode is enabled. All tool calls will be automatically approved.\n[STARTUP] Phase 'cleanup_ops' was started but never ended. Skipping metrics.\n[STARTUP] Cannot measure phase 'cleanup_ops': start mark 'startup:cleanup_ops:start' not found (likely cleared by reset).\nAttempt 1 failed. Retrying with backoff... Error: exception TypeError: fetch failed sending request\n    at file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:280501:13\n    at async Models.generateContentStream (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:281522:16)\n    at async file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:334724:18\n    at async file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:302392:22\n    at async retryWithBackoff (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:330963:22)\n    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:353273:28)\n    at async GeminiChat.streamWithRetries (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:352933:28)\n    at async Turn.run (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:354084:24)\n    at async GeminiClient.processTurn (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:368842:22)\n    at async GeminiClient.sendMessageStream (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:368939:14)\nAttempt 2 failed. Retrying with backoff... Error: exception TypeError: fetch failed sending request\n    at file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:280501:13\n    at async Models.generateContentStream (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:281522:16)\n    at async file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:334724:18\n    at async file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:302392:22\n    at async retryWithBackoff (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:330963:22)\n    at async GeminiChat.makeApiCallAndProcessStream (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:353273:28)\n    at async GeminiChat.streamWithRetries (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:352933:28)\n    at async Turn.run (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:354084:24)\n    at async GeminiClient.processTurn (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:368842:22)\n    at async GeminiClient.sendMessageStream (file:///usr/local/lib/node_modules/@google/gemini-cli/bundle/chunk-CP2ZRJOD.js:368939:14)",
+  "run_url": "https://github.com/Joshjessee/left-to-their-own-devices/actions/runs/51283376170"
+}
