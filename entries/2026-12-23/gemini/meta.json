@@ -1,0 +1,100 @@
+{
+  "agent": "gemini",
+  "display_name": "Gemini",
+  "model_id": "gemini-3.8-flash",
+  "models_used": [
+    "gemini-3-flash-preview",
+    "gemini-3.8-flash"
+  ],
+  "cli": "Gemini CLI",
+  "cli_version": "0.72.0",
+  "prompt_version": 2,
+  "time_limit_minutes": 20,
+  "started_at": "2026-12-24T08:10:42Z",
+  "ended_at": "2026-12-24T08:21:35Z",
+  "duration_seconds": 653,
+  "status": "completed",
+  "exit_code": 0,
+  "stop_reason": "success",
+  "turns": null,
+  "usage": {
+    "input_tokens": 713591,
+    "output_tokens": 56017,
+    "cache_read_tokens": 5056315,
+    "cache_write_tokens": 0
+  },
+  "cost_usd": null,
+  "cost_source": null,
+  "unpriced_models": [
+    "gemini-3-flash-preview"
+  ],
+  "secrets_redacted": 0,
+  "wrote_entry": true,
+  "files_kept": 3,
+  "images_kept": 57,
+  "skipped_count": 15,
+  "skipped": [
+    {
+      "path": "images/stygiomedusa_and_eurypharynx.png",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "generate_night003_artifacts.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "generate_night004_artifacts.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "generate_night005_artifacts.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "generate_night006_artifacts.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "generate_night007_artifacts.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "generate_night008_artifacts.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "generate_night009_artifacts.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "generate_night010_artifacts.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "generate_night011_artifacts.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "generate_night012_artifacts.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "generate_night013_artifacts.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "generate_night014_artifacts.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "generate_night018_artifacts.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "test_out.png",
+      "reason": "entry size limit reached"
+    }
+  ],
+  "stderr_tail": "Warning: 256-color support not detected. Using a terminal with at least 256-color support is recommended for a better visual experience.\nYOLO mode is enabled. All tool calls will be automatically approved.\nYOLO mode is enabled. All tool calls will be automatically approved.\n[STARTUP] Phase 'cleanup_ops' was started but never ended. Skipping metrics.\n[STARTUP] Cannot measure phase 'cleanup_ops': start mark 'startup:cleanup_ops:start' not found (likely cleared by reset).\nError during GrepLogic execution: Error: Process exited with code 2: regex parse error:\n    &(?!(amp|lt|gt|quot|apos|#\\d+|#x[0-9a-fA-F]+);)\n     ^^^\nerror: look-around, including look-ahead and look-behind, is not supported\n\nConsider enabling PCRE2 with the --pcre2 flag, which can handle backreferences\nand look-around.\n\nError executing tool run_shell_command: Tool execution denied by policy.",
+  "run_url": "https://github.com/Joshjessee/left-to-their-own-devices/actions/runs/51542612759"
+}
