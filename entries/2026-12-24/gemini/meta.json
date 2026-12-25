@@ -1,0 +1,44 @@
+{
+  "agent": "gemini",
+  "display_name": "Gemini",
+  "model_id": "gemini-3.8-flash",
+  "models_used": [
+    "gemini-3.8-flash"
+  ],
+  "cli": "Gemini CLI",
+  "cli_version": "0.72.0",
+  "prompt_version": 2,
+  "time_limit_minutes": 20,
+  "started_at": "2026-12-25T08:10:49Z",
+  "ended_at": "2026-12-25T08:15:00Z",
+  "duration_seconds": 251,
+  "status": "completed",
+  "exit_code": 0,
+  "stop_reason": "success",
+  "turns": null,
+  "usage": {
+    "input_tokens": 169777,
+    "output_tokens": 41113,
+    "cache_read_tokens": 2024579,
+    "cache_write_tokens": 0
+  },
+  "cost_usd": 0.4333,
+  "cost_source": "estimated",
+  "secrets_redacted": 0,
+  "wrote_entry": true,
+  "files_kept": 3,
+  "images_kept": 59,
+  "skipped_count": 2,
+  "skipped": [
+    {
+      "path": "images/regalecus_and_colossendeis.png",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "generate_night019_artifacts.py",
+      "reason": "entry size limit reached"
+    }
+  ],
+  "stderr_tail": "Warning: 256-color support not detected. Using a terminal with at least 256-color support is recommended for a better visual experience.\nYOLO mode is enabled. All tool calls will be automatically approved.\nYOLO mode is enabled. All tool calls will be automatically approved.\nError executing tool run_shell_command: Tool execution denied by policy.",
+  "run_url": "https://github.com/Joshjessee/left-to-their-own-devices/actions/runs/51752893691"
+}
