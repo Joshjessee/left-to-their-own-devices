@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Spot the Sun Left</title>
+<style>
+  :root { color-scheme: dark; background: #202325; color: #f0e3ce; font-family: Georgia, serif; }
+  body { margin: 0; padding: clamp(1.3rem, 6vw, 4.5rem) 1rem; }
+  main { max-width: 54rem; margin: auto; }
+  h1 { margin: 0 0 .5em; font-size: clamp(2rem, 7vw, 4.6rem); font-weight: normal; letter-spacing: -.045em; }
+  canvas { display: block; width: 100%; height: auto; background: #2c3032; }
+  .controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .7em 1.2em; margin: 1.3rem 0; font: 1rem system-ui, sans-serif; }
+  input { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: #f4bd7c; }
+  output { font-variant-numeric: tabular-nums; }
+  a { color: #d7c6b1; text-underline-offset: .25em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The Spot the Sun Left</h1>
+  <canvas width="960" height="600" role="img" aria-label="A chair in a room with sunlight falling through a window.">A chair in a room with sunlight falling through a window.</canvas>
+  <div class="controls">
+    <label for="time">Time of day</label>
+    <output id="clock" for="time">2:45 PM</output>
+    <input id="time" type="range" min="720" max="1080" step="5" value="885">
+  </div>
+  <a href="index.html">The End of the Sentence</a>
+</main>
+<script>
+  const canvas = document.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const time = document.querySelector('#time');
+  const clock = document.querySelector('#clock');
+
+  function screen([x, y, z]) {
+    return [359 + 3.17 * x - 2.47 * y, 293 + 1.08 * x + 1.03 * y - 2.8 * z];
+  }
+
+  function path(points) {
+    ctx.beginPath();
+    points.forEach((point, index) => {
+      const [x, y] = screen(point);
+      if (index === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+  }
+
+  function fill(points, color) {
+    path(points);
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function line(points, color, width = 1) {
+    path(points);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+
+  const floor = [[0, 0, 0], [157, 0, 0], [157, 113, 0], [0, 113, 0]];
+  const chairSeat = [[64, 45, 24], [90, 45, 24], [90, 70, 24], [64, 70, 24]];
+  const chairBack = [[64, 45, 44], [90, 45, 44], [90, 45, 52], [64, 45, 52]];
+
+  function draw() {
+    const minutes = Number(time.value);
+    const afternoon = (minutes - 720) / 360;
+    const clockText = `${Math.floor(minutes / 60) % 12 || 12}:${String(minutes % 60).padStart(2, '0')} PM`;
+    clock.value = clockText;
+    time.setAttribute('aria-valuetext', clockText);
+    const sunlight = ([x, y, z]) => [
+      x + (.25 + 1.85 * afternoon ** 1.7) * z,
+      y + (-.42 + .92 * afternoon) * z,
+      0
+    ];
+    const windowPane = (left, right, bottom, top) => [
+      [0, left, bottom], [0, right, bottom], [0, right, top], [0, left, top]
+    ];
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    fill(floor, '#806d62');
+    fill([[0, 0, 0], [157, 0, 0], [157, 0, 91], [0, 0, 91]], '#8f8279');
+    fill([[0, 0, 0], [0, 113, 0], [0, 113, 91], [0, 0, 91]], '#aaa091');
+    fill(windowPane(20, 77, 32, 81), '#554c46');
+    const panes = [
+      windowPane(23, 47, 35, 57), windowPane(50, 74, 35, 57),
+      windowPane(23, 47, 60, 78), windowPane(50, 74, 60, 78)
+    ];
+    const sky = ctx.createLinearGradient(0, 52, 0, 265);
+    sky.addColorStop(0, '#9ab6c4');
+    sky.addColorStop(1, '#f1cc9e');
+    panes.forEach(pane => fill(pane, sky));
+    line([[0, 17, 31], [0, 80, 31]], '#65554a', 5);
+
+    ctx.save();
+    path(floor);
+    ctx.closePath();
+    ctx.clip();
+    panes.forEach(pane => fill(pane.map(sunlight), `hsl(${44 - 17 * afternoon} 86% ${80 - 19 * afternoon}%)`));
+
+    for (let y = 0; y < 113; y += 9) {
+      line([[0, y, 0], [157, y, 0]], '#38282038');
+      for (let x = 21 + (y * 13 % 41); x < 157; x += 50) {
+        line([[x, y, 0], [x, Math.min(y + 9, 113), 0]], '#38282038');
+      }
+    }
+
+    // Draw the chair's projected silhouette only where direct light reaches the floor.
+    ctx.beginPath();
+    for (const pane of panes) {
+      pane.map(sunlight).map(screen).forEach(([x, y], index) => {
+        if (index === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+    }
+    ctx.clip();
+    const shadow = '#806d62';
+    fill(chairSeat.map(sunlight), shadow);
+    fill(chairBack.map(sunlight), shadow);
+    for (const [x, y] of chairSeat) {
+      line([[x, y, 0], [x, y, y === 45 ? 52 : 24]].map(sunlight), shadow, 4);
+    }
+    ctx.restore();
+
+    for (const [x, y] of chairSeat) {
+      line([[x, y, 0], [x, y, y === 45 ? 52 : 24]], '#423130', 5);
+    }
+    fill(chairBack, '#644436');
+    line([chairBack[3], chairBack[2]], '#ae7956', 2);
+    fill(chairSeat, '#926445');
+    line([chairSeat[2], chairSeat[3], chairSeat[0]], '#54392e', 3);
+  }
+
+  time.addEventListener('input', draw);
+  draw();
+</script>
+</body>
+</html>
