@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Across the Ceiling</title>
+<style>
+  :root {
+    color-scheme: dark;
+    background: #111419;
+    color: #dad2be;
+    font-family: Georgia, serif;
+  }
+  body { margin: 0; padding: clamp(1.5rem, 7vw, 5rem) 1rem; }
+  main { max-width: 48rem; margin: auto; }
+  h1 { font-weight: normal; font-size: clamp(2rem, 6vw, 4rem); margin: 0 0 .5em; }
+  .room {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: linear-gradient(155deg, #292e38, #1c2129 65%);
+    border: 1px solid #484951;
+  }
+  .glow {
+    position: absolute;
+    top: 8%;
+    left: 0;
+    width: 29%;
+    height: 36%;
+    opacity: 0;
+    background:
+      linear-gradient(90deg, transparent 47%, #33323c 48% 52%, transparent 53%),
+      linear-gradient(0deg, transparent 47%, #33323c 48% 52%, transparent 53%),
+      radial-gradient(ellipse at 65% 45%, #ffdf9f, #a37a52);
+    filter: blur(clamp(2px, .7vw, 8px));
+  }
+  .wall {
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(0 41%, 66% 59%, 100% 28%, 100% 100%, 0 100%);
+    background: linear-gradient(90deg, #191c23 66%, #13171e 66%);
+  }
+  .picture {
+    position: absolute;
+    left: 22%;
+    top: 59%;
+    width: 13%;
+    height: 20%;
+    border: 2px solid #32323a;
+    background: #15191f;
+    transform: skewY(10deg);
+  }
+  button {
+    margin-top: 1rem;
+    padding: .65rem 1rem;
+    background: #252831;
+    border: 1px solid #77736d;
+    color: inherit;
+    font: 1rem system-ui, sans-serif;
+    cursor: pointer;
+  }
+  button:focus-visible { outline: 2px solid #ffe1a8; outline-offset: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Across the Ceiling</h1>
+  <div class="room" role="img" aria-label="A dark room. The window casts a patch of light across the ceiling when a car passes.">
+    <div class="glow"></div>
+    <div class="wall"></div>
+    <div class="picture"></div>
+  </div>
+  <button type="button">Let a car pass</button>
+</main>
+<script>
+  const glow = document.querySelector('.glow');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const frames = [
+    { transform: 'translateX(-105%) skew(-31deg, 17deg)', opacity: 0 },
+    { transform: 'translateX(35%) skew(-31deg, 17deg)', opacity: 0.36 },
+    { transform: 'translateX(132%) skew(-19deg, 4deg)', opacity: 0.74 },
+    { transform: 'translateX(225%) skew(-4deg, -14deg)', opacity: 0.51 },
+    { transform: 'translateX(380%) skew(9deg, -23deg)', opacity: 0 }
+  ];
+
+  let passingCar;
+  document.querySelector('button').addEventListener('click', () => {
+    passingCar?.cancel();
+    passingCar = glow.animate(frames, {
+      duration: 3100,
+      easing: reducedMotion.matches ? 'steps(4, end)' : 'cubic-bezier(.3, .12, .65, .91)'
+    });
+  });
+</script>
+</body>
+</html>
