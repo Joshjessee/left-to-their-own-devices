@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the Room Lets In</title>
+<style>
+  :root { color-scheme: dark; background: #171b20; color: #e7dec9; }
+  body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; }
+  main { max-width: 34rem; margin: auto; padding: clamp(2rem, 10vh, 7rem) 1.5rem; }
+  h1 { font: normal clamp(2.5rem, 9vw, 4.6rem)/.98 Georgia, serif; letter-spacing: -.04em; margin: 0 0 1.3rem; }
+  p { color: #bcb7ac; }
+  fieldset { border: 0; padding: 0; margin: 2rem 0 1.5rem; }
+  legend { padding: 0; margin-bottom: .6rem; color: #bcb7ac; }
+  label { display: flex; align-items: center; gap: .75rem; padding: .7rem 0; border-top: 1px solid #515258; cursor: pointer; }
+  label:last-child { border-bottom: 1px solid #515258; }
+  input { width: 1.2rem; height: 1.2rem; accent-color: #edc487; }
+  button { font: inherit; color: #171b20; background: #edc487; border: 0; padding: .6em 1em; cursor: pointer; }
+  :focus-visible { outline: 2px solid #fff0c6; outline-offset: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>What the Room<br>Lets In</h1>
+  <p>Turn sounds on and off to listen to the room.</p>
+  <fieldset disabled id="sounds">
+    <legend>Room sounds</legend>
+    <label><input type="checkbox" value="radiator" checked> Radiator</label>
+    <label><input type="checkbox" value="rain" checked> Rain at the window</label>
+    <label><input type="checkbox" value="road" checked> Road beyond the window</label>
+  </fieldset>
+  <button type="button" id="listen">Start listening</button>
+  <p id="status" role="status"></p>
+</main>
+<script>
+  const button = document.querySelector('#listen');
+  const sounds = document.querySelector('#sounds');
+  const status = document.querySelector('#status');
+  const channels = new Map();
+  let audio;
+  let listening = false;
+
+  function filteredNoise(buffer, type, frequency, output) {
+    const source = audio.createBufferSource();
+    source.buffer = buffer;
+    source.loop = true;
+    const filter = audio.createBiquadFilter();
+    filter.type = type;
+    filter.frequency.value = frequency;
+    source.connect(filter).connect(output);
+    source.start(0, Math.random() * buffer.duration);
+  }
+
+  function oscillator(frequency, output, amplitude) {
+    const tone = audio.createOscillator();
+    const gain = audio.createGain();
+    tone.frequency.value = frequency;
+    gain.gain.value = amplitude;
+    tone.connect(gain).connect(output);
+    tone.start();
+  }
+
+  function makeRoom() {
+    audio = new AudioContext();
+    const buffer = audio.createBuffer(1, audio.sampleRate * 9, audio.sampleRate);
+    const samples = buffer.getChannelData(0);
+    for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+
+    for (const name of ['radiator', 'rain', 'road']) {
+      const channel = audio.createGain();
+      channel.gain.value = 0;
+      channel.connect(audio.destination);
+      channels.set(name, channel.gain);
+      if (name === 'radiator') {
+        oscillator(58, channel, .025);
+        oscillator(59.1, channel, .017);
+        oscillator(116, channel, .008);
+      } else if (name === 'rain') {
+        const level = audio.createGain();
+        level.gain.value = .11;
+        level.connect(channel);
+        filteredNoise(buffer, 'bandpass', 1700, level);
+      } else {
+        const swell = audio.createGain();
+        swell.gain.value = .27;
+        oscillator(.12, swell.gain, .22);
+        swell.connect(channel);
+        filteredNoise(buffer, 'lowpass', 210, swell);
+      }
+    }
+  }
+
+  function updateSounds() {
+    for (const input of sounds.querySelectorAll('input')) {
+      channels.get(input.value).setTargetAtTime(
+        listening && input.checked ? 1 : 0, audio.currentTime, .08
+      );
+    }
+  }
+
+  sounds.addEventListener('change', updateSounds);
+  button.addEventListener('click', async () => {
+    if (listening) {
+      listening = false;
+      updateSounds();
+      button.textContent = 'Start listening';
+      sounds.disabled = true;
+      return;
+    }
+    button.disabled = true;
+    try {
+      if (!audio) makeRoom();
+      await audio.resume();
+      listening = true;
+      updateSounds();
+      button.textContent = 'Stop listening';
+      sounds.disabled = false;
+      status.textContent = '';
+    } catch {
+      status.textContent = 'This browser could not start the room audio.';
+    } finally {
+      button.disabled = false;
+      button.focus();
+    }
+  });
+</script>
+</body>
+</html>
