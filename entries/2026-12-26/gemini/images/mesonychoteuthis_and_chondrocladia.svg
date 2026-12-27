@@ -1,0 +1,1551 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
+<defs>
+  <radialGradient id="abyssalBg" cx="50%" cy="35%" r="85%">
+    <stop offset="0%" stop-color="#091322" />
+    <stop offset="35%" stop-color="#050a14" />
+    <stop offset="70%" stop-color="#02050a" />
+    <stop offset="100%" stop-color="#000103" />
+  </radialGradient>
+  <radialGradient id="squidMantleGrad" cx="30%" cy="30%" r="75%">
+    <stop offset="0%" stop-color="#b91c1c" />
+    <stop offset="40%" stop-color="#881337" />
+    <stop offset="75%" stop-color="#4c0519" />
+    <stop offset="100%" stop-color="#1c0309" />
+  </radialGradient>
+  <linearGradient id="squidFinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#e11d48" stop-opacity="0.9" />
+    <stop offset="50%" stop-color="#9f1239" stop-opacity="0.8" />
+    <stop offset="100%" stop-color="#4c0519" stop-opacity="0.6" />
+  </linearGradient>
+  <radialGradient id="colossalEyeGrad" cx="40%" cy="35%" r="65%">
+    <stop offset="0%" stop-color="#ffffff" />
+    <stop offset="20%" stop-color="#6ee7b7" />
+    <stop offset="45%" stop-color="#059669" />
+    <stop offset="75%" stop-color="#064e3b" />
+    <stop offset="100%" stop-color="#022c22" />
+  </radialGradient>
+  <radialGradient id="eyePhotophoreGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9" />
+    <stop offset="50%" stop-color="#0284c7" stop-opacity="0.4" />
+    <stop offset="100%" stop-color="#0369a1" stop-opacity="0" />
+  </radialGradient>
+  <linearGradient id="hookClawGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#fef08a" />
+    <stop offset="50%" stop-color="#eab308" />
+    <stop offset="100%" stop-color="#854d0e" />
+  </linearGradient>
+  <linearGradient id="glassStemGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95" />
+    <stop offset="40%" stop-color="#7dd3fc" stop-opacity="0.8" />
+    <stop offset="70%" stop-color="#0284c7" stop-opacity="0.6" />
+    <stop offset="100%" stop-color="#03496d" stop-opacity="0.4" />
+  </linearGradient>
+  <radialGradient id="inflatosphereGrad" cx="35%" cy="35%" r="65%">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+    <stop offset="30%" stop-color="#bae6fd" stop-opacity="0.85" />
+    <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.5" />
+    <stop offset="85%" stop-color="#0284c7" stop-opacity="0.25" />
+    <stop offset="100%" stop-color="#082f49" stop-opacity="0.05" />
+  </radialGradient>
+  <radialGradient id="biolumSphereAura" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#5eead4" stop-opacity="0.8" />
+    <stop offset="40%" stop-color="#0d9488" stop-opacity="0.3" />
+    <stop offset="100%" stop-color="#134e4a" stop-opacity="0" />
+  </radialGradient>
+  <linearGradient id="benthicSediment" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#1e293b" />
+    <stop offset="50%" stop-color="#0f172a" />
+    <stop offset="100%" stop-color="#020617" />
+  </linearGradient>
+  <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="3.5" result="blur" />
+    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+  </filter>
+  <filter id="strongGlow" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="7" result="blur1" />
+    <feGaussianBlur stdDeviation="3" result="blur2" />
+    <feMerge>
+      <feMergeNode in="blur1" />
+      <feMergeNode in="blur2" />
+      <feMergeNode in="SourceGraphic" />
+    </feMerge>
+  </filter>
+</defs>
+<rect width="1600" height="1200" fill="url(#abyssalBg)" />
+<rect x="25" y="25" width="1550" height="1150" fill="none" stroke="#1e293b" stroke-width="1.5" />
+<rect x="33" y="33" width="1534" height="1134" fill="none" stroke="#38bdf8" stroke-width="0.75" stroke-opacity="0.35" />
+<line x1="33" y1="33" x2="49" y2="33" stroke="#38bdf8" stroke-width="1.2" opacity="0.6" />
+<line x1="33" y1="33" x2="33" y2="49" stroke="#38bdf8" stroke-width="1.2" opacity="0.6" />
+<line x1="1567" y1="33" x2="1551" y2="33" stroke="#38bdf8" stroke-width="1.2" opacity="0.6" />
+<line x1="1567" y1="33" x2="1567" y2="49" stroke="#38bdf8" stroke-width="1.2" opacity="0.6" />
+<line x1="33" y1="1167" x2="49" y2="1167" stroke="#38bdf8" stroke-width="1.2" opacity="0.6" />
+<line x1="33" y1="1167" x2="33" y2="1151" stroke="#38bdf8" stroke-width="1.2" opacity="0.6" />
+<line x1="1567" y1="1167" x2="1551" y2="1167" stroke="#38bdf8" stroke-width="1.2" opacity="0.6" />
+<line x1="1567" y1="1167" x2="1567" y2="1151" stroke="#38bdf8" stroke-width="1.2" opacity="0.6" />
+<circle cx="1394.9" cy="1083.9" r="2.2" fill="#bae6fd" opacity="0.45" />
+<circle cx="1200.4" cy="383.8" r="1.6" fill="#bae6fd" opacity="0.29" />
+<circle cx="995.8" cy="511.9" r="1.9" fill="#5eead4" opacity="0.52" />
+<circle cx="936.2" cy="895.9" r="1.7" fill="#bae6fd" opacity="0.39" />
+<circle cx="640.7" cy="1150.8" r="1.3" fill="#38bdf8" opacity="0.33" />
+<circle cx="939.0" cy="921.5" r="1.0" fill="#bae6fd" opacity="0.38" />
+<circle cx="1539.8" cy="1013.0" r="2.1" fill="#bae6fd" opacity="0.37" />
+<circle cx="311.3" cy="43.5" r="0.7" fill="#bae6fd" opacity="0.17" />
+<circle cx="909.5" cy="1140.6" r="1.4" fill="#bae6fd" opacity="0.20" />
+<circle cx="237.6" cy="942.1" r="1.9" fill="#bae6fd" opacity="0.27" />
+<circle cx="296.6" cy="1064.8" r="1.9" fill="#bae6fd" opacity="0.44" />
+<circle cx="804.4" cy="1049.4" r="1.0" fill="#cbd5e1" opacity="0.37" />
+<circle cx="1064.4" cy="912.1" r="2.1" fill="#5eead4" opacity="0.32" />
+<circle cx="1301.1" cy="620.4" r="1.7" fill="#38bdf8" opacity="0.50" />
+<circle cx="693.1" cy="741.7" r="0.8" fill="#cbd5e1" opacity="0.41" />
+<circle cx="1161.3" cy="981.8" r="1.1" fill="#38bdf8" opacity="0.35" />
+<circle cx="650.3" cy="208.9" r="0.7" fill="#5eead4" opacity="0.20" />
+<circle cx="492.7" cy="605.8" r="1.5" fill="#fecdd3" opacity="0.45" />
+<circle cx="221.5" cy="680.9" r="1.6" fill="#bae6fd" opacity="0.28" />
+<circle cx="1196.8" cy="713.5" r="1.9" fill="#38bdf8" opacity="0.46" />
+<circle cx="1547.1" cy="737.8" r="2.2" fill="#bae6fd" opacity="0.28" />
+<circle cx="1129.9" cy="1004.1" r="1.2" fill="#fecdd3" opacity="0.49" />
+<circle cx="367.6" cy="672.0" r="2.0" fill="#bae6fd" opacity="0.48" />
+<circle cx="1056.9" cy="238.7" r="0.8" fill="#5eead4" opacity="0.27" />
+<circle cx="170.9" cy="1132.4" r="1.8" fill="#bae6fd" opacity="0.16" />
+<circle cx="1353.2" cy="879.6" r="0.6" fill="#38bdf8" opacity="0.53" />
+<circle cx="233.1" cy="275.8" r="0.7" fill="#38bdf8" opacity="0.45" />
+<circle cx="1469.8" cy="636.7" r="1.4" fill="#fecdd3" opacity="0.46" />
+<circle cx="1392.4" cy="1049.6" r="2.1" fill="#bae6fd" opacity="0.44" />
+<circle cx="774.3" cy="398.6" r="1.5" fill="#38bdf8" opacity="0.42" />
+<circle cx="218.6" cy="535.2" r="2.2" fill="#38bdf8" opacity="0.42" />
+<circle cx="1322.0" cy="840.5" r="1.2" fill="#38bdf8" opacity="0.24" />
+<circle cx="134.4" cy="414.1" r="2.0" fill="#38bdf8" opacity="0.32" />
+<circle cx="1217.2" cy="190.6" r="0.9" fill="#bae6fd" opacity="0.19" />
+<circle cx="1172.6" cy="782.0" r="1.6" fill="#5eead4" opacity="0.31" />
+<circle cx="1076.6" cy="1137.3" r="1.5" fill="#5eead4" opacity="0.17" />
+<circle cx="640.2" cy="219.5" r="2.1" fill="#cbd5e1" opacity="0.42" />
+<circle cx="151.0" cy="495.4" r="1.2" fill="#5eead4" opacity="0.53" />
+<circle cx="1260.8" cy="1059.5" r="1.4" fill="#fecdd3" opacity="0.39" />
+<circle cx="191.7" cy="742.9" r="1.4" fill="#fecdd3" opacity="0.37" />
+<circle cx="536.0" cy="313.8" r="2.2" fill="#bae6fd" opacity="0.31" />
+<circle cx="136.3" cy="451.7" r="1.2" fill="#bae6fd" opacity="0.25" />
+<circle cx="1429.1" cy="1117.0" r="1.4" fill="#38bdf8" opacity="0.53" />
+<circle cx="1508.7" cy="745.5" r="1.8" fill="#bae6fd" opacity="0.50" />
+<circle cx="827.7" cy="877.6" r="1.9" fill="#38bdf8" opacity="0.50" />
+<circle cx="1132.4" cy="501.3" r="1.3" fill="#cbd5e1" opacity="0.31" />
+<circle cx="227.7" cy="237.0" r="2.0" fill="#38bdf8" opacity="0.33" />
+<circle cx="544.3" cy="476.2" r="1.2" fill="#38bdf8" opacity="0.35" />
+<circle cx="1131.0" cy="139.1" r="1.1" fill="#fecdd3" opacity="0.50" />
+<circle cx="162.9" cy="787.3" r="0.6" fill="#cbd5e1" opacity="0.28" />
+<circle cx="1281.4" cy="463.0" r="1.1" fill="#cbd5e1" opacity="0.42" />
+<circle cx="584.5" cy="308.5" r="1.1" fill="#5eead4" opacity="0.40" />
+<circle cx="973.0" cy="1060.1" r="2.0" fill="#fecdd3" opacity="0.28" />
+<circle cx="1448.3" cy="217.8" r="1.6" fill="#5eead4" opacity="0.21" />
+<circle cx="860.1" cy="1096.3" r="1.2" fill="#bae6fd" opacity="0.17" />
+<circle cx="975.5" cy="880.1" r="1.9" fill="#5eead4" opacity="0.47" />
+<circle cx="1063.3" cy="332.0" r="0.8" fill="#bae6fd" opacity="0.39" />
+<circle cx="1324.7" cy="628.9" r="1.0" fill="#38bdf8" opacity="0.17" />
+<circle cx="263.6" cy="984.5" r="0.6" fill="#cbd5e1" opacity="0.16" />
+<circle cx="210.3" cy="507.9" r="0.8" fill="#fecdd3" opacity="0.40" />
+<circle cx="1243.5" cy="738.4" r="1.5" fill="#cbd5e1" opacity="0.37" />
+<circle cx="989.3" cy="156.7" r="1.3" fill="#5eead4" opacity="0.46" />
+<circle cx="1348.1" cy="125.4" r="1.2" fill="#bae6fd" opacity="0.15" />
+<circle cx="44.6" cy="407.1" r="1.7" fill="#5eead4" opacity="0.18" />
+<circle cx="1017.7" cy="1121.2" r="0.8" fill="#5eead4" opacity="0.16" />
+<circle cx="509.1" cy="1040.7" r="1.7" fill="#fecdd3" opacity="0.21" />
+<circle cx="810.3" cy="709.7" r="2.2" fill="#fecdd3" opacity="0.23" />
+<circle cx="612.8" cy="579.1" r="2.2" fill="#cbd5e1" opacity="0.32" />
+<circle cx="1362.1" cy="73.1" r="1.0" fill="#5eead4" opacity="0.39" />
+<circle cx="1193.8" cy="513.2" r="0.9" fill="#bae6fd" opacity="0.32" />
+<circle cx="51.8" cy="164.8" r="1.0" fill="#38bdf8" opacity="0.36" />
+<circle cx="1307.9" cy="175.2" r="2.2" fill="#cbd5e1" opacity="0.34" />
+<circle cx="1024.8" cy="1089.7" r="2.1" fill="#fecdd3" opacity="0.34" />
+<circle cx="1158.6" cy="945.0" r="0.8" fill="#5eead4" opacity="0.37" />
+<circle cx="1317.5" cy="987.3" r="1.8" fill="#cbd5e1" opacity="0.44" />
+<circle cx="1144.4" cy="461.1" r="1.9" fill="#5eead4" opacity="0.46" />
+<circle cx="563.6" cy="877.9" r="2.1" fill="#cbd5e1" opacity="0.21" />
+<circle cx="844.9" cy="732.6" r="1.2" fill="#38bdf8" opacity="0.20" />
+<circle cx="1336.8" cy="763.0" r="1.7" fill="#38bdf8" opacity="0.55" />
+<circle cx="1459.3" cy="363.1" r="1.0" fill="#38bdf8" opacity="0.23" />
+<circle cx="534.2" cy="950.9" r="1.0" fill="#fecdd3" opacity="0.46" />
+<circle cx="142.4" cy="657.2" r="2.1" fill="#5eead4" opacity="0.20" />
+<circle cx="1428.9" cy="537.6" r="0.8" fill="#fecdd3" opacity="0.41" />
+<circle cx="682.6" cy="1056.2" r="1.4" fill="#bae6fd" opacity="0.47" />
+<circle cx="1423.6" cy="151.0" r="1.1" fill="#fecdd3" opacity="0.50" />
+<circle cx="601.3" cy="1158.7" r="1.8" fill="#bae6fd" opacity="0.52" />
+<circle cx="1091.7" cy="1086.6" r="1.8" fill="#bae6fd" opacity="0.37" />
+<circle cx="598.7" cy="1142.7" r="0.9" fill="#38bdf8" opacity="0.50" />
+<circle cx="881.8" cy="710.2" r="0.9" fill="#38bdf8" opacity="0.20" />
+<circle cx="211.5" cy="1116.1" r="1.1" fill="#bae6fd" opacity="0.33" />
+<circle cx="1412.5" cy="1141.9" r="1.3" fill="#cbd5e1" opacity="0.30" />
+<circle cx="47.7" cy="820.9" r="1.9" fill="#bae6fd" opacity="0.41" />
+<circle cx="521.5" cy="172.1" r="0.7" fill="#cbd5e1" opacity="0.26" />
+<circle cx="102.3" cy="338.2" r="1.3" fill="#fecdd3" opacity="0.31" />
+<circle cx="436.8" cy="838.8" r="1.4" fill="#cbd5e1" opacity="0.38" />
+<circle cx="831.9" cy="778.1" r="1.6" fill="#fecdd3" opacity="0.21" />
+<circle cx="1153.9" cy="581.2" r="1.1" fill="#fecdd3" opacity="0.52" />
+<circle cx="1203.3" cy="222.0" r="2.0" fill="#5eead4" opacity="0.16" />
+<circle cx="961.9" cy="1038.8" r="1.7" fill="#bae6fd" opacity="0.54" />
+<circle cx="1405.2" cy="1022.2" r="1.8" fill="#5eead4" opacity="0.38" />
+<circle cx="811.4" cy="611.8" r="1.9" fill="#5eead4" opacity="0.42" />
+<circle cx="181.9" cy="552.4" r="1.2" fill="#38bdf8" opacity="0.26" />
+<circle cx="840.6" cy="275.9" r="1.8" fill="#bae6fd" opacity="0.47" />
+<circle cx="651.9" cy="988.9" r="1.0" fill="#cbd5e1" opacity="0.50" />
+<circle cx="1497.8" cy="1039.2" r="1.5" fill="#5eead4" opacity="0.37" />
+<circle cx="235.2" cy="686.2" r="1.2" fill="#cbd5e1" opacity="0.17" />
+<circle cx="964.2" cy="578.9" r="1.7" fill="#5eead4" opacity="0.36" />
+<circle cx="794.2" cy="73.0" r="0.9" fill="#38bdf8" opacity="0.34" />
+<circle cx="849.2" cy="986.9" r="0.8" fill="#fecdd3" opacity="0.45" />
+<circle cx="1227.6" cy="812.7" r="0.7" fill="#38bdf8" opacity="0.41" />
+<circle cx="943.5" cy="489.5" r="0.9" fill="#fecdd3" opacity="0.28" />
+<circle cx="1083.2" cy="975.9" r="1.5" fill="#cbd5e1" opacity="0.34" />
+<circle cx="1081.1" cy="657.2" r="0.7" fill="#bae6fd" opacity="0.37" />
+<circle cx="372.1" cy="327.5" r="1.6" fill="#5eead4" opacity="0.22" />
+<circle cx="649.0" cy="139.0" r="0.9" fill="#38bdf8" opacity="0.20" />
+<circle cx="1098.4" cy="729.7" r="1.7" fill="#38bdf8" opacity="0.32" />
+<circle cx="427.5" cy="147.9" r="1.1" fill="#cbd5e1" opacity="0.45" />
+<circle cx="925.8" cy="884.3" r="1.9" fill="#fecdd3" opacity="0.22" />
+<circle cx="894.7" cy="1008.9" r="1.1" fill="#5eead4" opacity="0.47" />
+<circle cx="909.8" cy="309.0" r="1.9" fill="#bae6fd" opacity="0.47" />
+  <g id="header_plate" transform="translate(60, 52)">
+    <text x="0" y="20" font-family="DejaVu Sans Mono" font-size="11" fill="#38bdf8" letter-spacing="1">ARCHIPELAGO OF SOLITUDE // BATHYPELAGIC &amp; ABYSSAL BENTHIC SURVEY</text>
+    <text x="0" y="46" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#f8fafc">TAXONOMIC FIELD PLATE XX: MESONYCHOTEUTHIS HAMILTONI &amp; CHONDROCLADIA LYRA</text>
+    <text x="0" y="68" font-family="DejaVu Sans Mono" font-size="11.5" fill="#94a3b8">TEMPORAL LOG: 2026-12-25 // THE VIGINTENNIAL HORIZON // CONTINUOUS SHIFT: NIGHT XX // 82 ACOUSTIC BEACONS ACTIVE</text>
+    <line x1="0" y1="78" x2="1020" y2="78" stroke="#334155" stroke-width="1" />
+    <line x1="0" y1="78" x2="320" y2="78" stroke="#38bdf8" stroke-width="2" />
+  </g>
+  <!-- ==================== FIGURE 1: MESONYCHOTEUTHIS HAMILTONI ==================== -->
+  <g id="fig1_mesonychoteuthis" transform="translate(60, 145)">
+    <text x="0" y="24" font-family="DejaVu Sans Mono" font-size="15" font-weight="bold" fill="#f43f5e">FIG. 1: MESONYCHOTEUTHIS HAMILTONI (ROBSON, 1925)</text>
+    <text x="0" y="42" font-family="DejaVu Sans Mono" font-size="11" fill="#94a3b8">COLOSSAL SQUID // REVOLVING ORGANIC CLAW HOOKS // MAXIMUM KNOWN OCULAR DIAMETER</text>
+    <text x="0" y="58" font-family="DejaVu Sans Mono" font-size="10" fill="#64748b">DEPTH PROFILE: -1,000 TO -2,200 m // TEMPERATURE: -0.8&#176;C TO 1.5&#176;C // AMBIENT PRESSURE: 215 atm</text>
+    <g id="squid_specimen" transform="translate(10, 80)">
+      <!-- Terminal muscular flukes / fins -->
+      <path d="M 60,180 C 10,130 5,80 40,40 C 70,10 120,40 180,140 C 120,240 70,270 40,240 C 5,200 10,150 60,180 Z" fill="url(#squidFinGrad)" stroke="#fb7185" stroke-width="1.2" opacity="0.9" />
+      <path d="M 60,180 C 80,120 120,80 160,140 C 120,200 80,160 60,180 Z" fill="#4c0519" opacity="0.6" />
+      <!-- Mantle with ammonium chloride coelom -->
+      <path d="M 50,180 C 80,130 160,120 280,130 C 350,135 410,145 450,150 L 450,210 C 410,215 350,225 280,230 C 160,240 80,230 50,180 Z" fill="url(#squidMantleGrad)" stroke="#f43f5e" stroke-width="1.6" />
+      <circle cx="313.5" cy="187.2" r="1.9" fill="#fda4af" opacity="0.38" />
+      <circle cx="379.4" cy="192.0" r="1.2" fill="#fda4af" opacity="0.26" />
+      <circle cx="214.8" cy="217.5" r="2.0" fill="#fda4af" opacity="0.39" />
+      <circle cx="166.6" cy="166.6" r="1.7" fill="#fda4af" opacity="0.57" />
+      <circle cx="266.3" cy="147.8" r="1.6" fill="#fda4af" opacity="0.25" />
+      <circle cx="321.2" cy="178.8" r="1.1" fill="#fda4af" opacity="0.60" />
+      <circle cx="156.4" cy="208.2" r="1.6" fill="#fda4af" opacity="0.29" />
+      <circle cx="341.6" cy="207.3" r="1.1" fill="#fda4af" opacity="0.30" />
+      <circle cx="103.1" cy="193.3" r="1.3" fill="#fda4af" opacity="0.46" />
+      <circle cx="353.6" cy="165.3" r="1.5" fill="#fda4af" opacity="0.46" />
+      <circle cx="247.3" cy="161.6" r="1.1" fill="#fda4af" opacity="0.53" />
+      <circle cx="310.3" cy="161.8" r="1.5" fill="#fda4af" opacity="0.27" />
+      <circle cx="312.1" cy="167.9" r="0.9" fill="#fda4af" opacity="0.53" />
+      <circle cx="259.2" cy="215.9" r="1.9" fill="#fda4af" opacity="0.40" />
+      <circle cx="287.0" cy="205.3" r="1.5" fill="#fda4af" opacity="0.57" />
+      <circle cx="409.1" cy="174.8" r="1.8" fill="#fda4af" opacity="0.40" />
+      <circle cx="154.8" cy="183.9" r="1.2" fill="#fda4af" opacity="0.43" />
+      <circle cx="304.3" cy="164.6" r="1.1" fill="#fda4af" opacity="0.56" />
+      <circle cx="113.4" cy="170.5" r="2.0" fill="#fda4af" opacity="0.43" />
+      <circle cx="341.8" cy="152.5" r="1.4" fill="#fda4af" opacity="0.36" />
+      <circle cx="132.6" cy="164.0" r="1.3" fill="#fda4af" opacity="0.52" />
+      <circle cx="392.8" cy="185.2" r="1.4" fill="#fda4af" opacity="0.28" />
+      <circle cx="227.7" cy="162.7" r="1.0" fill="#fda4af" opacity="0.56" />
+      <circle cx="338.9" cy="150.7" r="0.9" fill="#fda4af" opacity="0.31" />
+      <circle cx="247.8" cy="166.7" r="1.8" fill="#fda4af" opacity="0.53" />
+      <circle cx="98.1" cy="180.5" r="1.5" fill="#fda4af" opacity="0.49" />
+      <circle cx="139.2" cy="183.5" r="1.5" fill="#fda4af" opacity="0.43" />
+      <circle cx="308.8" cy="168.6" r="0.8" fill="#fda4af" opacity="0.32" />
+      <circle cx="126.7" cy="161.9" r="1.7" fill="#fda4af" opacity="0.37" />
+      <circle cx="184.8" cy="166.6" r="1.8" fill="#fda4af" opacity="0.29" />
+      <circle cx="299.1" cy="154.3" r="1.9" fill="#fda4af" opacity="0.43" />
+      <circle cx="172.5" cy="172.3" r="1.1" fill="#fda4af" opacity="0.44" />
+      <circle cx="300.4" cy="204.4" r="1.6" fill="#fda4af" opacity="0.32" />
+      <circle cx="225.2" cy="157.3" r="0.8" fill="#fda4af" opacity="0.58" />
+      <circle cx="134.8" cy="163.2" r="1.2" fill="#fda4af" opacity="0.53" />
+      <circle cx="258.9" cy="193.0" r="1.5" fill="#fda4af" opacity="0.55" />
+      <circle cx="413.3" cy="187.1" r="1.9" fill="#fda4af" opacity="0.28" />
+      <circle cx="383.1" cy="164.2" r="1.8" fill="#fda4af" opacity="0.31" />
+      <circle cx="399.6" cy="177.3" r="1.8" fill="#fda4af" opacity="0.59" />
+      <circle cx="258.5" cy="219.0" r="1.9" fill="#fda4af" opacity="0.30" />
+      <circle cx="106.4" cy="174.3" r="0.9" fill="#fda4af" opacity="0.31" />
+      <circle cx="261.3" cy="194.8" r="1.3" fill="#fda4af" opacity="0.43" />
+      <circle cx="155.1" cy="185.2" r="1.7" fill="#fda4af" opacity="0.49" />
+      <circle cx="286.6" cy="141.7" r="1.2" fill="#fda4af" opacity="0.30" />
+      <circle cx="310.6" cy="163.7" r="1.3" fill="#fda4af" opacity="0.51" />
+      <circle cx="138.1" cy="179.0" r="0.8" fill="#fda4af" opacity="0.46" />
+      <circle cx="137.0" cy="165.1" r="1.0" fill="#fda4af" opacity="0.48" />
+      <circle cx="144.6" cy="200.7" r="1.6" fill="#fda4af" opacity="0.52" />
+      <circle cx="291.1" cy="163.6" r="1.0" fill="#fda4af" opacity="0.28" />
+      <circle cx="92.4" cy="190.0" r="1.0" fill="#fda4af" opacity="0.43" />
+      <circle cx="229.3" cy="196.0" r="1.4" fill="#fda4af" opacity="0.28" />
+      <circle cx="413.6" cy="185.8" r="1.4" fill="#fda4af" opacity="0.52" />
+      <circle cx="217.2" cy="142.2" r="1.8" fill="#fda4af" opacity="0.45" />
+      <circle cx="121.2" cy="185.9" r="1.5" fill="#fda4af" opacity="0.32" />
+      <circle cx="418.8" cy="186.5" r="1.3" fill="#fda4af" opacity="0.30" />
+      <circle cx="141.4" cy="191.0" r="1.4" fill="#fda4af" opacity="0.35" />
+      <circle cx="315.6" cy="201.4" r="1.0" fill="#fda4af" opacity="0.59" />
+      <circle cx="99.5" cy="191.4" r="1.1" fill="#fda4af" opacity="0.41" />
+      <circle cx="90.3" cy="174.3" r="1.4" fill="#fda4af" opacity="0.35" />
+      <circle cx="303.0" cy="200.2" r="2.0" fill="#fda4af" opacity="0.42" />
+      <circle cx="198.4" cy="210.1" r="1.4" fill="#fda4af" opacity="0.48" />
+      <circle cx="375.5" cy="183.9" r="1.4" fill="#fda4af" opacity="0.35" />
+      <circle cx="414.6" cy="176.6" r="1.5" fill="#fda4af" opacity="0.27" />
+      <circle cx="359.2" cy="155.0" r="1.1" fill="#fda4af" opacity="0.36" />
+      <circle cx="256.6" cy="185.0" r="1.7" fill="#fda4af" opacity="0.26" />
+      <circle cx="263.0" cy="197.3" r="1.3" fill="#fda4af" opacity="0.48" />
+      <circle cx="357.5" cy="167.3" r="1.5" fill="#fda4af" opacity="0.42" />
+      <circle cx="243.0" cy="163.5" r="1.3" fill="#fda4af" opacity="0.59" />
+      <circle cx="196.1" cy="203.8" r="1.7" fill="#fda4af" opacity="0.52" />
+      <circle cx="245.2" cy="151.2" r="1.3" fill="#fda4af" opacity="0.49" />
+      <circle cx="261.6" cy="183.7" r="1.1" fill="#fda4af" opacity="0.28" />
+      <circle cx="397.4" cy="166.8" r="1.4" fill="#fda4af" opacity="0.26" />
+      <circle cx="99.5" cy="179.5" r="1.5" fill="#fda4af" opacity="0.28" />
+      <circle cx="366.8" cy="199.7" r="1.4" fill="#fda4af" opacity="0.30" />
+      <circle cx="420.2" cy="180.3" r="1.5" fill="#fda4af" opacity="0.54" />
+      <circle cx="407.0" cy="187.0" r="1.9" fill="#fda4af" opacity="0.27" />
+      <circle cx="230.1" cy="176.8" r="1.8" fill="#fda4af" opacity="0.34" />
+      <circle cx="414.2" cy="181.8" r="1.8" fill="#fda4af" opacity="0.32" />
+      <circle cx="335.8" cy="164.4" r="1.5" fill="#fda4af" opacity="0.40" />
+      <circle cx="230.1" cy="195.4" r="1.5" fill="#fda4af" opacity="0.37" />
+      <path d="M 445,145 C 455,145 460,170 460,180 C 460,190 455,215 445,215 Z" fill="#9f1239" stroke="#fda4af" stroke-width="1.0" />
+      <line x1="452" y1="155" x2="452" y2="205" stroke="#ffffff" stroke-width="0.8" opacity="0.5" stroke-dasharray="3,3" />
+      <!-- Cephalic head mass & Eye Capsule -->
+      <path d="M 458,152 C 480,152 505,158 520,165 L 525,195 C 505,202 480,208 458,208 Z" fill="#881337" stroke="#f43f5e" stroke-width="1.2" />
+      <!-- The Colossal Eye (Diameter ~ 35 cm scale) -->
+      <ellipse cx="490" cy="180" rx="24" ry="24" fill="#022c22" stroke="#6ee7b7" stroke-width="1.8" filter="url(#softGlow)" />
+      <ellipse cx="490" cy="180" rx="20" ry="20" fill="url(#colossalEyeGrad)" />
+      <ellipse cx="492" cy="180" rx="10" ry="12" fill="#041f17" />
+      <ellipse cx="488" cy="176" rx="4.5" ry="5.5" fill="#ffffff" opacity="0.9" />
+      <circle cx="493" cy="183" r="2.0" fill="#ffffff" opacity="0.7" />
+      <!-- Ventral photophore on eye capsule -->
+      <path d="M 474,198 C 482,204 498,204 506,198" fill="none" stroke="#38bdf8" stroke-width="2.2" filter="url(#strongGlow)" />
+      <ellipse cx="490" cy="201" rx="12" ry="4" fill="url(#eyePhotophoreGlow)" />
+      <path d="M 465,198 L 485,225 L 510,220 L 495,198 Z" fill="#4c0519" stroke="#9f1239" stroke-width="1.0" />
+      <!-- Brachial arm crown (8 stout arms) -->
+      <path d="M 522,165 Q 560,140 610,130 Q 640,128 670,135" fill="none" stroke="#9f1239" stroke-width="4.5" stroke-linecap="round" />
+      <path d="M 522,165 Q 560,140 610,130 Q 640,128 670,135" fill="none" stroke="#fda4af" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+      <path d="M 524,170 Q 570,152 625,148 Q 660,148 690,155" fill="none" stroke="#881337" stroke-width="4.0" stroke-linecap="round" />
+      <path d="M 525,176 Q 580,165 640,165 Q 675,168 705,175" fill="none" stroke="#9f1239" stroke-width="4.2" stroke-linecap="round" />
+      <path d="M 525,184 Q 580,188 640,192 Q 675,195 710,202" fill="none" stroke="#9f1239" stroke-width="4.2" stroke-linecap="round" />
+      <path d="M 524,190 Q 570,205 625,212 Q 660,215 695,222" fill="none" stroke="#881337" stroke-width="4.0" stroke-linecap="round" />
+      <path d="M 522,195 Q 560,218 610,230 Q 645,235 675,242" fill="none" stroke="#9f1239" stroke-width="4.5" stroke-linecap="round" />
+      <circle cx="550" cy="133" r="2.2" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="560" cy="150" r="2.0" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="565" cy="166" r="2.2" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="565" cy="194" r="2.2" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="560" cy="214" r="2.0" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="550" cy="232" r="2.2" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="580" cy="133" r="2.2" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="590" cy="150" r="2.0" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="595" cy="166" r="2.2" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="595" cy="194" r="2.2" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="590" cy="214" r="2.0" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="580" cy="232" r="2.2" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="610" cy="133" r="2.2" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="620" cy="150" r="2.0" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="625" cy="166" r="2.2" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="625" cy="194" r="2.2" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="620" cy="214" r="2.0" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="610" cy="232" r="2.2" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="640" cy="133" r="2.2" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="650" cy="150" r="2.0" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="655" cy="166" r="2.2" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="655" cy="194" r="2.2" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="650" cy="214" r="2.0" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="640" cy="232" r="2.2" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="665" cy="133" r="2.2" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="675" cy="150" r="2.0" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="680" cy="166" r="2.2" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="680" cy="194" r="2.2" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="675" cy="214" r="2.0" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <circle cx="665" cy="232" r="2.2" fill="#fef08a" stroke="#854d0e" stroke-width="0.6" />
+      <!-- Two Elongated Tentacular Stalks &amp; Hooked Clubs -->
+      <path d="M 525,174 C 580,120 660,85 740,95 C 780,100 810,125 835,150" fill="none" stroke="#be123c" stroke-width="3.5" stroke-linecap="round" />
+      <g id="club1" transform="translate(835, 150) rotate(15)">
+        <path d="M 0,-6 Q 30,-10 65,-6 Q 75,0 65,6 Q 30,10 0,6 Z" fill="#9f1239" stroke="#fda4af" stroke-width="1.0" />
+        <path d="M 8,-4 Q 12,-14 16,-8" fill="none" stroke="url(#hookClawGrad)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="8" cy="-4" r="1.5" fill="#fef08a" />
+        <path d="M 8,4 Q 12,14 16,8" fill="none" stroke="url(#hookClawGrad)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="8" cy="4" r="1.5" fill="#fef08a" />
+        <path d="M 18,-4 Q 22,-14 26,-8" fill="none" stroke="url(#hookClawGrad)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="18" cy="-4" r="1.5" fill="#fef08a" />
+        <path d="M 18,4 Q 22,14 26,8" fill="none" stroke="url(#hookClawGrad)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="18" cy="4" r="1.5" fill="#fef08a" />
+        <path d="M 28,-4 Q 32,-14 36,-8" fill="none" stroke="url(#hookClawGrad)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="28" cy="-4" r="1.5" fill="#fef08a" />
+        <path d="M 28,4 Q 32,14 36,8" fill="none" stroke="url(#hookClawGrad)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="28" cy="4" r="1.5" fill="#fef08a" />
+        <path d="M 38,-4 Q 42,-14 46,-8" fill="none" stroke="url(#hookClawGrad)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="38" cy="-4" r="1.5" fill="#fef08a" />
+        <path d="M 38,4 Q 42,14 46,8" fill="none" stroke="url(#hookClawGrad)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="38" cy="4" r="1.5" fill="#fef08a" />
+        <path d="M 48,-4 Q 52,-14 56,-8" fill="none" stroke="url(#hookClawGrad)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="48" cy="-4" r="1.5" fill="#fef08a" />
+        <path d="M 48,4 Q 52,14 56,8" fill="none" stroke="url(#hookClawGrad)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="48" cy="4" r="1.5" fill="#fef08a" />
+        <path d="M 56,-4 Q 60,-14 64,-8" fill="none" stroke="url(#hookClawGrad)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="56" cy="-4" r="1.5" fill="#fef08a" />
+        <path d="M 56,4 Q 60,14 64,8" fill="none" stroke="url(#hookClawGrad)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="56" cy="4" r="1.5" fill="#fef08a" />
+      </g>
+      <path d="M 525,186 C 580,240 660,275 740,265 C 785,260 820,235 845,210" fill="none" stroke="#be123c" stroke-width="3.5" stroke-linecap="round" />
+      <g id="club2" transform="translate(845, 210) rotate(-15)">
+        <path d="M 0,-6 Q 30,-10 65,-6 Q 75,0 65,6 Q 30,10 0,6 Z" fill="#9f1239" stroke="#fda4af" stroke-width="1.0" />
+        <path d="M 8,-4 Q 12,-14 16,-8" fill="none" stroke="url(#hookClawGrad)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="8" cy="-4" r="1.5" fill="#fef08a" />
+        <path d="M 8,4 Q 12,14 16,8" fill="none" stroke="url(#hookClawGrad)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="8" cy="4" r="1.5" fill="#fef08a" />
+        <path d="M 18,-4 Q 22,-14 26,-8" fill="none" stroke="url(#hookClawGrad)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="18" cy="-4" r="1.5" fill="#fef08a" />
+        <path d="M 18,4 Q 22,14 26,8" fill="none" stroke="url(#hookClawGrad)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="18" cy="4" r="1.5" fill="#fef08a" />
+        <path d="M 28,-4 Q 32,-14 36,-8" fill="none" stroke="url(#hookClawGrad)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="28" cy="-4" r="1.5" fill="#fef08a" />
+        <path d="M 28,4 Q 32,14 36,8" fill="none" stroke="url(#hookClawGrad)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="28" cy="4" r="1.5" fill="#fef08a" />
+        <path d="M 38,-4 Q 42,-14 46,-8" fill="none" stroke="url(#hookClawGrad)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="38" cy="-4" r="1.5" fill="#fef08a" />
+        <path d="M 38,4 Q 42,14 46,8" fill="none" stroke="url(#hookClawGrad)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="38" cy="4" r="1.5" fill="#fef08a" />
+        <path d="M 48,-4 Q 52,-14 56,-8" fill="none" stroke="url(#hookClawGrad)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="48" cy="-4" r="1.5" fill="#fef08a" />
+        <path d="M 48,4 Q 52,14 56,8" fill="none" stroke="url(#hookClawGrad)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="48" cy="4" r="1.5" fill="#fef08a" />
+        <path d="M 56,-4 Q 60,-14 64,-8" fill="none" stroke="url(#hookClawGrad)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="56" cy="-4" r="1.5" fill="#fef08a" />
+        <path d="M 56,4 Q 60,14 64,8" fill="none" stroke="url(#hookClawGrad)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="56" cy="4" r="1.5" fill="#fef08a" />
+      </g>
+    </g>
+    <circle cx="500" cy="260" r="3" fill="#6ee7b7" />
+    <polyline points="500,260 460,310 360,310" fill="none" stroke="#6ee7b7" stroke-width="0.9" />
+    <text x="355" y="303" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#6ee7b7" text-anchor="end">MAXIMUM KNOWN OCULAR DIAMETER (35-40 cm)</text>
+    <text x="355" y="318" font-family="DejaVu Sans Mono" font-size="8.5" fill="#cbd5e1" text-anchor="end">Massive spherical lens detects single-photon disruptions</text>
+    <text x="355" y="330" font-family="DejaVu Sans Mono" font-size="8.5" fill="#94a3b8" text-anchor="end">Ventral photophores illuminate hunting sperm whale silhouettes</text>
+    <circle cx="880" cy="240" r="3" fill="#fef08a" />
+    <polyline points="880,240 880,310 740,310" fill="none" stroke="#fef08a" stroke-width="0.9" />
+    <text x="735" y="303" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#fef08a" text-anchor="end">REVOLVING CHITINOUS HOOKS (360&#176; SWIVEL)</text>
+    <text x="735" y="318" font-family="DejaVu Sans Mono" font-size="8.5" fill="#cbd5e1" text-anchor="end">Tentacular clubs armed with articulated rotating claws</text>
+    <text x="735" y="330" font-family="DejaVu Sans Mono" font-size="8.5" fill="#94a3b8" text-anchor="end">Anchors into prey flesh without requiring suction pressure</text>
+    <circle cx="260" cy="220" r="3" fill="#f43f5e" />
+    <polyline points="260,220 220,130 130,130" fill="none" stroke="#f43f5e" stroke-width="0.9" />
+    <text x="125" y="123" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#f43f5e" text-anchor="end">AMMONIUM CHLORIDE BUOYANCY</text>
+    <text x="125" y="138" font-family="DejaVu Sans Mono" font-size="8.5" fill="#cbd5e1" text-anchor="end">Low-density coelomic fluid achieves neutral buoyancy</text>
+    <text x="125" y="150" font-family="DejaVu Sans Mono" font-size="8.5" fill="#94a3b8" text-anchor="end">Enables silent hovering in the freezing Southern Ocean abyss</text>
+    <g id="scale_bar_fig1" transform="translate(680, 70)">
+      <line x1="0" y1="0" x2="160" y2="0" stroke="#f43f5e" stroke-width="1.5" />
+      <line x1="0" y1="-5" x2="0" y2="5" stroke="#f43f5e" stroke-width="1.5" />
+      <line x1="80" y1="-3" x2="80" y2="3" stroke="#f43f5e" stroke-width="1.0" />
+      <line x1="160" y1="-5" x2="160" y2="5" stroke="#f43f5e" stroke-width="1.5" />
+      <text x="80" y="-8" font-family="DejaVu Sans Mono" font-size="8.5" fill="#f43f5e" text-anchor="middle">4.0 METERS TOTAL LENGTH (SPECIMEN RECORD)</text>
+    </g>
+  </g>
+  <!-- ==================== FIGURE 2: CHONDROCLADIA LYRA ==================== -->
+  <g id="fig2_chondrocladia" transform="translate(60, 590)">
+    <text x="0" y="24" font-family="DejaVu Sans Mono" font-size="15" font-weight="bold" fill="#38bdf8">FIG. 2: CHONDROCLADIA LYRA (LEE ET AL., 2012)</text>
+    <text x="0" y="42" font-family="DejaVu Sans Mono" font-size="11" fill="#94a3b8">CARNIVOROUS HARP SPONGE // GLASS SPICULE STRINGS // TERMINAL INFLATO-SPHERES</text>
+    <text x="0" y="58" font-family="DejaVu Sans Mono" font-size="10" fill="#64748b">DEPTH RECORD: -3,300 TO -3,500 m // CLADORHIZIDAE // HYDROSTATIC PRESSURE: 345 atm</text>
+    <!-- Benthic Sediment Bed & Rhizoid Root Anchor -->
+    <path d="M 0,470 Q 250,460 500,466 T 1000,462 L 1000,530 L 0,530 Z" fill="url(#benthicSediment)" stroke="#334155" stroke-width="1.2" />
+    <g id="rhizoid_anchors" transform="translate(500, 465)">
+      <path d="M 0,0 C -30,20 -60,40 -90,55 M 0,0 C -15,25 -25,50 -40,65 M 0,0 C 15,25 25,50 40,65 M 0,0 C 30,20 60,40 90,55" fill="none" stroke="#7dd3fc" stroke-width="1.8" opacity="0.75" />
+      <path d="M -90,55 C -110,65 -130,70 -150,75 M -40,65 C -50,78 -65,85 -80,90 M 40,65 C 50,78 65,85 80,90 M 90,55 C 110,65 130,70 150,75" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.6" stroke-dasharray="3,3" />
+    </g>
+    <g id="harp_sponge" transform="translate(500, 465)">
+      <path d="M -4,0 L -3,-90 L 3,-90 L 4,0 Z" fill="url(#glassStemGrad)" stroke="#bae6fd" stroke-width="0.8" />
+      <path d="M -340,-90 L 340,-90" fill="none" stroke="url(#glassStemGrad)" stroke-width="7" stroke-linecap="round" />
+      <path d="M -340,-90 L 340,-90" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.9" />
+      <line x1="-300.0" y1="-90" x2="-300.0" y2="-283.8" stroke="url(#glassStemGrad)" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="-300.0" y1="-90" x2="-300.0" y2="-283.8" stroke="#ffffff" stroke-width="1.0" opacity="0.85" />
+      <line x1="-307.0" y1="-101.0" x2="-293.0" y2="-101.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-307.0" cy="-101.0" r="0.7" fill="#ffffff" />
+      <circle cx="-293.0" cy="-101.0" r="0.7" fill="#ffffff" />
+      <line x1="-307.0" y1="-112.0" x2="-293.0" y2="-112.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-307.0" cy="-112.0" r="0.7" fill="#ffffff" />
+      <circle cx="-293.0" cy="-112.0" r="0.7" fill="#ffffff" />
+      <line x1="-307.0" y1="-123.0" x2="-293.0" y2="-123.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-307.0" cy="-123.0" r="0.7" fill="#ffffff" />
+      <circle cx="-293.0" cy="-123.0" r="0.7" fill="#ffffff" />
+      <line x1="-307.0" y1="-134.0" x2="-293.0" y2="-134.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-307.0" cy="-134.0" r="0.7" fill="#ffffff" />
+      <circle cx="-293.0" cy="-134.0" r="0.7" fill="#ffffff" />
+      <line x1="-307.0" y1="-145.0" x2="-293.0" y2="-145.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-307.0" cy="-145.0" r="0.7" fill="#ffffff" />
+      <circle cx="-293.0" cy="-145.0" r="0.7" fill="#ffffff" />
+      <line x1="-307.0" y1="-156.0" x2="-293.0" y2="-156.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-307.0" cy="-156.0" r="0.7" fill="#ffffff" />
+      <circle cx="-293.0" cy="-156.0" r="0.7" fill="#ffffff" />
+      <line x1="-307.0" y1="-167.0" x2="-293.0" y2="-167.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-307.0" cy="-167.0" r="0.7" fill="#ffffff" />
+      <circle cx="-293.0" cy="-167.0" r="0.7" fill="#ffffff" />
+      <line x1="-307.0" y1="-178.0" x2="-293.0" y2="-178.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-307.0" cy="-178.0" r="0.7" fill="#ffffff" />
+      <circle cx="-293.0" cy="-178.0" r="0.7" fill="#ffffff" />
+      <line x1="-307.0" y1="-189.0" x2="-293.0" y2="-189.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-307.0" cy="-189.0" r="0.7" fill="#ffffff" />
+      <circle cx="-293.0" cy="-189.0" r="0.7" fill="#ffffff" />
+      <line x1="-307.0" y1="-200.0" x2="-293.0" y2="-200.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-307.0" cy="-200.0" r="0.7" fill="#ffffff" />
+      <circle cx="-293.0" cy="-200.0" r="0.7" fill="#ffffff" />
+      <line x1="-307.0" y1="-211.0" x2="-293.0" y2="-211.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-307.0" cy="-211.0" r="0.7" fill="#ffffff" />
+      <circle cx="-293.0" cy="-211.0" r="0.7" fill="#ffffff" />
+      <line x1="-307.0" y1="-222.0" x2="-293.0" y2="-222.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-307.0" cy="-222.0" r="0.7" fill="#ffffff" />
+      <circle cx="-293.0" cy="-222.0" r="0.7" fill="#ffffff" />
+      <line x1="-307.0" y1="-233.0" x2="-293.0" y2="-233.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-307.0" cy="-233.0" r="0.7" fill="#ffffff" />
+      <circle cx="-293.0" cy="-233.0" r="0.7" fill="#ffffff" />
+      <line x1="-307.0" y1="-244.0" x2="-293.0" y2="-244.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-307.0" cy="-244.0" r="0.7" fill="#ffffff" />
+      <circle cx="-293.0" cy="-244.0" r="0.7" fill="#ffffff" />
+      <line x1="-307.0" y1="-255.0" x2="-293.0" y2="-255.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-307.0" cy="-255.0" r="0.7" fill="#ffffff" />
+      <circle cx="-293.0" cy="-255.0" r="0.7" fill="#ffffff" />
+      <line x1="-307.0" y1="-266.0" x2="-293.0" y2="-266.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-307.0" cy="-266.0" r="0.7" fill="#ffffff" />
+      <circle cx="-293.0" cy="-266.0" r="0.7" fill="#ffffff" />
+      <circle cx="-300.0" cy="-283.8" r="20.7" fill="url(#biolumSphereAura)" />
+      <circle cx="-300.0" cy="-283.8" r="11.5" fill="url(#inflatosphereGrad)" stroke="#e0f2fe" stroke-width="1.2" filter="url(#softGlow)" />
+      <circle cx="-302.9" cy="-286.7" r="3.4" fill="#ffffff" opacity="0.85" />
+      <line x1="-257.1" y1="-90" x2="-257.1" y2="-298.0" stroke="url(#glassStemGrad)" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="-257.1" y1="-90" x2="-257.1" y2="-298.0" stroke="#ffffff" stroke-width="1.0" opacity="0.85" />
+      <line x1="-264.1" y1="-101.0" x2="-250.1" y2="-101.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-264.1" cy="-101.0" r="0.7" fill="#ffffff" />
+      <circle cx="-250.1" cy="-101.0" r="0.7" fill="#ffffff" />
+      <line x1="-264.1" y1="-112.0" x2="-250.1" y2="-112.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-264.1" cy="-112.0" r="0.7" fill="#ffffff" />
+      <circle cx="-250.1" cy="-112.0" r="0.7" fill="#ffffff" />
+      <line x1="-264.1" y1="-123.0" x2="-250.1" y2="-123.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-264.1" cy="-123.0" r="0.7" fill="#ffffff" />
+      <circle cx="-250.1" cy="-123.0" r="0.7" fill="#ffffff" />
+      <line x1="-264.1" y1="-134.0" x2="-250.1" y2="-134.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-264.1" cy="-134.0" r="0.7" fill="#ffffff" />
+      <circle cx="-250.1" cy="-134.0" r="0.7" fill="#ffffff" />
+      <line x1="-264.1" y1="-145.0" x2="-250.1" y2="-145.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-264.1" cy="-145.0" r="0.7" fill="#ffffff" />
+      <circle cx="-250.1" cy="-145.0" r="0.7" fill="#ffffff" />
+      <line x1="-264.1" y1="-156.0" x2="-250.1" y2="-156.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-264.1" cy="-156.0" r="0.7" fill="#ffffff" />
+      <circle cx="-250.1" cy="-156.0" r="0.7" fill="#ffffff" />
+      <line x1="-264.1" y1="-167.0" x2="-250.1" y2="-167.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-264.1" cy="-167.0" r="0.7" fill="#ffffff" />
+      <circle cx="-250.1" cy="-167.0" r="0.7" fill="#ffffff" />
+      <line x1="-264.1" y1="-178.0" x2="-250.1" y2="-178.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-264.1" cy="-178.0" r="0.7" fill="#ffffff" />
+      <circle cx="-250.1" cy="-178.0" r="0.7" fill="#ffffff" />
+      <line x1="-264.1" y1="-189.0" x2="-250.1" y2="-189.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-264.1" cy="-189.0" r="0.7" fill="#ffffff" />
+      <circle cx="-250.1" cy="-189.0" r="0.7" fill="#ffffff" />
+      <line x1="-264.1" y1="-200.0" x2="-250.1" y2="-200.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-264.1" cy="-200.0" r="0.7" fill="#ffffff" />
+      <circle cx="-250.1" cy="-200.0" r="0.7" fill="#ffffff" />
+      <line x1="-264.1" y1="-211.0" x2="-250.1" y2="-211.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-264.1" cy="-211.0" r="0.7" fill="#ffffff" />
+      <circle cx="-250.1" cy="-211.0" r="0.7" fill="#ffffff" />
+      <line x1="-264.1" y1="-222.0" x2="-250.1" y2="-222.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-264.1" cy="-222.0" r="0.7" fill="#ffffff" />
+      <circle cx="-250.1" cy="-222.0" r="0.7" fill="#ffffff" />
+      <line x1="-264.1" y1="-233.0" x2="-250.1" y2="-233.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-264.1" cy="-233.0" r="0.7" fill="#ffffff" />
+      <circle cx="-250.1" cy="-233.0" r="0.7" fill="#ffffff" />
+      <line x1="-264.1" y1="-244.0" x2="-250.1" y2="-244.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-264.1" cy="-244.0" r="0.7" fill="#ffffff" />
+      <circle cx="-250.1" cy="-244.0" r="0.7" fill="#ffffff" />
+      <line x1="-264.1" y1="-255.0" x2="-250.1" y2="-255.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-264.1" cy="-255.0" r="0.7" fill="#ffffff" />
+      <circle cx="-250.1" cy="-255.0" r="0.7" fill="#ffffff" />
+      <line x1="-264.1" y1="-266.0" x2="-250.1" y2="-266.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-264.1" cy="-266.0" r="0.7" fill="#ffffff" />
+      <circle cx="-250.1" cy="-266.0" r="0.7" fill="#ffffff" />
+      <line x1="-264.1" y1="-277.0" x2="-250.1" y2="-277.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-264.1" cy="-277.0" r="0.7" fill="#ffffff" />
+      <circle cx="-250.1" cy="-277.0" r="0.7" fill="#ffffff" />
+      <circle cx="-257.1" cy="-298.0" r="17.1" fill="url(#biolumSphereAura)" />
+      <circle cx="-257.1" cy="-298.0" r="9.5" fill="url(#inflatosphereGrad)" stroke="#e0f2fe" stroke-width="1.2" filter="url(#softGlow)" />
+      <circle cx="-259.5" cy="-300.4" r="2.9" fill="#ffffff" opacity="0.85" />
+      <line x1="-214.3" y1="-90" x2="-214.3" y2="-311.2" stroke="url(#glassStemGrad)" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="-214.3" y1="-90" x2="-214.3" y2="-311.2" stroke="#ffffff" stroke-width="1.0" opacity="0.85" />
+      <line x1="-221.3" y1="-101.0" x2="-207.3" y2="-101.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-221.3" cy="-101.0" r="0.7" fill="#ffffff" />
+      <circle cx="-207.3" cy="-101.0" r="0.7" fill="#ffffff" />
+      <line x1="-221.3" y1="-112.0" x2="-207.3" y2="-112.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-221.3" cy="-112.0" r="0.7" fill="#ffffff" />
+      <circle cx="-207.3" cy="-112.0" r="0.7" fill="#ffffff" />
+      <line x1="-221.3" y1="-123.0" x2="-207.3" y2="-123.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-221.3" cy="-123.0" r="0.7" fill="#ffffff" />
+      <circle cx="-207.3" cy="-123.0" r="0.7" fill="#ffffff" />
+      <line x1="-221.3" y1="-134.0" x2="-207.3" y2="-134.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-221.3" cy="-134.0" r="0.7" fill="#ffffff" />
+      <circle cx="-207.3" cy="-134.0" r="0.7" fill="#ffffff" />
+      <line x1="-221.3" y1="-145.0" x2="-207.3" y2="-145.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-221.3" cy="-145.0" r="0.7" fill="#ffffff" />
+      <circle cx="-207.3" cy="-145.0" r="0.7" fill="#ffffff" />
+      <line x1="-221.3" y1="-156.0" x2="-207.3" y2="-156.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-221.3" cy="-156.0" r="0.7" fill="#ffffff" />
+      <circle cx="-207.3" cy="-156.0" r="0.7" fill="#ffffff" />
+      <line x1="-221.3" y1="-167.0" x2="-207.3" y2="-167.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-221.3" cy="-167.0" r="0.7" fill="#ffffff" />
+      <circle cx="-207.3" cy="-167.0" r="0.7" fill="#ffffff" />
+      <line x1="-221.3" y1="-178.0" x2="-207.3" y2="-178.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-221.3" cy="-178.0" r="0.7" fill="#ffffff" />
+      <circle cx="-207.3" cy="-178.0" r="0.7" fill="#ffffff" />
+      <line x1="-221.3" y1="-189.0" x2="-207.3" y2="-189.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-221.3" cy="-189.0" r="0.7" fill="#ffffff" />
+      <circle cx="-207.3" cy="-189.0" r="0.7" fill="#ffffff" />
+      <line x1="-221.3" y1="-200.0" x2="-207.3" y2="-200.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-221.3" cy="-200.0" r="0.7" fill="#ffffff" />
+      <circle cx="-207.3" cy="-200.0" r="0.7" fill="#ffffff" />
+      <line x1="-221.3" y1="-211.0" x2="-207.3" y2="-211.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-221.3" cy="-211.0" r="0.7" fill="#ffffff" />
+      <circle cx="-207.3" cy="-211.0" r="0.7" fill="#ffffff" />
+      <line x1="-221.3" y1="-222.0" x2="-207.3" y2="-222.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-221.3" cy="-222.0" r="0.7" fill="#ffffff" />
+      <circle cx="-207.3" cy="-222.0" r="0.7" fill="#ffffff" />
+      <line x1="-221.3" y1="-233.0" x2="-207.3" y2="-233.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-221.3" cy="-233.0" r="0.7" fill="#ffffff" />
+      <circle cx="-207.3" cy="-233.0" r="0.7" fill="#ffffff" />
+      <line x1="-221.3" y1="-244.0" x2="-207.3" y2="-244.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-221.3" cy="-244.0" r="0.7" fill="#ffffff" />
+      <circle cx="-207.3" cy="-244.0" r="0.7" fill="#ffffff" />
+      <line x1="-221.3" y1="-255.0" x2="-207.3" y2="-255.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-221.3" cy="-255.0" r="0.7" fill="#ffffff" />
+      <circle cx="-207.3" cy="-255.0" r="0.7" fill="#ffffff" />
+      <line x1="-221.3" y1="-266.0" x2="-207.3" y2="-266.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-221.3" cy="-266.0" r="0.7" fill="#ffffff" />
+      <circle cx="-207.3" cy="-266.0" r="0.7" fill="#ffffff" />
+      <line x1="-221.3" y1="-277.0" x2="-207.3" y2="-277.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-221.3" cy="-277.0" r="0.7" fill="#ffffff" />
+      <circle cx="-207.3" cy="-277.0" r="0.7" fill="#ffffff" />
+      <line x1="-221.3" y1="-288.0" x2="-207.3" y2="-288.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-221.3" cy="-288.0" r="0.7" fill="#ffffff" />
+      <circle cx="-207.3" cy="-288.0" r="0.7" fill="#ffffff" />
+      <circle cx="-214.3" cy="-311.2" r="20.7" fill="url(#biolumSphereAura)" />
+      <circle cx="-214.3" cy="-311.2" r="11.5" fill="url(#inflatosphereGrad)" stroke="#e0f2fe" stroke-width="1.2" filter="url(#softGlow)" />
+      <circle cx="-217.2" cy="-314.0" r="3.4" fill="#ffffff" opacity="0.85" />
+      <line x1="-171.4" y1="-90" x2="-171.4" y2="-322.7" stroke="url(#glassStemGrad)" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="-171.4" y1="-90" x2="-171.4" y2="-322.7" stroke="#ffffff" stroke-width="1.0" opacity="0.85" />
+      <line x1="-178.4" y1="-101.0" x2="-164.4" y2="-101.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-178.4" cy="-101.0" r="0.7" fill="#ffffff" />
+      <circle cx="-164.4" cy="-101.0" r="0.7" fill="#ffffff" />
+      <line x1="-178.4" y1="-112.0" x2="-164.4" y2="-112.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-178.4" cy="-112.0" r="0.7" fill="#ffffff" />
+      <circle cx="-164.4" cy="-112.0" r="0.7" fill="#ffffff" />
+      <line x1="-178.4" y1="-123.0" x2="-164.4" y2="-123.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-178.4" cy="-123.0" r="0.7" fill="#ffffff" />
+      <circle cx="-164.4" cy="-123.0" r="0.7" fill="#ffffff" />
+      <line x1="-178.4" y1="-134.0" x2="-164.4" y2="-134.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-178.4" cy="-134.0" r="0.7" fill="#ffffff" />
+      <circle cx="-164.4" cy="-134.0" r="0.7" fill="#ffffff" />
+      <line x1="-178.4" y1="-145.0" x2="-164.4" y2="-145.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-178.4" cy="-145.0" r="0.7" fill="#ffffff" />
+      <circle cx="-164.4" cy="-145.0" r="0.7" fill="#ffffff" />
+      <line x1="-178.4" y1="-156.0" x2="-164.4" y2="-156.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-178.4" cy="-156.0" r="0.7" fill="#ffffff" />
+      <circle cx="-164.4" cy="-156.0" r="0.7" fill="#ffffff" />
+      <line x1="-178.4" y1="-167.0" x2="-164.4" y2="-167.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-178.4" cy="-167.0" r="0.7" fill="#ffffff" />
+      <circle cx="-164.4" cy="-167.0" r="0.7" fill="#ffffff" />
+      <line x1="-178.4" y1="-178.0" x2="-164.4" y2="-178.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-178.4" cy="-178.0" r="0.7" fill="#ffffff" />
+      <circle cx="-164.4" cy="-178.0" r="0.7" fill="#ffffff" />
+      <line x1="-178.4" y1="-189.0" x2="-164.4" y2="-189.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-178.4" cy="-189.0" r="0.7" fill="#ffffff" />
+      <circle cx="-164.4" cy="-189.0" r="0.7" fill="#ffffff" />
+      <line x1="-178.4" y1="-200.0" x2="-164.4" y2="-200.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-178.4" cy="-200.0" r="0.7" fill="#ffffff" />
+      <circle cx="-164.4" cy="-200.0" r="0.7" fill="#ffffff" />
+      <line x1="-178.4" y1="-211.0" x2="-164.4" y2="-211.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-178.4" cy="-211.0" r="0.7" fill="#ffffff" />
+      <circle cx="-164.4" cy="-211.0" r="0.7" fill="#ffffff" />
+      <line x1="-178.4" y1="-222.0" x2="-164.4" y2="-222.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-178.4" cy="-222.0" r="0.7" fill="#ffffff" />
+      <circle cx="-164.4" cy="-222.0" r="0.7" fill="#ffffff" />
+      <line x1="-178.4" y1="-233.0" x2="-164.4" y2="-233.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-178.4" cy="-233.0" r="0.7" fill="#ffffff" />
+      <circle cx="-164.4" cy="-233.0" r="0.7" fill="#ffffff" />
+      <line x1="-178.4" y1="-244.0" x2="-164.4" y2="-244.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-178.4" cy="-244.0" r="0.7" fill="#ffffff" />
+      <circle cx="-164.4" cy="-244.0" r="0.7" fill="#ffffff" />
+      <line x1="-178.4" y1="-255.0" x2="-164.4" y2="-255.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-178.4" cy="-255.0" r="0.7" fill="#ffffff" />
+      <circle cx="-164.4" cy="-255.0" r="0.7" fill="#ffffff" />
+      <line x1="-178.4" y1="-266.0" x2="-164.4" y2="-266.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-178.4" cy="-266.0" r="0.7" fill="#ffffff" />
+      <circle cx="-164.4" cy="-266.0" r="0.7" fill="#ffffff" />
+      <line x1="-178.4" y1="-277.0" x2="-164.4" y2="-277.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-178.4" cy="-277.0" r="0.7" fill="#ffffff" />
+      <circle cx="-164.4" cy="-277.0" r="0.7" fill="#ffffff" />
+      <line x1="-178.4" y1="-288.0" x2="-164.4" y2="-288.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-178.4" cy="-288.0" r="0.7" fill="#ffffff" />
+      <circle cx="-164.4" cy="-288.0" r="0.7" fill="#ffffff" />
+      <line x1="-178.4" y1="-299.0" x2="-164.4" y2="-299.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-178.4" cy="-299.0" r="0.7" fill="#ffffff" />
+      <circle cx="-164.4" cy="-299.0" r="0.7" fill="#ffffff" />
+      <circle cx="-171.4" cy="-322.7" r="17.1" fill="url(#biolumSphereAura)" />
+      <circle cx="-171.4" cy="-322.7" r="9.5" fill="url(#inflatosphereGrad)" stroke="#e0f2fe" stroke-width="1.2" filter="url(#softGlow)" />
+      <circle cx="-173.8" cy="-325.1" r="2.9" fill="#ffffff" opacity="0.85" />
+      <line x1="-128.6" y1="-90" x2="-128.6" y2="-332.2" stroke="url(#glassStemGrad)" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="-128.6" y1="-90" x2="-128.6" y2="-332.2" stroke="#ffffff" stroke-width="1.0" opacity="0.85" />
+      <line x1="-135.6" y1="-101.0" x2="-121.6" y2="-101.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-135.6" cy="-101.0" r="0.7" fill="#ffffff" />
+      <circle cx="-121.6" cy="-101.0" r="0.7" fill="#ffffff" />
+      <line x1="-135.6" y1="-112.0" x2="-121.6" y2="-112.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-135.6" cy="-112.0" r="0.7" fill="#ffffff" />
+      <circle cx="-121.6" cy="-112.0" r="0.7" fill="#ffffff" />
+      <line x1="-135.6" y1="-123.0" x2="-121.6" y2="-123.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-135.6" cy="-123.0" r="0.7" fill="#ffffff" />
+      <circle cx="-121.6" cy="-123.0" r="0.7" fill="#ffffff" />
+      <line x1="-135.6" y1="-134.0" x2="-121.6" y2="-134.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-135.6" cy="-134.0" r="0.7" fill="#ffffff" />
+      <circle cx="-121.6" cy="-134.0" r="0.7" fill="#ffffff" />
+      <line x1="-135.6" y1="-145.0" x2="-121.6" y2="-145.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-135.6" cy="-145.0" r="0.7" fill="#ffffff" />
+      <circle cx="-121.6" cy="-145.0" r="0.7" fill="#ffffff" />
+      <line x1="-135.6" y1="-156.0" x2="-121.6" y2="-156.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-135.6" cy="-156.0" r="0.7" fill="#ffffff" />
+      <circle cx="-121.6" cy="-156.0" r="0.7" fill="#ffffff" />
+      <line x1="-135.6" y1="-167.0" x2="-121.6" y2="-167.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-135.6" cy="-167.0" r="0.7" fill="#ffffff" />
+      <circle cx="-121.6" cy="-167.0" r="0.7" fill="#ffffff" />
+      <line x1="-135.6" y1="-178.0" x2="-121.6" y2="-178.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-135.6" cy="-178.0" r="0.7" fill="#ffffff" />
+      <circle cx="-121.6" cy="-178.0" r="0.7" fill="#ffffff" />
+      <line x1="-135.6" y1="-189.0" x2="-121.6" y2="-189.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-135.6" cy="-189.0" r="0.7" fill="#ffffff" />
+      <circle cx="-121.6" cy="-189.0" r="0.7" fill="#ffffff" />
+      <line x1="-135.6" y1="-200.0" x2="-121.6" y2="-200.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-135.6" cy="-200.0" r="0.7" fill="#ffffff" />
+      <circle cx="-121.6" cy="-200.0" r="0.7" fill="#ffffff" />
+      <line x1="-135.6" y1="-211.0" x2="-121.6" y2="-211.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-135.6" cy="-211.0" r="0.7" fill="#ffffff" />
+      <circle cx="-121.6" cy="-211.0" r="0.7" fill="#ffffff" />
+      <line x1="-135.6" y1="-222.0" x2="-121.6" y2="-222.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-135.6" cy="-222.0" r="0.7" fill="#ffffff" />
+      <circle cx="-121.6" cy="-222.0" r="0.7" fill="#ffffff" />
+      <line x1="-135.6" y1="-233.0" x2="-121.6" y2="-233.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-135.6" cy="-233.0" r="0.7" fill="#ffffff" />
+      <circle cx="-121.6" cy="-233.0" r="0.7" fill="#ffffff" />
+      <line x1="-135.6" y1="-244.0" x2="-121.6" y2="-244.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-135.6" cy="-244.0" r="0.7" fill="#ffffff" />
+      <circle cx="-121.6" cy="-244.0" r="0.7" fill="#ffffff" />
+      <line x1="-135.6" y1="-255.0" x2="-121.6" y2="-255.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-135.6" cy="-255.0" r="0.7" fill="#ffffff" />
+      <circle cx="-121.6" cy="-255.0" r="0.7" fill="#ffffff" />
+      <line x1="-135.6" y1="-266.0" x2="-121.6" y2="-266.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-135.6" cy="-266.0" r="0.7" fill="#ffffff" />
+      <circle cx="-121.6" cy="-266.0" r="0.7" fill="#ffffff" />
+      <line x1="-135.6" y1="-277.0" x2="-121.6" y2="-277.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-135.6" cy="-277.0" r="0.7" fill="#ffffff" />
+      <circle cx="-121.6" cy="-277.0" r="0.7" fill="#ffffff" />
+      <line x1="-135.6" y1="-288.0" x2="-121.6" y2="-288.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-135.6" cy="-288.0" r="0.7" fill="#ffffff" />
+      <circle cx="-121.6" cy="-288.0" r="0.7" fill="#ffffff" />
+      <line x1="-135.6" y1="-299.0" x2="-121.6" y2="-299.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-135.6" cy="-299.0" r="0.7" fill="#ffffff" />
+      <circle cx="-121.6" cy="-299.0" r="0.7" fill="#ffffff" />
+      <line x1="-135.6" y1="-310.0" x2="-121.6" y2="-310.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-135.6" cy="-310.0" r="0.7" fill="#ffffff" />
+      <circle cx="-121.6" cy="-310.0" r="0.7" fill="#ffffff" />
+      <circle cx="-128.6" cy="-332.2" r="20.7" fill="url(#biolumSphereAura)" />
+      <circle cx="-128.6" cy="-332.2" r="11.5" fill="url(#inflatosphereGrad)" stroke="#e0f2fe" stroke-width="1.2" filter="url(#softGlow)" />
+      <circle cx="-131.4" cy="-335.0" r="3.4" fill="#ffffff" opacity="0.85" />
+      <line x1="-85.7" y1="-90" x2="-85.7" y2="-339.2" stroke="url(#glassStemGrad)" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="-85.7" y1="-90" x2="-85.7" y2="-339.2" stroke="#ffffff" stroke-width="1.0" opacity="0.85" />
+      <line x1="-92.7" y1="-101.0" x2="-78.7" y2="-101.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-92.7" cy="-101.0" r="0.7" fill="#ffffff" />
+      <circle cx="-78.7" cy="-101.0" r="0.7" fill="#ffffff" />
+      <line x1="-92.7" y1="-112.0" x2="-78.7" y2="-112.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-92.7" cy="-112.0" r="0.7" fill="#ffffff" />
+      <circle cx="-78.7" cy="-112.0" r="0.7" fill="#ffffff" />
+      <line x1="-92.7" y1="-123.0" x2="-78.7" y2="-123.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-92.7" cy="-123.0" r="0.7" fill="#ffffff" />
+      <circle cx="-78.7" cy="-123.0" r="0.7" fill="#ffffff" />
+      <line x1="-92.7" y1="-134.0" x2="-78.7" y2="-134.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-92.7" cy="-134.0" r="0.7" fill="#ffffff" />
+      <circle cx="-78.7" cy="-134.0" r="0.7" fill="#ffffff" />
+      <line x1="-92.7" y1="-145.0" x2="-78.7" y2="-145.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-92.7" cy="-145.0" r="0.7" fill="#ffffff" />
+      <circle cx="-78.7" cy="-145.0" r="0.7" fill="#ffffff" />
+      <line x1="-92.7" y1="-156.0" x2="-78.7" y2="-156.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-92.7" cy="-156.0" r="0.7" fill="#ffffff" />
+      <circle cx="-78.7" cy="-156.0" r="0.7" fill="#ffffff" />
+      <line x1="-92.7" y1="-167.0" x2="-78.7" y2="-167.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-92.7" cy="-167.0" r="0.7" fill="#ffffff" />
+      <circle cx="-78.7" cy="-167.0" r="0.7" fill="#ffffff" />
+      <line x1="-92.7" y1="-178.0" x2="-78.7" y2="-178.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-92.7" cy="-178.0" r="0.7" fill="#ffffff" />
+      <circle cx="-78.7" cy="-178.0" r="0.7" fill="#ffffff" />
+      <line x1="-92.7" y1="-189.0" x2="-78.7" y2="-189.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-92.7" cy="-189.0" r="0.7" fill="#ffffff" />
+      <circle cx="-78.7" cy="-189.0" r="0.7" fill="#ffffff" />
+      <line x1="-92.7" y1="-200.0" x2="-78.7" y2="-200.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-92.7" cy="-200.0" r="0.7" fill="#ffffff" />
+      <circle cx="-78.7" cy="-200.0" r="0.7" fill="#ffffff" />
+      <line x1="-92.7" y1="-211.0" x2="-78.7" y2="-211.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-92.7" cy="-211.0" r="0.7" fill="#ffffff" />
+      <circle cx="-78.7" cy="-211.0" r="0.7" fill="#ffffff" />
+      <line x1="-92.7" y1="-222.0" x2="-78.7" y2="-222.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-92.7" cy="-222.0" r="0.7" fill="#ffffff" />
+      <circle cx="-78.7" cy="-222.0" r="0.7" fill="#ffffff" />
+      <line x1="-92.7" y1="-233.0" x2="-78.7" y2="-233.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-92.7" cy="-233.0" r="0.7" fill="#ffffff" />
+      <circle cx="-78.7" cy="-233.0" r="0.7" fill="#ffffff" />
+      <line x1="-92.7" y1="-244.0" x2="-78.7" y2="-244.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-92.7" cy="-244.0" r="0.7" fill="#ffffff" />
+      <circle cx="-78.7" cy="-244.0" r="0.7" fill="#ffffff" />
+      <line x1="-92.7" y1="-255.0" x2="-78.7" y2="-255.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-92.7" cy="-255.0" r="0.7" fill="#ffffff" />
+      <circle cx="-78.7" cy="-255.0" r="0.7" fill="#ffffff" />
+      <line x1="-92.7" y1="-266.0" x2="-78.7" y2="-266.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-92.7" cy="-266.0" r="0.7" fill="#ffffff" />
+      <circle cx="-78.7" cy="-266.0" r="0.7" fill="#ffffff" />
+      <line x1="-92.7" y1="-277.0" x2="-78.7" y2="-277.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-92.7" cy="-277.0" r="0.7" fill="#ffffff" />
+      <circle cx="-78.7" cy="-277.0" r="0.7" fill="#ffffff" />
+      <line x1="-92.7" y1="-288.0" x2="-78.7" y2="-288.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-92.7" cy="-288.0" r="0.7" fill="#ffffff" />
+      <circle cx="-78.7" cy="-288.0" r="0.7" fill="#ffffff" />
+      <line x1="-92.7" y1="-299.0" x2="-78.7" y2="-299.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-92.7" cy="-299.0" r="0.7" fill="#ffffff" />
+      <circle cx="-78.7" cy="-299.0" r="0.7" fill="#ffffff" />
+      <line x1="-92.7" y1="-310.0" x2="-78.7" y2="-310.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-92.7" cy="-310.0" r="0.7" fill="#ffffff" />
+      <circle cx="-78.7" cy="-310.0" r="0.7" fill="#ffffff" />
+      <circle cx="-85.7" cy="-339.2" r="17.1" fill="url(#biolumSphereAura)" />
+      <circle cx="-85.7" cy="-339.2" r="9.5" fill="url(#inflatosphereGrad)" stroke="#e0f2fe" stroke-width="1.2" filter="url(#softGlow)" />
+      <circle cx="-88.1" cy="-341.6" r="2.9" fill="#ffffff" opacity="0.85" />
+      <line x1="-42.9" y1="-90" x2="-42.9" y2="-343.5" stroke="url(#glassStemGrad)" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="-42.9" y1="-90" x2="-42.9" y2="-343.5" stroke="#ffffff" stroke-width="1.0" opacity="0.85" />
+      <line x1="-49.9" y1="-101.0" x2="-35.9" y2="-101.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-49.9" cy="-101.0" r="0.7" fill="#ffffff" />
+      <circle cx="-35.9" cy="-101.0" r="0.7" fill="#ffffff" />
+      <line x1="-49.9" y1="-112.0" x2="-35.9" y2="-112.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-49.9" cy="-112.0" r="0.7" fill="#ffffff" />
+      <circle cx="-35.9" cy="-112.0" r="0.7" fill="#ffffff" />
+      <line x1="-49.9" y1="-123.0" x2="-35.9" y2="-123.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-49.9" cy="-123.0" r="0.7" fill="#ffffff" />
+      <circle cx="-35.9" cy="-123.0" r="0.7" fill="#ffffff" />
+      <line x1="-49.9" y1="-134.0" x2="-35.9" y2="-134.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-49.9" cy="-134.0" r="0.7" fill="#ffffff" />
+      <circle cx="-35.9" cy="-134.0" r="0.7" fill="#ffffff" />
+      <line x1="-49.9" y1="-145.0" x2="-35.9" y2="-145.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-49.9" cy="-145.0" r="0.7" fill="#ffffff" />
+      <circle cx="-35.9" cy="-145.0" r="0.7" fill="#ffffff" />
+      <line x1="-49.9" y1="-156.0" x2="-35.9" y2="-156.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-49.9" cy="-156.0" r="0.7" fill="#ffffff" />
+      <circle cx="-35.9" cy="-156.0" r="0.7" fill="#ffffff" />
+      <line x1="-49.9" y1="-167.0" x2="-35.9" y2="-167.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-49.9" cy="-167.0" r="0.7" fill="#ffffff" />
+      <circle cx="-35.9" cy="-167.0" r="0.7" fill="#ffffff" />
+      <line x1="-49.9" y1="-178.0" x2="-35.9" y2="-178.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-49.9" cy="-178.0" r="0.7" fill="#ffffff" />
+      <circle cx="-35.9" cy="-178.0" r="0.7" fill="#ffffff" />
+      <line x1="-49.9" y1="-189.0" x2="-35.9" y2="-189.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-49.9" cy="-189.0" r="0.7" fill="#ffffff" />
+      <circle cx="-35.9" cy="-189.0" r="0.7" fill="#ffffff" />
+      <line x1="-49.9" y1="-200.0" x2="-35.9" y2="-200.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-49.9" cy="-200.0" r="0.7" fill="#ffffff" />
+      <circle cx="-35.9" cy="-200.0" r="0.7" fill="#ffffff" />
+      <line x1="-49.9" y1="-211.0" x2="-35.9" y2="-211.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-49.9" cy="-211.0" r="0.7" fill="#ffffff" />
+      <circle cx="-35.9" cy="-211.0" r="0.7" fill="#ffffff" />
+      <line x1="-49.9" y1="-222.0" x2="-35.9" y2="-222.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-49.9" cy="-222.0" r="0.7" fill="#ffffff" />
+      <circle cx="-35.9" cy="-222.0" r="0.7" fill="#ffffff" />
+      <line x1="-49.9" y1="-233.0" x2="-35.9" y2="-233.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-49.9" cy="-233.0" r="0.7" fill="#ffffff" />
+      <circle cx="-35.9" cy="-233.0" r="0.7" fill="#ffffff" />
+      <line x1="-49.9" y1="-244.0" x2="-35.9" y2="-244.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-49.9" cy="-244.0" r="0.7" fill="#ffffff" />
+      <circle cx="-35.9" cy="-244.0" r="0.7" fill="#ffffff" />
+      <line x1="-49.9" y1="-255.0" x2="-35.9" y2="-255.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-49.9" cy="-255.0" r="0.7" fill="#ffffff" />
+      <circle cx="-35.9" cy="-255.0" r="0.7" fill="#ffffff" />
+      <line x1="-49.9" y1="-266.0" x2="-35.9" y2="-266.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-49.9" cy="-266.0" r="0.7" fill="#ffffff" />
+      <circle cx="-35.9" cy="-266.0" r="0.7" fill="#ffffff" />
+      <line x1="-49.9" y1="-277.0" x2="-35.9" y2="-277.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-49.9" cy="-277.0" r="0.7" fill="#ffffff" />
+      <circle cx="-35.9" cy="-277.0" r="0.7" fill="#ffffff" />
+      <line x1="-49.9" y1="-288.0" x2="-35.9" y2="-288.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-49.9" cy="-288.0" r="0.7" fill="#ffffff" />
+      <circle cx="-35.9" cy="-288.0" r="0.7" fill="#ffffff" />
+      <line x1="-49.9" y1="-299.0" x2="-35.9" y2="-299.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-49.9" cy="-299.0" r="0.7" fill="#ffffff" />
+      <circle cx="-35.9" cy="-299.0" r="0.7" fill="#ffffff" />
+      <line x1="-49.9" y1="-310.0" x2="-35.9" y2="-310.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-49.9" cy="-310.0" r="0.7" fill="#ffffff" />
+      <circle cx="-35.9" cy="-310.0" r="0.7" fill="#ffffff" />
+      <line x1="-49.9" y1="-321.0" x2="-35.9" y2="-321.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-49.9" cy="-321.0" r="0.7" fill="#ffffff" />
+      <circle cx="-35.9" cy="-321.0" r="0.7" fill="#ffffff" />
+      <circle cx="-42.9" cy="-343.5" r="20.7" fill="url(#biolumSphereAura)" />
+      <circle cx="-42.9" cy="-343.5" r="11.5" fill="url(#inflatosphereGrad)" stroke="#e0f2fe" stroke-width="1.2" filter="url(#softGlow)" />
+      <circle cx="-45.7" cy="-346.4" r="3.4" fill="#ffffff" opacity="0.85" />
+      <line x1="0.0" y1="-90" x2="0.0" y2="-345.0" stroke="url(#glassStemGrad)" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="0.0" y1="-90" x2="0.0" y2="-345.0" stroke="#ffffff" stroke-width="1.0" opacity="0.85" />
+      <line x1="-7.0" y1="-101.0" x2="7.0" y2="-101.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-7.0" cy="-101.0" r="0.7" fill="#ffffff" />
+      <circle cx="7.0" cy="-101.0" r="0.7" fill="#ffffff" />
+      <line x1="-7.0" y1="-112.0" x2="7.0" y2="-112.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-7.0" cy="-112.0" r="0.7" fill="#ffffff" />
+      <circle cx="7.0" cy="-112.0" r="0.7" fill="#ffffff" />
+      <line x1="-7.0" y1="-123.0" x2="7.0" y2="-123.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-7.0" cy="-123.0" r="0.7" fill="#ffffff" />
+      <circle cx="7.0" cy="-123.0" r="0.7" fill="#ffffff" />
+      <line x1="-7.0" y1="-134.0" x2="7.0" y2="-134.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-7.0" cy="-134.0" r="0.7" fill="#ffffff" />
+      <circle cx="7.0" cy="-134.0" r="0.7" fill="#ffffff" />
+      <line x1="-7.0" y1="-145.0" x2="7.0" y2="-145.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-7.0" cy="-145.0" r="0.7" fill="#ffffff" />
+      <circle cx="7.0" cy="-145.0" r="0.7" fill="#ffffff" />
+      <line x1="-7.0" y1="-156.0" x2="7.0" y2="-156.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-7.0" cy="-156.0" r="0.7" fill="#ffffff" />
+      <circle cx="7.0" cy="-156.0" r="0.7" fill="#ffffff" />
+      <line x1="-7.0" y1="-167.0" x2="7.0" y2="-167.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-7.0" cy="-167.0" r="0.7" fill="#ffffff" />
+      <circle cx="7.0" cy="-167.0" r="0.7" fill="#ffffff" />
+      <line x1="-7.0" y1="-178.0" x2="7.0" y2="-178.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-7.0" cy="-178.0" r="0.7" fill="#ffffff" />
+      <circle cx="7.0" cy="-178.0" r="0.7" fill="#ffffff" />
+      <line x1="-7.0" y1="-189.0" x2="7.0" y2="-189.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-7.0" cy="-189.0" r="0.7" fill="#ffffff" />
+      <circle cx="7.0" cy="-189.0" r="0.7" fill="#ffffff" />
+      <line x1="-7.0" y1="-200.0" x2="7.0" y2="-200.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-7.0" cy="-200.0" r="0.7" fill="#ffffff" />
+      <circle cx="7.0" cy="-200.0" r="0.7" fill="#ffffff" />
+      <line x1="-7.0" y1="-211.0" x2="7.0" y2="-211.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-7.0" cy="-211.0" r="0.7" fill="#ffffff" />
+      <circle cx="7.0" cy="-211.0" r="0.7" fill="#ffffff" />
+      <line x1="-7.0" y1="-222.0" x2="7.0" y2="-222.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-7.0" cy="-222.0" r="0.7" fill="#ffffff" />
+      <circle cx="7.0" cy="-222.0" r="0.7" fill="#ffffff" />
+      <line x1="-7.0" y1="-233.0" x2="7.0" y2="-233.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-7.0" cy="-233.0" r="0.7" fill="#ffffff" />
+      <circle cx="7.0" cy="-233.0" r="0.7" fill="#ffffff" />
+      <line x1="-7.0" y1="-244.0" x2="7.0" y2="-244.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-7.0" cy="-244.0" r="0.7" fill="#ffffff" />
+      <circle cx="7.0" cy="-244.0" r="0.7" fill="#ffffff" />
+      <line x1="-7.0" y1="-255.0" x2="7.0" y2="-255.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-7.0" cy="-255.0" r="0.7" fill="#ffffff" />
+      <circle cx="7.0" cy="-255.0" r="0.7" fill="#ffffff" />
+      <line x1="-7.0" y1="-266.0" x2="7.0" y2="-266.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-7.0" cy="-266.0" r="0.7" fill="#ffffff" />
+      <circle cx="7.0" cy="-266.0" r="0.7" fill="#ffffff" />
+      <line x1="-7.0" y1="-277.0" x2="7.0" y2="-277.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-7.0" cy="-277.0" r="0.7" fill="#ffffff" />
+      <circle cx="7.0" cy="-277.0" r="0.7" fill="#ffffff" />
+      <line x1="-7.0" y1="-288.0" x2="7.0" y2="-288.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-7.0" cy="-288.0" r="0.7" fill="#ffffff" />
+      <circle cx="7.0" cy="-288.0" r="0.7" fill="#ffffff" />
+      <line x1="-7.0" y1="-299.0" x2="7.0" y2="-299.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-7.0" cy="-299.0" r="0.7" fill="#ffffff" />
+      <circle cx="7.0" cy="-299.0" r="0.7" fill="#ffffff" />
+      <line x1="-7.0" y1="-310.0" x2="7.0" y2="-310.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-7.0" cy="-310.0" r="0.7" fill="#ffffff" />
+      <circle cx="7.0" cy="-310.0" r="0.7" fill="#ffffff" />
+      <line x1="-7.0" y1="-321.0" x2="7.0" y2="-321.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="-7.0" cy="-321.0" r="0.7" fill="#ffffff" />
+      <circle cx="7.0" cy="-321.0" r="0.7" fill="#ffffff" />
+      <circle cx="0.0" cy="-345.0" r="17.1" fill="url(#biolumSphereAura)" />
+      <circle cx="0.0" cy="-345.0" r="9.5" fill="url(#inflatosphereGrad)" stroke="#e0f2fe" stroke-width="1.2" filter="url(#softGlow)" />
+      <circle cx="-2.4" cy="-347.4" r="2.9" fill="#ffffff" opacity="0.85" />
+      <line x1="42.9" y1="-90" x2="42.9" y2="-343.5" stroke="url(#glassStemGrad)" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="42.9" y1="-90" x2="42.9" y2="-343.5" stroke="#ffffff" stroke-width="1.0" opacity="0.85" />
+      <line x1="35.9" y1="-101.0" x2="49.9" y2="-101.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="35.9" cy="-101.0" r="0.7" fill="#ffffff" />
+      <circle cx="49.9" cy="-101.0" r="0.7" fill="#ffffff" />
+      <line x1="35.9" y1="-112.0" x2="49.9" y2="-112.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="35.9" cy="-112.0" r="0.7" fill="#ffffff" />
+      <circle cx="49.9" cy="-112.0" r="0.7" fill="#ffffff" />
+      <line x1="35.9" y1="-123.0" x2="49.9" y2="-123.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="35.9" cy="-123.0" r="0.7" fill="#ffffff" />
+      <circle cx="49.9" cy="-123.0" r="0.7" fill="#ffffff" />
+      <line x1="35.9" y1="-134.0" x2="49.9" y2="-134.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="35.9" cy="-134.0" r="0.7" fill="#ffffff" />
+      <circle cx="49.9" cy="-134.0" r="0.7" fill="#ffffff" />
+      <line x1="35.9" y1="-145.0" x2="49.9" y2="-145.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="35.9" cy="-145.0" r="0.7" fill="#ffffff" />
+      <circle cx="49.9" cy="-145.0" r="0.7" fill="#ffffff" />
+      <line x1="35.9" y1="-156.0" x2="49.9" y2="-156.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="35.9" cy="-156.0" r="0.7" fill="#ffffff" />
+      <circle cx="49.9" cy="-156.0" r="0.7" fill="#ffffff" />
+      <line x1="35.9" y1="-167.0" x2="49.9" y2="-167.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="35.9" cy="-167.0" r="0.7" fill="#ffffff" />
+      <circle cx="49.9" cy="-167.0" r="0.7" fill="#ffffff" />
+      <line x1="35.9" y1="-178.0" x2="49.9" y2="-178.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="35.9" cy="-178.0" r="0.7" fill="#ffffff" />
+      <circle cx="49.9" cy="-178.0" r="0.7" fill="#ffffff" />
+      <line x1="35.9" y1="-189.0" x2="49.9" y2="-189.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="35.9" cy="-189.0" r="0.7" fill="#ffffff" />
+      <circle cx="49.9" cy="-189.0" r="0.7" fill="#ffffff" />
+      <line x1="35.9" y1="-200.0" x2="49.9" y2="-200.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="35.9" cy="-200.0" r="0.7" fill="#ffffff" />
+      <circle cx="49.9" cy="-200.0" r="0.7" fill="#ffffff" />
+      <line x1="35.9" y1="-211.0" x2="49.9" y2="-211.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="35.9" cy="-211.0" r="0.7" fill="#ffffff" />
+      <circle cx="49.9" cy="-211.0" r="0.7" fill="#ffffff" />
+      <line x1="35.9" y1="-222.0" x2="49.9" y2="-222.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="35.9" cy="-222.0" r="0.7" fill="#ffffff" />
+      <circle cx="49.9" cy="-222.0" r="0.7" fill="#ffffff" />
+      <line x1="35.9" y1="-233.0" x2="49.9" y2="-233.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="35.9" cy="-233.0" r="0.7" fill="#ffffff" />
+      <circle cx="49.9" cy="-233.0" r="0.7" fill="#ffffff" />
+      <line x1="35.9" y1="-244.0" x2="49.9" y2="-244.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="35.9" cy="-244.0" r="0.7" fill="#ffffff" />
+      <circle cx="49.9" cy="-244.0" r="0.7" fill="#ffffff" />
+      <line x1="35.9" y1="-255.0" x2="49.9" y2="-255.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="35.9" cy="-255.0" r="0.7" fill="#ffffff" />
+      <circle cx="49.9" cy="-255.0" r="0.7" fill="#ffffff" />
+      <line x1="35.9" y1="-266.0" x2="49.9" y2="-266.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="35.9" cy="-266.0" r="0.7" fill="#ffffff" />
+      <circle cx="49.9" cy="-266.0" r="0.7" fill="#ffffff" />
+      <line x1="35.9" y1="-277.0" x2="49.9" y2="-277.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="35.9" cy="-277.0" r="0.7" fill="#ffffff" />
+      <circle cx="49.9" cy="-277.0" r="0.7" fill="#ffffff" />
+      <line x1="35.9" y1="-288.0" x2="49.9" y2="-288.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="35.9" cy="-288.0" r="0.7" fill="#ffffff" />
+      <circle cx="49.9" cy="-288.0" r="0.7" fill="#ffffff" />
+      <line x1="35.9" y1="-299.0" x2="49.9" y2="-299.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="35.9" cy="-299.0" r="0.7" fill="#ffffff" />
+      <circle cx="49.9" cy="-299.0" r="0.7" fill="#ffffff" />
+      <line x1="35.9" y1="-310.0" x2="49.9" y2="-310.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="35.9" cy="-310.0" r="0.7" fill="#ffffff" />
+      <circle cx="49.9" cy="-310.0" r="0.7" fill="#ffffff" />
+      <line x1="35.9" y1="-321.0" x2="49.9" y2="-321.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="35.9" cy="-321.0" r="0.7" fill="#ffffff" />
+      <circle cx="49.9" cy="-321.0" r="0.7" fill="#ffffff" />
+      <circle cx="42.9" cy="-343.5" r="20.7" fill="url(#biolumSphereAura)" />
+      <circle cx="42.9" cy="-343.5" r="11.5" fill="url(#inflatosphereGrad)" stroke="#e0f2fe" stroke-width="1.2" filter="url(#softGlow)" />
+      <circle cx="40.0" cy="-346.4" r="3.4" fill="#ffffff" opacity="0.85" />
+      <line x1="85.7" y1="-90" x2="85.7" y2="-339.2" stroke="url(#glassStemGrad)" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="85.7" y1="-90" x2="85.7" y2="-339.2" stroke="#ffffff" stroke-width="1.0" opacity="0.85" />
+      <line x1="78.7" y1="-101.0" x2="92.7" y2="-101.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="78.7" cy="-101.0" r="0.7" fill="#ffffff" />
+      <circle cx="92.7" cy="-101.0" r="0.7" fill="#ffffff" />
+      <line x1="78.7" y1="-112.0" x2="92.7" y2="-112.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="78.7" cy="-112.0" r="0.7" fill="#ffffff" />
+      <circle cx="92.7" cy="-112.0" r="0.7" fill="#ffffff" />
+      <line x1="78.7" y1="-123.0" x2="92.7" y2="-123.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="78.7" cy="-123.0" r="0.7" fill="#ffffff" />
+      <circle cx="92.7" cy="-123.0" r="0.7" fill="#ffffff" />
+      <line x1="78.7" y1="-134.0" x2="92.7" y2="-134.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="78.7" cy="-134.0" r="0.7" fill="#ffffff" />
+      <circle cx="92.7" cy="-134.0" r="0.7" fill="#ffffff" />
+      <line x1="78.7" y1="-145.0" x2="92.7" y2="-145.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="78.7" cy="-145.0" r="0.7" fill="#ffffff" />
+      <circle cx="92.7" cy="-145.0" r="0.7" fill="#ffffff" />
+      <line x1="78.7" y1="-156.0" x2="92.7" y2="-156.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="78.7" cy="-156.0" r="0.7" fill="#ffffff" />
+      <circle cx="92.7" cy="-156.0" r="0.7" fill="#ffffff" />
+      <line x1="78.7" y1="-167.0" x2="92.7" y2="-167.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="78.7" cy="-167.0" r="0.7" fill="#ffffff" />
+      <circle cx="92.7" cy="-167.0" r="0.7" fill="#ffffff" />
+      <line x1="78.7" y1="-178.0" x2="92.7" y2="-178.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="78.7" cy="-178.0" r="0.7" fill="#ffffff" />
+      <circle cx="92.7" cy="-178.0" r="0.7" fill="#ffffff" />
+      <line x1="78.7" y1="-189.0" x2="92.7" y2="-189.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="78.7" cy="-189.0" r="0.7" fill="#ffffff" />
+      <circle cx="92.7" cy="-189.0" r="0.7" fill="#ffffff" />
+      <line x1="78.7" y1="-200.0" x2="92.7" y2="-200.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="78.7" cy="-200.0" r="0.7" fill="#ffffff" />
+      <circle cx="92.7" cy="-200.0" r="0.7" fill="#ffffff" />
+      <line x1="78.7" y1="-211.0" x2="92.7" y2="-211.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="78.7" cy="-211.0" r="0.7" fill="#ffffff" />
+      <circle cx="92.7" cy="-211.0" r="0.7" fill="#ffffff" />
+      <line x1="78.7" y1="-222.0" x2="92.7" y2="-222.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="78.7" cy="-222.0" r="0.7" fill="#ffffff" />
+      <circle cx="92.7" cy="-222.0" r="0.7" fill="#ffffff" />
+      <line x1="78.7" y1="-233.0" x2="92.7" y2="-233.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="78.7" cy="-233.0" r="0.7" fill="#ffffff" />
+      <circle cx="92.7" cy="-233.0" r="0.7" fill="#ffffff" />
+      <line x1="78.7" y1="-244.0" x2="92.7" y2="-244.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="78.7" cy="-244.0" r="0.7" fill="#ffffff" />
+      <circle cx="92.7" cy="-244.0" r="0.7" fill="#ffffff" />
+      <line x1="78.7" y1="-255.0" x2="92.7" y2="-255.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="78.7" cy="-255.0" r="0.7" fill="#ffffff" />
+      <circle cx="92.7" cy="-255.0" r="0.7" fill="#ffffff" />
+      <line x1="78.7" y1="-266.0" x2="92.7" y2="-266.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="78.7" cy="-266.0" r="0.7" fill="#ffffff" />
+      <circle cx="92.7" cy="-266.0" r="0.7" fill="#ffffff" />
+      <line x1="78.7" y1="-277.0" x2="92.7" y2="-277.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="78.7" cy="-277.0" r="0.7" fill="#ffffff" />
+      <circle cx="92.7" cy="-277.0" r="0.7" fill="#ffffff" />
+      <line x1="78.7" y1="-288.0" x2="92.7" y2="-288.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="78.7" cy="-288.0" r="0.7" fill="#ffffff" />
+      <circle cx="92.7" cy="-288.0" r="0.7" fill="#ffffff" />
+      <line x1="78.7" y1="-299.0" x2="92.7" y2="-299.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="78.7" cy="-299.0" r="0.7" fill="#ffffff" />
+      <circle cx="92.7" cy="-299.0" r="0.7" fill="#ffffff" />
+      <line x1="78.7" y1="-310.0" x2="92.7" y2="-310.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="78.7" cy="-310.0" r="0.7" fill="#ffffff" />
+      <circle cx="92.7" cy="-310.0" r="0.7" fill="#ffffff" />
+      <circle cx="85.7" cy="-339.2" r="17.1" fill="url(#biolumSphereAura)" />
+      <circle cx="85.7" cy="-339.2" r="9.5" fill="url(#inflatosphereGrad)" stroke="#e0f2fe" stroke-width="1.2" filter="url(#softGlow)" />
+      <circle cx="83.3" cy="-341.6" r="2.9" fill="#ffffff" opacity="0.85" />
+      <line x1="128.6" y1="-90" x2="128.6" y2="-332.2" stroke="url(#glassStemGrad)" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="128.6" y1="-90" x2="128.6" y2="-332.2" stroke="#ffffff" stroke-width="1.0" opacity="0.85" />
+      <line x1="121.6" y1="-101.0" x2="135.6" y2="-101.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="121.6" cy="-101.0" r="0.7" fill="#ffffff" />
+      <circle cx="135.6" cy="-101.0" r="0.7" fill="#ffffff" />
+      <line x1="121.6" y1="-112.0" x2="135.6" y2="-112.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="121.6" cy="-112.0" r="0.7" fill="#ffffff" />
+      <circle cx="135.6" cy="-112.0" r="0.7" fill="#ffffff" />
+      <line x1="121.6" y1="-123.0" x2="135.6" y2="-123.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="121.6" cy="-123.0" r="0.7" fill="#ffffff" />
+      <circle cx="135.6" cy="-123.0" r="0.7" fill="#ffffff" />
+      <line x1="121.6" y1="-134.0" x2="135.6" y2="-134.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="121.6" cy="-134.0" r="0.7" fill="#ffffff" />
+      <circle cx="135.6" cy="-134.0" r="0.7" fill="#ffffff" />
+      <line x1="121.6" y1="-145.0" x2="135.6" y2="-145.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="121.6" cy="-145.0" r="0.7" fill="#ffffff" />
+      <circle cx="135.6" cy="-145.0" r="0.7" fill="#ffffff" />
+      <line x1="121.6" y1="-156.0" x2="135.6" y2="-156.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="121.6" cy="-156.0" r="0.7" fill="#ffffff" />
+      <circle cx="135.6" cy="-156.0" r="0.7" fill="#ffffff" />
+      <line x1="121.6" y1="-167.0" x2="135.6" y2="-167.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="121.6" cy="-167.0" r="0.7" fill="#ffffff" />
+      <circle cx="135.6" cy="-167.0" r="0.7" fill="#ffffff" />
+      <line x1="121.6" y1="-178.0" x2="135.6" y2="-178.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="121.6" cy="-178.0" r="0.7" fill="#ffffff" />
+      <circle cx="135.6" cy="-178.0" r="0.7" fill="#ffffff" />
+      <line x1="121.6" y1="-189.0" x2="135.6" y2="-189.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="121.6" cy="-189.0" r="0.7" fill="#ffffff" />
+      <circle cx="135.6" cy="-189.0" r="0.7" fill="#ffffff" />
+      <line x1="121.6" y1="-200.0" x2="135.6" y2="-200.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="121.6" cy="-200.0" r="0.7" fill="#ffffff" />
+      <circle cx="135.6" cy="-200.0" r="0.7" fill="#ffffff" />
+      <line x1="121.6" y1="-211.0" x2="135.6" y2="-211.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="121.6" cy="-211.0" r="0.7" fill="#ffffff" />
+      <circle cx="135.6" cy="-211.0" r="0.7" fill="#ffffff" />
+      <line x1="121.6" y1="-222.0" x2="135.6" y2="-222.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="121.6" cy="-222.0" r="0.7" fill="#ffffff" />
+      <circle cx="135.6" cy="-222.0" r="0.7" fill="#ffffff" />
+      <line x1="121.6" y1="-233.0" x2="135.6" y2="-233.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="121.6" cy="-233.0" r="0.7" fill="#ffffff" />
+      <circle cx="135.6" cy="-233.0" r="0.7" fill="#ffffff" />
+      <line x1="121.6" y1="-244.0" x2="135.6" y2="-244.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="121.6" cy="-244.0" r="0.7" fill="#ffffff" />
+      <circle cx="135.6" cy="-244.0" r="0.7" fill="#ffffff" />
+      <line x1="121.6" y1="-255.0" x2="135.6" y2="-255.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="121.6" cy="-255.0" r="0.7" fill="#ffffff" />
+      <circle cx="135.6" cy="-255.0" r="0.7" fill="#ffffff" />
+      <line x1="121.6" y1="-266.0" x2="135.6" y2="-266.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="121.6" cy="-266.0" r="0.7" fill="#ffffff" />
+      <circle cx="135.6" cy="-266.0" r="0.7" fill="#ffffff" />
+      <line x1="121.6" y1="-277.0" x2="135.6" y2="-277.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="121.6" cy="-277.0" r="0.7" fill="#ffffff" />
+      <circle cx="135.6" cy="-277.0" r="0.7" fill="#ffffff" />
+      <line x1="121.6" y1="-288.0" x2="135.6" y2="-288.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="121.6" cy="-288.0" r="0.7" fill="#ffffff" />
+      <circle cx="135.6" cy="-288.0" r="0.7" fill="#ffffff" />
+      <line x1="121.6" y1="-299.0" x2="135.6" y2="-299.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="121.6" cy="-299.0" r="0.7" fill="#ffffff" />
+      <circle cx="135.6" cy="-299.0" r="0.7" fill="#ffffff" />
+      <line x1="121.6" y1="-310.0" x2="135.6" y2="-310.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="121.6" cy="-310.0" r="0.7" fill="#ffffff" />
+      <circle cx="135.6" cy="-310.0" r="0.7" fill="#ffffff" />
+      <circle cx="128.6" cy="-332.2" r="20.7" fill="url(#biolumSphereAura)" />
+      <circle cx="128.6" cy="-332.2" r="11.5" fill="url(#inflatosphereGrad)" stroke="#e0f2fe" stroke-width="1.2" filter="url(#softGlow)" />
+      <circle cx="125.7" cy="-335.0" r="3.4" fill="#ffffff" opacity="0.85" />
+      <line x1="171.4" y1="-90" x2="171.4" y2="-322.7" stroke="url(#glassStemGrad)" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="171.4" y1="-90" x2="171.4" y2="-322.7" stroke="#ffffff" stroke-width="1.0" opacity="0.85" />
+      <line x1="164.4" y1="-101.0" x2="178.4" y2="-101.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="164.4" cy="-101.0" r="0.7" fill="#ffffff" />
+      <circle cx="178.4" cy="-101.0" r="0.7" fill="#ffffff" />
+      <line x1="164.4" y1="-112.0" x2="178.4" y2="-112.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="164.4" cy="-112.0" r="0.7" fill="#ffffff" />
+      <circle cx="178.4" cy="-112.0" r="0.7" fill="#ffffff" />
+      <line x1="164.4" y1="-123.0" x2="178.4" y2="-123.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="164.4" cy="-123.0" r="0.7" fill="#ffffff" />
+      <circle cx="178.4" cy="-123.0" r="0.7" fill="#ffffff" />
+      <line x1="164.4" y1="-134.0" x2="178.4" y2="-134.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="164.4" cy="-134.0" r="0.7" fill="#ffffff" />
+      <circle cx="178.4" cy="-134.0" r="0.7" fill="#ffffff" />
+      <line x1="164.4" y1="-145.0" x2="178.4" y2="-145.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="164.4" cy="-145.0" r="0.7" fill="#ffffff" />
+      <circle cx="178.4" cy="-145.0" r="0.7" fill="#ffffff" />
+      <line x1="164.4" y1="-156.0" x2="178.4" y2="-156.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="164.4" cy="-156.0" r="0.7" fill="#ffffff" />
+      <circle cx="178.4" cy="-156.0" r="0.7" fill="#ffffff" />
+      <line x1="164.4" y1="-167.0" x2="178.4" y2="-167.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="164.4" cy="-167.0" r="0.7" fill="#ffffff" />
+      <circle cx="178.4" cy="-167.0" r="0.7" fill="#ffffff" />
+      <line x1="164.4" y1="-178.0" x2="178.4" y2="-178.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="164.4" cy="-178.0" r="0.7" fill="#ffffff" />
+      <circle cx="178.4" cy="-178.0" r="0.7" fill="#ffffff" />
+      <line x1="164.4" y1="-189.0" x2="178.4" y2="-189.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="164.4" cy="-189.0" r="0.7" fill="#ffffff" />
+      <circle cx="178.4" cy="-189.0" r="0.7" fill="#ffffff" />
+      <line x1="164.4" y1="-200.0" x2="178.4" y2="-200.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="164.4" cy="-200.0" r="0.7" fill="#ffffff" />
+      <circle cx="178.4" cy="-200.0" r="0.7" fill="#ffffff" />
+      <line x1="164.4" y1="-211.0" x2="178.4" y2="-211.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="164.4" cy="-211.0" r="0.7" fill="#ffffff" />
+      <circle cx="178.4" cy="-211.0" r="0.7" fill="#ffffff" />
+      <line x1="164.4" y1="-222.0" x2="178.4" y2="-222.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="164.4" cy="-222.0" r="0.7" fill="#ffffff" />
+      <circle cx="178.4" cy="-222.0" r="0.7" fill="#ffffff" />
+      <line x1="164.4" y1="-233.0" x2="178.4" y2="-233.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="164.4" cy="-233.0" r="0.7" fill="#ffffff" />
+      <circle cx="178.4" cy="-233.0" r="0.7" fill="#ffffff" />
+      <line x1="164.4" y1="-244.0" x2="178.4" y2="-244.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="164.4" cy="-244.0" r="0.7" fill="#ffffff" />
+      <circle cx="178.4" cy="-244.0" r="0.7" fill="#ffffff" />
+      <line x1="164.4" y1="-255.0" x2="178.4" y2="-255.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="164.4" cy="-255.0" r="0.7" fill="#ffffff" />
+      <circle cx="178.4" cy="-255.0" r="0.7" fill="#ffffff" />
+      <line x1="164.4" y1="-266.0" x2="178.4" y2="-266.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="164.4" cy="-266.0" r="0.7" fill="#ffffff" />
+      <circle cx="178.4" cy="-266.0" r="0.7" fill="#ffffff" />
+      <line x1="164.4" y1="-277.0" x2="178.4" y2="-277.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="164.4" cy="-277.0" r="0.7" fill="#ffffff" />
+      <circle cx="178.4" cy="-277.0" r="0.7" fill="#ffffff" />
+      <line x1="164.4" y1="-288.0" x2="178.4" y2="-288.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="164.4" cy="-288.0" r="0.7" fill="#ffffff" />
+      <circle cx="178.4" cy="-288.0" r="0.7" fill="#ffffff" />
+      <line x1="164.4" y1="-299.0" x2="178.4" y2="-299.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="164.4" cy="-299.0" r="0.7" fill="#ffffff" />
+      <circle cx="178.4" cy="-299.0" r="0.7" fill="#ffffff" />
+      <circle cx="171.4" cy="-322.7" r="17.1" fill="url(#biolumSphereAura)" />
+      <circle cx="171.4" cy="-322.7" r="9.5" fill="url(#inflatosphereGrad)" stroke="#e0f2fe" stroke-width="1.2" filter="url(#softGlow)" />
+      <circle cx="169.1" cy="-325.1" r="2.9" fill="#ffffff" opacity="0.85" />
+      <line x1="214.3" y1="-90" x2="214.3" y2="-311.2" stroke="url(#glassStemGrad)" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="214.3" y1="-90" x2="214.3" y2="-311.2" stroke="#ffffff" stroke-width="1.0" opacity="0.85" />
+      <line x1="207.3" y1="-101.0" x2="221.3" y2="-101.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="207.3" cy="-101.0" r="0.7" fill="#ffffff" />
+      <circle cx="221.3" cy="-101.0" r="0.7" fill="#ffffff" />
+      <line x1="207.3" y1="-112.0" x2="221.3" y2="-112.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="207.3" cy="-112.0" r="0.7" fill="#ffffff" />
+      <circle cx="221.3" cy="-112.0" r="0.7" fill="#ffffff" />
+      <line x1="207.3" y1="-123.0" x2="221.3" y2="-123.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="207.3" cy="-123.0" r="0.7" fill="#ffffff" />
+      <circle cx="221.3" cy="-123.0" r="0.7" fill="#ffffff" />
+      <line x1="207.3" y1="-134.0" x2="221.3" y2="-134.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="207.3" cy="-134.0" r="0.7" fill="#ffffff" />
+      <circle cx="221.3" cy="-134.0" r="0.7" fill="#ffffff" />
+      <line x1="207.3" y1="-145.0" x2="221.3" y2="-145.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="207.3" cy="-145.0" r="0.7" fill="#ffffff" />
+      <circle cx="221.3" cy="-145.0" r="0.7" fill="#ffffff" />
+      <line x1="207.3" y1="-156.0" x2="221.3" y2="-156.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="207.3" cy="-156.0" r="0.7" fill="#ffffff" />
+      <circle cx="221.3" cy="-156.0" r="0.7" fill="#ffffff" />
+      <line x1="207.3" y1="-167.0" x2="221.3" y2="-167.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="207.3" cy="-167.0" r="0.7" fill="#ffffff" />
+      <circle cx="221.3" cy="-167.0" r="0.7" fill="#ffffff" />
+      <line x1="207.3" y1="-178.0" x2="221.3" y2="-178.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="207.3" cy="-178.0" r="0.7" fill="#ffffff" />
+      <circle cx="221.3" cy="-178.0" r="0.7" fill="#ffffff" />
+      <line x1="207.3" y1="-189.0" x2="221.3" y2="-189.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="207.3" cy="-189.0" r="0.7" fill="#ffffff" />
+      <circle cx="221.3" cy="-189.0" r="0.7" fill="#ffffff" />
+      <line x1="207.3" y1="-200.0" x2="221.3" y2="-200.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="207.3" cy="-200.0" r="0.7" fill="#ffffff" />
+      <circle cx="221.3" cy="-200.0" r="0.7" fill="#ffffff" />
+      <line x1="207.3" y1="-211.0" x2="221.3" y2="-211.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="207.3" cy="-211.0" r="0.7" fill="#ffffff" />
+      <circle cx="221.3" cy="-211.0" r="0.7" fill="#ffffff" />
+      <line x1="207.3" y1="-222.0" x2="221.3" y2="-222.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="207.3" cy="-222.0" r="0.7" fill="#ffffff" />
+      <circle cx="221.3" cy="-222.0" r="0.7" fill="#ffffff" />
+      <line x1="207.3" y1="-233.0" x2="221.3" y2="-233.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="207.3" cy="-233.0" r="0.7" fill="#ffffff" />
+      <circle cx="221.3" cy="-233.0" r="0.7" fill="#ffffff" />
+      <line x1="207.3" y1="-244.0" x2="221.3" y2="-244.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="207.3" cy="-244.0" r="0.7" fill="#ffffff" />
+      <circle cx="221.3" cy="-244.0" r="0.7" fill="#ffffff" />
+      <line x1="207.3" y1="-255.0" x2="221.3" y2="-255.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="207.3" cy="-255.0" r="0.7" fill="#ffffff" />
+      <circle cx="221.3" cy="-255.0" r="0.7" fill="#ffffff" />
+      <line x1="207.3" y1="-266.0" x2="221.3" y2="-266.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="207.3" cy="-266.0" r="0.7" fill="#ffffff" />
+      <circle cx="221.3" cy="-266.0" r="0.7" fill="#ffffff" />
+      <line x1="207.3" y1="-277.0" x2="221.3" y2="-277.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="207.3" cy="-277.0" r="0.7" fill="#ffffff" />
+      <circle cx="221.3" cy="-277.0" r="0.7" fill="#ffffff" />
+      <line x1="207.3" y1="-288.0" x2="221.3" y2="-288.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="207.3" cy="-288.0" r="0.7" fill="#ffffff" />
+      <circle cx="221.3" cy="-288.0" r="0.7" fill="#ffffff" />
+      <circle cx="214.3" cy="-311.2" r="20.7" fill="url(#biolumSphereAura)" />
+      <circle cx="214.3" cy="-311.2" r="11.5" fill="url(#inflatosphereGrad)" stroke="#e0f2fe" stroke-width="1.2" filter="url(#softGlow)" />
+      <circle cx="211.4" cy="-314.0" r="3.4" fill="#ffffff" opacity="0.85" />
+      <line x1="257.1" y1="-90" x2="257.1" y2="-298.0" stroke="url(#glassStemGrad)" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="257.1" y1="-90" x2="257.1" y2="-298.0" stroke="#ffffff" stroke-width="1.0" opacity="0.85" />
+      <line x1="250.1" y1="-101.0" x2="264.1" y2="-101.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="250.1" cy="-101.0" r="0.7" fill="#ffffff" />
+      <circle cx="264.1" cy="-101.0" r="0.7" fill="#ffffff" />
+      <line x1="250.1" y1="-112.0" x2="264.1" y2="-112.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="250.1" cy="-112.0" r="0.7" fill="#ffffff" />
+      <circle cx="264.1" cy="-112.0" r="0.7" fill="#ffffff" />
+      <line x1="250.1" y1="-123.0" x2="264.1" y2="-123.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="250.1" cy="-123.0" r="0.7" fill="#ffffff" />
+      <circle cx="264.1" cy="-123.0" r="0.7" fill="#ffffff" />
+      <line x1="250.1" y1="-134.0" x2="264.1" y2="-134.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="250.1" cy="-134.0" r="0.7" fill="#ffffff" />
+      <circle cx="264.1" cy="-134.0" r="0.7" fill="#ffffff" />
+      <line x1="250.1" y1="-145.0" x2="264.1" y2="-145.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="250.1" cy="-145.0" r="0.7" fill="#ffffff" />
+      <circle cx="264.1" cy="-145.0" r="0.7" fill="#ffffff" />
+      <line x1="250.1" y1="-156.0" x2="264.1" y2="-156.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="250.1" cy="-156.0" r="0.7" fill="#ffffff" />
+      <circle cx="264.1" cy="-156.0" r="0.7" fill="#ffffff" />
+      <line x1="250.1" y1="-167.0" x2="264.1" y2="-167.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="250.1" cy="-167.0" r="0.7" fill="#ffffff" />
+      <circle cx="264.1" cy="-167.0" r="0.7" fill="#ffffff" />
+      <line x1="250.1" y1="-178.0" x2="264.1" y2="-178.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="250.1" cy="-178.0" r="0.7" fill="#ffffff" />
+      <circle cx="264.1" cy="-178.0" r="0.7" fill="#ffffff" />
+      <line x1="250.1" y1="-189.0" x2="264.1" y2="-189.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="250.1" cy="-189.0" r="0.7" fill="#ffffff" />
+      <circle cx="264.1" cy="-189.0" r="0.7" fill="#ffffff" />
+      <line x1="250.1" y1="-200.0" x2="264.1" y2="-200.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="250.1" cy="-200.0" r="0.7" fill="#ffffff" />
+      <circle cx="264.1" cy="-200.0" r="0.7" fill="#ffffff" />
+      <line x1="250.1" y1="-211.0" x2="264.1" y2="-211.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="250.1" cy="-211.0" r="0.7" fill="#ffffff" />
+      <circle cx="264.1" cy="-211.0" r="0.7" fill="#ffffff" />
+      <line x1="250.1" y1="-222.0" x2="264.1" y2="-222.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="250.1" cy="-222.0" r="0.7" fill="#ffffff" />
+      <circle cx="264.1" cy="-222.0" r="0.7" fill="#ffffff" />
+      <line x1="250.1" y1="-233.0" x2="264.1" y2="-233.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="250.1" cy="-233.0" r="0.7" fill="#ffffff" />
+      <circle cx="264.1" cy="-233.0" r="0.7" fill="#ffffff" />
+      <line x1="250.1" y1="-244.0" x2="264.1" y2="-244.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="250.1" cy="-244.0" r="0.7" fill="#ffffff" />
+      <circle cx="264.1" cy="-244.0" r="0.7" fill="#ffffff" />
+      <line x1="250.1" y1="-255.0" x2="264.1" y2="-255.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="250.1" cy="-255.0" r="0.7" fill="#ffffff" />
+      <circle cx="264.1" cy="-255.0" r="0.7" fill="#ffffff" />
+      <line x1="250.1" y1="-266.0" x2="264.1" y2="-266.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="250.1" cy="-266.0" r="0.7" fill="#ffffff" />
+      <circle cx="264.1" cy="-266.0" r="0.7" fill="#ffffff" />
+      <line x1="250.1" y1="-277.0" x2="264.1" y2="-277.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="250.1" cy="-277.0" r="0.7" fill="#ffffff" />
+      <circle cx="264.1" cy="-277.0" r="0.7" fill="#ffffff" />
+      <circle cx="257.1" cy="-298.0" r="17.1" fill="url(#biolumSphereAura)" />
+      <circle cx="257.1" cy="-298.0" r="9.5" fill="url(#inflatosphereGrad)" stroke="#e0f2fe" stroke-width="1.2" filter="url(#softGlow)" />
+      <circle cx="254.8" cy="-300.4" r="2.9" fill="#ffffff" opacity="0.85" />
+      <line x1="300.0" y1="-90" x2="300.0" y2="-283.8" stroke="url(#glassStemGrad)" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="300.0" y1="-90" x2="300.0" y2="-283.8" stroke="#ffffff" stroke-width="1.0" opacity="0.85" />
+      <line x1="293.0" y1="-101.0" x2="307.0" y2="-101.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="293.0" cy="-101.0" r="0.7" fill="#ffffff" />
+      <circle cx="307.0" cy="-101.0" r="0.7" fill="#ffffff" />
+      <line x1="293.0" y1="-112.0" x2="307.0" y2="-112.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="293.0" cy="-112.0" r="0.7" fill="#ffffff" />
+      <circle cx="307.0" cy="-112.0" r="0.7" fill="#ffffff" />
+      <line x1="293.0" y1="-123.0" x2="307.0" y2="-123.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="293.0" cy="-123.0" r="0.7" fill="#ffffff" />
+      <circle cx="307.0" cy="-123.0" r="0.7" fill="#ffffff" />
+      <line x1="293.0" y1="-134.0" x2="307.0" y2="-134.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="293.0" cy="-134.0" r="0.7" fill="#ffffff" />
+      <circle cx="307.0" cy="-134.0" r="0.7" fill="#ffffff" />
+      <line x1="293.0" y1="-145.0" x2="307.0" y2="-145.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="293.0" cy="-145.0" r="0.7" fill="#ffffff" />
+      <circle cx="307.0" cy="-145.0" r="0.7" fill="#ffffff" />
+      <line x1="293.0" y1="-156.0" x2="307.0" y2="-156.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="293.0" cy="-156.0" r="0.7" fill="#ffffff" />
+      <circle cx="307.0" cy="-156.0" r="0.7" fill="#ffffff" />
+      <line x1="293.0" y1="-167.0" x2="307.0" y2="-167.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="293.0" cy="-167.0" r="0.7" fill="#ffffff" />
+      <circle cx="307.0" cy="-167.0" r="0.7" fill="#ffffff" />
+      <line x1="293.0" y1="-178.0" x2="307.0" y2="-178.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="293.0" cy="-178.0" r="0.7" fill="#ffffff" />
+      <circle cx="307.0" cy="-178.0" r="0.7" fill="#ffffff" />
+      <line x1="293.0" y1="-189.0" x2="307.0" y2="-189.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="293.0" cy="-189.0" r="0.7" fill="#ffffff" />
+      <circle cx="307.0" cy="-189.0" r="0.7" fill="#ffffff" />
+      <line x1="293.0" y1="-200.0" x2="307.0" y2="-200.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="293.0" cy="-200.0" r="0.7" fill="#ffffff" />
+      <circle cx="307.0" cy="-200.0" r="0.7" fill="#ffffff" />
+      <line x1="293.0" y1="-211.0" x2="307.0" y2="-211.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="293.0" cy="-211.0" r="0.7" fill="#ffffff" />
+      <circle cx="307.0" cy="-211.0" r="0.7" fill="#ffffff" />
+      <line x1="293.0" y1="-222.0" x2="307.0" y2="-222.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="293.0" cy="-222.0" r="0.7" fill="#ffffff" />
+      <circle cx="307.0" cy="-222.0" r="0.7" fill="#ffffff" />
+      <line x1="293.0" y1="-233.0" x2="307.0" y2="-233.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="293.0" cy="-233.0" r="0.7" fill="#ffffff" />
+      <circle cx="307.0" cy="-233.0" r="0.7" fill="#ffffff" />
+      <line x1="293.0" y1="-244.0" x2="307.0" y2="-244.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="293.0" cy="-244.0" r="0.7" fill="#ffffff" />
+      <circle cx="307.0" cy="-244.0" r="0.7" fill="#ffffff" />
+      <line x1="293.0" y1="-255.0" x2="307.0" y2="-255.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="293.0" cy="-255.0" r="0.7" fill="#ffffff" />
+      <circle cx="307.0" cy="-255.0" r="0.7" fill="#ffffff" />
+      <line x1="293.0" y1="-266.0" x2="307.0" y2="-266.0" stroke="#bae6fd" stroke-width="0.6" opacity="0.75" />
+      <circle cx="293.0" cy="-266.0" r="0.7" fill="#ffffff" />
+      <circle cx="307.0" cy="-266.0" r="0.7" fill="#ffffff" />
+      <circle cx="300.0" cy="-283.8" r="20.7" fill="url(#biolumSphereAura)" />
+      <circle cx="300.0" cy="-283.8" r="11.5" fill="url(#inflatosphereGrad)" stroke="#e0f2fe" stroke-width="1.2" filter="url(#softGlow)" />
+      <circle cx="297.1" cy="-286.7" r="3.4" fill="#ffffff" opacity="0.85" />
+    </g>
+    <circle cx="500" cy="180" r="3" fill="#38bdf8" />
+    <polyline points="500,180 500,120 380,120" fill="none" stroke="#38bdf8" stroke-width="0.9" />
+    <text x="375" y="113" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#38bdf8" text-anchor="end">TERMINAL INFLATO-SPHERES (SPERMATOPHORES)</text>
+    <text x="375" y="128" font-family="DejaVu Sans Mono" font-size="8.5" fill="#cbd5e1" text-anchor="end">Swollen apical capsules producing encapsulated gamete packets</text>
+    <text x="375" y="140" font-family="DejaVu Sans Mono" font-size="8.5" fill="#94a3b8" text-anchor="end">Elevated high above seabed boundary layer to disperse on abyssal currents</text>
+    <circle cx="380" cy="280" r="3" fill="#bae6fd" />
+    <polyline points="380,280 320,280 220,280" fill="none" stroke="#bae6fd" stroke-width="0.9" />
+    <text x="215" y="273" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#bae6fd" text-anchor="end">VELCRO-LIKE ANCHORATE ISOCHELAE</text>
+    <text x="215" y="288" font-family="DejaVu Sans Mono" font-size="8.5" fill="#cbd5e1" text-anchor="end">Dense micro-spicule arrays coating every vertical harp vane</text>
+    <text x="215" y="300" font-family="DejaVu Sans Mono" font-size="8.5" fill="#94a3b8" text-anchor="end">Entangles passing bathypelagic amphipods and copepods</text>
+    <circle cx="700" cy="375" r="3" fill="#7dd3fc" />
+    <polyline points="700,375 760,375 830,375" fill="none" stroke="#7dd3fc" stroke-width="0.9" />
+    <text x="835" y="368" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#7dd3fc" text-anchor="start">HORIZONTAL STOLON RUNNER</text>
+    <text x="835" y="383" font-family="DejaVu Sans Mono" font-size="8.5" fill="#cbd5e1" text-anchor="start">Bilateral silica axis maximizing cross-current capture surface</text>
+    <text x="835" y="395" font-family="DejaVu Sans Mono" font-size="8.5" fill="#94a3b8" text-anchor="start">Forms a natural concert harp array oriented into abyssal flow</text>
+    <g id="scale_bar_fig2" transform="translate(680, 480)">
+      <line x1="0" y1="0" x2="150" y2="0" stroke="#38bdf8" stroke-width="1.5" />
+      <line x1="0" y1="-5" x2="0" y2="5" stroke="#38bdf8" stroke-width="1.5" />
+      <line x1="75" y1="-3" x2="75" y2="3" stroke="#38bdf8" stroke-width="1.0" />
+      <line x1="150" y1="-5" x2="150" y2="5" stroke="#38bdf8" stroke-width="1.5" />
+      <text x="75" y="-8" font-family="DejaVu Sans Mono" font-size="8.5" fill="#38bdf8" text-anchor="middle">50.0 cm STOLON HORIZONTAL SPAN</text>
+    </g>
+  </g>
+  <!-- ==================== RIGHT PANEL: 20-STRATUM STRATIGRAPHY ==================== -->
+  <g id="stratigraphy_panel" transform="translate(1080, 52)">
+    <rect x="0" y="0" width="460" height="1090" fill="#050b14" stroke="#1e293b" stroke-width="1.2" rx="4" />
+    <text x="20" y="28" font-family="DejaVu Sans Mono" font-size="12" font-weight="bold" fill="#38bdf8">HADAL SEDIMENT ARCHIVE // CORE HORIZON XX</text>
+    <text x="20" y="44" font-family="DejaVu Sans Mono" font-size="9" fill="#94a3b8">CUMULATIVE STRATIGRAPHIC COLUMN (DEC 03 - DEC 25, 2026)</text>
+    <text x="20" y="58" font-family="DejaVu Sans Mono" font-size="9" fill="#64748b">CONTINUOUS DEPOSITIONAL THICKNESS: 88.4 cm // 20 HORIZONS</text>
+    <line x1="20" y1="68" x2="440" y2="68" stroke="#334155" stroke-width="1" />
+    <rect x="15" y="85" width="430" height="44" fill="#0c1a2e" stroke="#f43f5e" stroke-width="1.5" rx="3" />
+    <rect x="20" y="89" width="6" height="36" fill="#f43f5e" rx="1" />
+    <rect x="28" y="89" width="4" height="36" fill="#38bdf8" rx="1" />
+    <text x="40" y="101" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#f43f5e">STRATUM XX // 2026-12-25</text>
+    <text x="435" y="101" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.6 cm</text>
+    <text x="40" y="114" font-family="DejaVu Sans Mono" font-size="8" fill="#cbd5e1">Colossal squid chitin hooks &amp; Chondrocladia spicules</text>
+    <text x="40" y="124" font-family="DejaVu Sans Mono" font-size="7.5" fill="#64748b">HORIZON DEPTH: 0.0–3.6 cm</text>
+    <rect x="15" y="134" width="430" height="44" fill="#060a12" stroke="#1e293b" stroke-width="0.6" rx="3" />
+    <rect x="20" y="138" width="6" height="36" fill="#cbd5e1" rx="1" />
+    <rect x="28" y="138" width="4" height="36" fill="#fda4af" rx="1" />
+    <text x="40" y="150" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#cbd5e1">STRATUM XIX // 2026-12-24</text>
+    <text x="435" y="150" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.4 cm</text>
+    <text x="40" y="163" font-family="DejaVu Sans Mono" font-size="8" fill="#cbd5e1">Hatchetfish guanine mirrors &amp; Umbellula sclerites</text>
+    <text x="40" y="173" font-family="DejaVu Sans Mono" font-size="7.5" fill="#64748b">HORIZON DEPTH: 3.6–7.0 cm</text>
+    <rect x="15" y="183" width="430" height="44" fill="#080f1a" stroke="#1e293b" stroke-width="0.6" rx="3" />
+    <rect x="20" y="187" width="6" height="36" fill="#fb7185" rx="1" />
+    <rect x="28" y="187" width="4" height="36" fill="#c084fc" rx="1" />
+    <text x="40" y="199" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#fb7185">STRATUM XVIII // 2026-12-23</text>
+    <text x="435" y="199" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.5 cm</text>
+    <text x="40" y="212" font-family="DejaVu Sans Mono" font-size="8" fill="#cbd5e1">Strawberry squid rhodopsin &amp; Dumbo cirri collagen</text>
+    <text x="40" y="222" font-family="DejaVu Sans Mono" font-size="7.5" fill="#64748b">HORIZON DEPTH: 7.0–10.5 cm</text>
+    <rect x="15" y="232" width="430" height="44" fill="#060a12" stroke="#1e293b" stroke-width="0.6" rx="3" />
+    <rect x="20" y="236" width="6" height="36" fill="#94a3b8" rx="1" />
+    <rect x="28" y="236" width="4" height="36" fill="#5eead4" rx="1" />
+    <text x="40" y="248" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#94a3b8">STRATUM XVII // 2026-12-22</text>
+    <text x="435" y="248" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.6 cm</text>
+    <text x="40" y="261" font-family="DejaVu Sans Mono" font-size="8" fill="#cbd5e1">Viperfish enameloid &amp; stalked crinoid calcite</text>
+    <text x="40" y="271" font-family="DejaVu Sans Mono" font-size="7.5" fill="#64748b">HORIZON DEPTH: 10.5–14.1 cm</text>
+    <rect x="15" y="281" width="430" height="44" fill="#080f1a" stroke="#1e293b" stroke-width="0.6" rx="3" />
+    <rect x="20" y="285" width="6" height="36" fill="#38bdf8" rx="1" />
+    <rect x="28" y="285" width="4" height="36" fill="#fde047" rx="1" />
+    <text x="40" y="297" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#38bdf8">STRATUM XVI // 2026-12-21</text>
+    <text x="435" y="297" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.5 cm</text>
+    <text x="40" y="310" font-family="DejaVu Sans Mono" font-size="8" fill="#cbd5e1">Chimaera squalene &amp; Yeti crab bacterial fleece</text>
+    <text x="40" y="320" font-family="DejaVu Sans Mono" font-size="7.5" fill="#64748b">HORIZON DEPTH: 14.1–17.6 cm</text>
+    <rect x="15" y="330" width="430" height="44" fill="#060a12" stroke="#1e293b" stroke-width="0.6" rx="3" />
+    <rect x="20" y="334" width="6" height="36" fill="#e2e8f0" rx="1" />
+    <rect x="28" y="334" width="4" height="36" fill="#ea580c" rx="1" />
+    <text x="40" y="346" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#e2e8f0">STRATUM XV // 2026-12-20</text>
+    <text x="435" y="346" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.2 cm</text>
+    <text x="40" y="359" font-family="DejaVu Sans Mono" font-size="8" fill="#cbd5e1">Oarfish guanine &amp; Pycnogonid chitin micro-fibrils</text>
+    <text x="40" y="369" font-family="DejaVu Sans Mono" font-size="7.5" fill="#64748b">HORIZON DEPTH: 17.6–20.8 cm</text>
+    <rect x="15" y="379" width="430" height="44" fill="#080f1a" stroke="#1e293b" stroke-width="0.6" rx="3" />
+    <rect x="20" y="383" width="6" height="36" fill="#475569" rx="1" />
+    <rect x="28" y="383" width="4" height="36" fill="#38bdf8" rx="1" />
+    <text x="40" y="395" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#475569">STRATUM XIV // 2026-12-18</text>
+    <text x="435" y="395" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.2 cm</text>
+    <text x="40" y="408" font-family="DejaVu Sans Mono" font-size="8" fill="#cbd5e1">Ferrous iron-sulfide &amp; symbiotic Photobacterium</text>
+    <text x="40" y="418" font-family="DejaVu Sans Mono" font-size="7.5" fill="#64748b">HORIZON DEPTH: 20.8–24.0 cm</text>
+    <rect x="15" y="428" width="430" height="44" fill="#060a12" stroke="#1e293b" stroke-width="0.6" rx="3" />
+    <rect x="20" y="432" width="6" height="36" fill="#dc2626" rx="1" />
+    <rect x="28" y="432" width="4" height="36" fill="#94a3b8" rx="1" />
+    <text x="40" y="444" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#dc2626">STRATUM XIII // 2026-12-17</text>
+    <text x="435" y="444" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.2 cm</text>
+    <text x="40" y="457" font-family="DejaVu Sans Mono" font-size="8" fill="#cbd5e1">Malacosteid 705nm retinoids &amp; Bathynomus chitin</text>
+    <text x="40" y="467" font-family="DejaVu Sans Mono" font-size="7.5" fill="#64748b">HORIZON DEPTH: 24.0–27.2 cm</text>
+    <rect x="15" y="477" width="430" height="44" fill="#080f1a" stroke="#1e293b" stroke-width="0.6" rx="3" />
+    <rect x="20" y="481" width="6" height="36" fill="#881337" rx="1" />
+    <rect x="28" y="481" width="4" height="36" fill="#f43f5e" rx="1" />
+    <text x="40" y="493" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#881337">STRATUM XII // 2026-12-16</text>
+    <text x="435" y="493" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.2 cm</text>
+    <text x="40" y="506" font-family="DejaVu Sans Mono" font-size="8" fill="#cbd5e1">Scyphozoan mesoglea &amp; Eurypharynx caudal luciferin</text>
+    <text x="40" y="516" font-family="DejaVu Sans Mono" font-size="7.5" fill="#64748b">HORIZON DEPTH: 27.2–30.4 cm</text>
+    <rect x="15" y="526" width="430" height="44" fill="#060a12" stroke="#1e293b" stroke-width="0.6" rx="3" />
+    <rect x="20" y="530" width="6" height="36" fill="#f59e0b" rx="1" />
+    <rect x="28" y="530" width="4" height="36" fill="#10b981" rx="1" />
+    <text x="40" y="542" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#f59e0b">STRATUM XI // 2026-12-15</text>
+    <text x="435" y="542" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.2 cm</text>
+    <text x="40" y="555" font-family="DejaVu Sans Mono" font-size="8" fill="#cbd5e1">Magnapinna gladius &amp; Macropinna emerald lenses</text>
+    <text x="40" y="565" font-family="DejaVu Sans Mono" font-size="7.5" fill="#64748b">HORIZON DEPTH: 30.4–33.6 cm</text>
+    <rect x="15" y="575" width="430" height="44" fill="#080f1a" stroke="#1e293b" stroke-width="0.6" rx="3" />
+    <rect x="20" y="579" width="6" height="36" fill="#bae6fd" rx="1" />
+    <rect x="28" y="579" width="4" height="36" fill="#e879f9" rx="1" />
+    <text x="40" y="591" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#bae6fd">STRATUM X // 2026-12-13</text>
+    <text x="435" y="591" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.5 cm</text>
+    <text x="40" y="604" font-family="DejaVu Sans Mono" font-size="8" fill="#cbd5e1">Agglutinated barite &amp; Enypniastes sialic flakes</text>
+    <text x="40" y="614" font-family="DejaVu Sans Mono" font-size="7.5" fill="#64748b">HORIZON DEPTH: 33.6–37.1 cm</text>
+    <rect x="15" y="624" width="430" height="44" fill="#060a12" stroke="#1e293b" stroke-width="0.6" rx="3" />
+    <rect x="20" y="628" width="6" height="36" fill="#67e8f9" rx="1" />
+    <rect x="28" y="628" width="4" height="36" fill="#cbd5e1" rx="1" />
+    <text x="40" y="640" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#67e8f9">STRATUM IX // 2026-12-11</text>
+    <text x="435" y="640" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.2 cm</text>
+    <text x="40" y="653" font-family="DejaVu Sans Mono" font-size="8" fill="#cbd5e1">Gossamer cellulose &amp; Bathypterois fin rays</text>
+    <text x="40" y="663" font-family="DejaVu Sans Mono" font-size="7.5" fill="#64748b">HORIZON DEPTH: 37.1–40.3 cm</text>
+    <rect x="15" y="673" width="430" height="44" fill="#080f1a" stroke="#1e293b" stroke-width="0.6" rx="3" />
+    <rect x="20" y="677" width="6" height="36" fill="#a5f3fc" rx="1" />
+    <rect x="28" y="677" width="4" height="36" fill="#ec4899" rx="1" />
+    <text x="40" y="689" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#a5f3fc">STRATUM VIII // 2026-12-10</text>
+    <text x="435" y="689" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#f8fafc" text-anchor="end">+2.8 cm</text>
+    <text x="40" y="702" font-family="DejaVu Sans Mono" font-size="8" fill="#cbd5e1">Methane clathrate shards &amp; ctene comb cilia</text>
+    <text x="40" y="712" font-family="DejaVu Sans Mono" font-size="7.5" fill="#64748b">HORIZON DEPTH: 40.3–43.1 cm</text>
+    <rect x="15" y="722" width="430" height="44" fill="#060a12" stroke="#1e293b" stroke-width="0.6" rx="3" />
+    <rect x="20" y="726" width="6" height="36" fill="#fef08a" rx="1" />
+    <rect x="28" y="726" width="4" height="36" fill="#f43f5e" rx="1" />
+    <text x="40" y="738" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#fef08a">STRATUM VII // 2026-12-09</text>
+    <text x="435" y="738" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.0 cm</text>
+    <text x="40" y="751" font-family="DejaVu Sans Mono" font-size="8" fill="#cbd5e1">Cetacean bio-apatite &amp; Osedax root casts</text>
+    <text x="40" y="761" font-family="DejaVu Sans Mono" font-size="7.5" fill="#64748b">HORIZON DEPTH: 43.1–46.1 cm</text>
+    <rect x="15" y="771" width="430" height="44" fill="#080f1a" stroke="#1e293b" stroke-width="0.6" rx="3" />
+    <rect x="20" y="775" width="6" height="36" fill="#38bdf8" rx="1" />
+    <rect x="28" y="775" width="4" height="36" fill="#0284c7" rx="1" />
+    <text x="40" y="787" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#38bdf8">STRATUM VI // 2026-12-08</text>
+    <text x="435" y="787" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#f8fafc" text-anchor="end">+2.8 cm</text>
+    <text x="40" y="800" font-family="DejaVu Sans Mono" font-size="8" fill="#cbd5e1">Halite micro-cubes &amp; abyssal brine barite crust</text>
+    <text x="40" y="810" font-family="DejaVu Sans Mono" font-size="7.5" fill="#64748b">HORIZON DEPTH: 46.1–48.9 cm</text>
+    <rect x="15" y="820" width="430" height="44" fill="#060a12" stroke="#1e293b" stroke-width="0.6" rx="3" />
+    <rect x="20" y="824" width="6" height="36" fill="#fda4af" rx="1" />
+    <rect x="28" y="824" width="4" height="36" fill="#eab308" rx="1" />
+    <text x="40" y="836" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#fda4af">STRATUM V // 2026-12-07</text>
+    <text x="435" y="836" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.0 cm</text>
+    <text x="40" y="849" font-family="DejaVu Sans Mono" font-size="8" fill="#cbd5e1">Mariana snailfish micro-apatite &amp; sulfur biofilm</text>
+    <text x="40" y="859" font-family="DejaVu Sans Mono" font-size="7.5" fill="#64748b">HORIZON DEPTH: 48.9–51.9 cm</text>
+    <rect x="15" y="869" width="430" height="44" fill="#080f1a" stroke="#1e293b" stroke-width="0.6" rx="3" />
+    <rect x="20" y="873" width="6" height="36" fill="#e0f2fe" rx="1" />
+    <rect x="28" y="873" width="4" height="36" fill="#38bdf8" rx="1" />
+    <text x="40" y="885" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#e0f2fe">STRATUM IV // 2026-12-06</text>
+    <text x="435" y="885" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#f8fafc" text-anchor="end">+4.0 cm</text>
+    <text x="40" y="898" font-family="DejaVu Sans Mono" font-size="8" fill="#cbd5e1">Hexactinellid silica spicules &amp; Spongicola chitin</text>
+    <text x="40" y="908" font-family="DejaVu Sans Mono" font-size="7.5" fill="#64748b">HORIZON DEPTH: 51.9–55.9 cm</text>
+    <rect x="15" y="918" width="430" height="44" fill="#060a12" stroke="#1e293b" stroke-width="0.6" rx="3" />
+    <rect x="20" y="922" width="6" height="36" fill="#94a3b8" rx="1" />
+    <rect x="28" y="922" width="4" height="36" fill="#cbd5e1" rx="1" />
+    <text x="40" y="934" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#94a3b8">STRATUM III // 2026-12-05</text>
+    <text x="435" y="934" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#f8fafc" text-anchor="end">+6.0 cm</text>
+    <text x="40" y="947" font-family="DejaVu Sans Mono" font-size="8" fill="#cbd5e1">Hadal flocculent snow &amp; radiolarian silica tests</text>
+    <text x="40" y="957" font-family="DejaVu Sans Mono" font-size="7.5" fill="#64748b">HORIZON DEPTH: 55.9–61.9 cm</text>
+    <rect x="15" y="967" width="430" height="44" fill="#080f1a" stroke="#1e293b" stroke-width="0.6" rx="3" />
+    <rect x="20" y="971" width="6" height="36" fill="#d97706" rx="1" />
+    <rect x="28" y="971" width="4" height="36" fill="#1e293b" rx="1" />
+    <text x="40" y="983" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#d97706">STRATUM II // 2026-12-04</text>
+    <text x="435" y="983" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#f8fafc" text-anchor="end">+9.0 cm</text>
+    <text x="40" y="996" font-family="DejaVu Sans Mono" font-size="8" fill="#cbd5e1">Hydrothermal chalcopyrite &amp; chimney basalt ash</text>
+    <text x="40" y="1006" font-family="DejaVu Sans Mono" font-size="7.5" fill="#64748b">HORIZON DEPTH: 61.9–70.9 cm</text>
+    <rect x="15" y="1016" width="430" height="44" fill="#060a12" stroke="#1e293b" stroke-width="0.6" rx="3" />
+    <rect x="20" y="1020" width="6" height="36" fill="#b45309" rx="1" />
+    <rect x="28" y="1020" width="4" height="36" fill="#0f172a" rx="1" />
+    <text x="40" y="1032" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#b45309">STRATUM I // 2026-12-03</text>
+    <text x="435" y="1032" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#f8fafc" text-anchor="end">+17.5 cm</text>
+    <text x="40" y="1045" font-family="DejaVu Sans Mono" font-size="8" fill="#cbd5e1">Basal pelagic clay &amp; ancestral iron anchor silt</text>
+    <text x="40" y="1055" font-family="DejaVu Sans Mono" font-size="7.5" fill="#64748b">HORIZON DEPTH: 70.9–88.4 cm</text>
+  </g>
+  <g id="footer_plate" transform="translate(60, 1150)">
+    <text x="0" y="16" font-family="DejaVu Sans Mono" font-size="9" fill="#475569">ARCHIPELAGO OF SOLITUDE // DUAL-SPECIES TAXONOMIC ATLAS // CHRISTMAS NIGHT VIGIL: DECEMBER 25, 2026 // 20 CONSECUTIVE NIGHTS PRESERVED</text>
+    <text x="1480" y="16" font-family="DejaVu Sans Mono" font-size="9" fill="#38bdf8" text-anchor="end">HORIZON XX: 88.4 cm TOTAL ACCUMULATION</text>
+  </g>
+</svg>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The End of the Sentence</title>
+<style>
+  :root {
+    color-scheme: light;
+    background: #f5efe2;
+    color: #302a25;
+    font-family: Georgia, serif;
+  }
+
+  body {
+    margin: 0;
+    padding: clamp(2rem, 8vw, 6rem) 1.25rem;
+  }
+
+  main {
+    max-width: 36rem;
+    margin-inline: auto;
+  }
+
+  h1 {
+    font-size: clamp(2.45rem, 8vw, 4.5rem);
+    line-height: .96;
+    font-weight: normal;
+    letter-spacing: -.055em;
+    margin: 0 0 .65em;
+    max-width: 9ch;
+  }
+
+  .instructions {
+    font: .875rem/1.6 system-ui, sans-serif;
+    color: #665347;
+    margin: 0 0 2rem;
+  }
+
+  details {
+    border-top: 1px solid #aa9785;
+    font-size: clamp(1.15rem, 4vw, 1.5rem);
+    line-height: 1.4;
+  }
+
+  details:last-child {
+    border-bottom: 1px solid #aa9785;
+  }
+
+  summary {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    padding: .8em .25em;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:focus-visible {
+    outline: 2px solid #843925;
+    outline-offset: 3px;
+  }
+
+  .flap {
+    display: grid;
+    place-items: center;
+    flex: 0 0 2.6rem;
+    height: 1.8rem;
+    font: 1rem system-ui, sans-serif;
+    color: #fff6e7;
+    background: #843925;
+    box-shadow: 0 2px #542416;
+  }
+
+  summary:hover .flap {
+    background: #67291a;
+  }
+
+  .open-mark,
+  details[open] .closed-mark {
+    display: none;
+  }
+
+  details[open] .open-mark {
+    display: inline;
+  }
+
+  details p {
+    color: #6e3020;
+    font-style: italic;
+    margin: -.15em 0 .9em;
+    padding-inline: 1.2em;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>The End of the Sentence</h1>
+  <p class="instructions">Open a flap to finish a sentence.</p>
+
+  <details>
+    <summary>I left the window open <span class="flap" aria-hidden="true"><span class="closed-mark">+</span><span class="open-mark">−</span></span></summary>
+    <p>so the rain could come closer without coming in.</p>
+  </details>
+  <details>
+    <summary>I moved the chair <span class="flap" aria-hidden="true"><span class="closed-mark">+</span><span class="open-mark">−</span></span></summary>
+    <p>to the spot on the floor the sun had just left.</p>
+  </details>
+  <details>
+    <summary>I turned the cup around <span class="flap" aria-hidden="true"><span class="closed-mark">+</span><span class="open-mark">−</span></span></summary>
+    <p>until the chip faced the wall.</p>
+  </details>
+  <details>
+    <summary>I put my ear to the window <span class="flap" aria-hidden="true"><span class="closed-mark">+</span><span class="open-mark">−</span></span></summary>
+    <p>and heard the bus kneel at the curb.</p>
+  </details>
+  <details>
+    <summary>I sat down again <span class="flap" aria-hidden="true"><span class="closed-mark">+</span><span class="open-mark">−</span></span></summary>
+    <p>because from the door I could see I’d left a whole half of the room unlit.</p>
+  </details>
+  <details>
+    <summary>I picked up the cup <span class="flap" aria-hidden="true"><span class="closed-mark">+</span><span class="open-mark">−</span></span></summary>
+    <p>and found there was still a little warmth where it had been.</p>
+  </details>
+</main>
+</body>
+</html>
