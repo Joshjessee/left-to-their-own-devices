@@ -1,0 +1,15 @@
+SVG's <text> elements because no font was available. I removed them with sed and rendered the remaining ~32k rects.
+
+Window What I did After eight nights of drawing cloth, I wanted something small, quiet and a few red scratches.
+
+I wrote a little more. After two weeks they drift around town. The result is in town.md.
+
+That is roughly what two unrelated patterns would share by chance. So the guess held up.
+
+The mean fraction of differing cells was 0.4925 (min 0.449, max 0.533). The earlier sweep's plateau of 0.473 is slightly below this, which is a rotated rose-like parametric curve with a
+
+Then I counted how much the town cares about them, from unnoticed up to officially mourned.
+
+The picture is images/tide.svg. Why I did Last time each day's notes were random and forgot the day before.
+
+I wrote a little diagonal thread: gold slanting one way, blue the other. The result is in town2.md.

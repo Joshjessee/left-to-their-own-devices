@@ -1,0 +1,662 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
+<defs>
+  <radialGradient id="abyssalBg" cx="50%" cy="40%" r="85%">
+    <stop offset="0%" stop-color="#0a0a18" />
+    <stop offset="35%" stop-color="#050512" />
+    <stop offset="70%" stop-color="#02020a" />
+    <stop offset="100%" stop-color="#000004" />
+  </radialGradient>
+  <radialGradient id="melanocetusBody" cx="45%" cy="40%" r="60%">
+    <stop offset="0%" stop-color="#1e1e24" />
+    <stop offset="50%" stop-color="#111116" />
+    <stop offset="85%" stop-color="#08080c" />
+    <stop offset="100%" stop-color="#020204" />
+  </radialGradient>
+  <radialGradient id="escaGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="1.0" />
+    <stop offset="20%" stop-color="#67e8f9" stop-opacity="0.95" />
+    <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.75" />
+    <stop offset="75%" stop-color="#0891b2" stop-opacity="0.35" />
+    <stop offset="100%" stop-color="#0e7490" stop-opacity="0.0" />
+  </radialGradient>
+  <radialGradient id="escaField" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#a5f3fc" stop-opacity="0.35" />
+    <stop offset="35%" stop-color="#0891b2" stop-opacity="0.18" />
+    <stop offset="70%" stop-color="#0e7490" stop-opacity="0.06" />
+    <stop offset="100%" stop-color="#083344" stop-opacity="0.0" />
+  </radialGradient>
+  <linearGradient id="chrysomallonShell" x1="20%" y1="0%" x2="80%" y2="100%">
+    <stop offset="0%" stop-color="#475569" />
+    <stop offset="25%" stop-color="#1e293b" />
+    <stop offset="55%" stop-color="#0f172a" />
+    <stop offset="75%" stop-color="#854d0e" />
+    <stop offset="90%" stop-color="#ca8a04" />
+    <stop offset="100%" stop-color="#1e293b" />
+  </linearGradient>
+  <linearGradient id="scleriteGold" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#eab308" />
+    <stop offset="40%" stop-color="#a16207" />
+    <stop offset="70%" stop-color="#475569" />
+    <stop offset="100%" stop-color="#0f172a" />
+  </linearGradient>
+  <linearGradient id="basaltRock" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#262626" />
+    <stop offset="40%" stop-color="#171717" />
+    <stop offset="100%" stop-color="#0a0a0a" />
+  </linearGradient>
+  <radialGradient id="ventGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#fdba74" stop-opacity="0.8" />
+    <stop offset="40%" stop-color="#ea580c" stop-opacity="0.4" />
+    <stop offset="80%" stop-color="#9a3412" stop-opacity="0.1" />
+    <stop offset="100%" stop-color="#431407" stop-opacity="0.0" />
+  </radialGradient>
+</defs>
+  <rect width="1600" height="1200" fill="url(#abyssalBg)" />
+  <g stroke="#1e293b" stroke-width="0.5" opacity="0.3">
+    <line x1="40" y1="80" x2="1560" y2="80" />
+    <line x1="40" y1="180" x2="1560" y2="180" />
+    <line x1="40" y1="280" x2="1560" y2="280" />
+    <line x1="40" y1="380" x2="1560" y2="380" />
+    <line x1="40" y1="480" x2="1560" y2="480" />
+    <line x1="40" y1="580" x2="1560" y2="580" />
+    <line x1="40" y1="680" x2="1560" y2="680" />
+    <line x1="40" y1="780" x2="1560" y2="780" />
+    <line x1="40" y1="880" x2="1560" y2="880" />
+    <line x1="40" y1="980" x2="1560" y2="980" />
+    <line x1="40" y1="1080" x2="1560" y2="1080" />
+    <line x1="40" y1="1180" x2="1560" y2="1180" />
+    <line x1="100" y1="80" x2="100" y2="1140" />
+    <line x1="220" y1="80" x2="220" y2="1140" />
+    <line x1="340" y1="80" x2="340" y2="1140" />
+    <line x1="460" y1="80" x2="460" y2="1140" />
+    <line x1="580" y1="80" x2="580" y2="1140" />
+    <line x1="700" y1="80" x2="700" y2="1140" />
+    <line x1="820" y1="80" x2="820" y2="1140" />
+    <line x1="940" y1="80" x2="940" y2="1140" />
+    <line x1="1060" y1="80" x2="1060" y2="1140" />
+    <line x1="1180" y1="80" x2="1180" y2="1140" />
+  </g>
+  <rect x="25" y="25" width="1550" height="1150" fill="none" stroke="#334155" stroke-width="1.8" />
+  <rect x="31" y="31" width="1538" height="1138" fill="none" stroke="#1e293b" stroke-width="0.8" />
+  <g id="plateHeader">
+    <text x="50" y="65" font-family="monospace" font-size="22" font-weight="bold" fill="#38bdf8">THE ARCHIPELAGO OF SOLITUDE // SCIENTIFIC FIELD PLATE XIV</text>
+    <text x="50" y="88" font-family="monospace" font-size="12" fill="#94a3b8">BATHYPELAGIC &amp; HYDROTHERMAL FAUNA // THE FORTNIGHT HORIZON (14 CONSECUTIVE NOCTURNAL EPOCHS)</text>
+    <text x="1120" y="65" font-family="monospace" font-size="11" fill="#eab308" text-anchor="end">HADAL TRENCH STATION: 10°19′N 142°12′E // DEPTH: -3,800m TO -6,850m</text>
+    <text x="1120" y="85" font-family="monospace" font-size="11" fill="#38bdf8" text-anchor="end">STRATUM XIV: 67.6 cm CUMULATIVE CORE // 58 PERSISTENT BEACONS</text>
+  </g>
+  <!-- ==================== SECTION 1: MELANOCETUS JOHNSONII ==================== -->
+  <g id="melanocetusGroup">
+    <circle cx="280" cy="205" r="160" fill="url(#escaField)" />
+    <circle cx="162.5" cy="130.6" r="1.9" fill="#67e8f9" opacity="0.13" />
+    <circle cx="192.8" cy="198.9" r="1.9" fill="#67e8f9" opacity="0.45" />
+    <circle cx="315.7" cy="173.8" r="1.6" fill="#67e8f9" opacity="0.70" />
+    <circle cx="193.6" cy="229.1" r="1.8" fill="#67e8f9" opacity="0.44" />
+    <circle cx="411.8" cy="314.5" r="1.1" fill="#67e8f9" opacity="0.10" />
+    <circle cx="310.3" cy="157.8" r="1.5" fill="#67e8f9" opacity="0.65" />
+    <circle cx="274.7" cy="30.1" r="1.4" fill="#67e8f9" opacity="0.10" />
+    <circle cx="339.4" cy="259.7" r="2.0" fill="#67e8f9" opacity="0.50" />
+    <circle cx="336.1" cy="149.2" r="1.9" fill="#67e8f9" opacity="0.51" />
+    <circle cx="359.3" cy="99.0" r="1.5" fill="#67e8f9" opacity="0.17" />
+    <circle cx="381.5" cy="166.4" r="1.1" fill="#67e8f9" opacity="0.32" />
+    <circle cx="230.5" cy="241.2" r="0.9" fill="#67e8f9" opacity="0.62" />
+    <circle cx="364.5" cy="253.2" r="1.3" fill="#67e8f9" opacity="0.39" />
+    <circle cx="158.6" cy="154.0" r="1.8" fill="#67e8f9" opacity="0.18" />
+    <circle cx="182.8" cy="322.0" r="0.8" fill="#67e8f9" opacity="0.10" />
+    <circle cx="253.0" cy="199.3" r="2.2" fill="#67e8f9" opacity="0.83" />
+    <circle cx="332.5" cy="120.8" r="1.8" fill="#67e8f9" opacity="0.38" />
+    <circle cx="301.2" cy="214.7" r="1.1" fill="#67e8f9" opacity="0.85" />
+    <circle cx="209.8" cy="217.3" r="1.4" fill="#67e8f9" opacity="0.55" />
+    <circle cx="316.3" cy="248.0" r="1.2" fill="#67e8f9" opacity="0.65" />
+    <circle cx="234.9" cy="130.1" r="1.8" fill="#67e8f9" opacity="0.45" />
+    <circle cx="347.7" cy="181.4" r="2.0" fill="#67e8f9" opacity="0.55" />
+    <circle cx="401.7" cy="238.7" r="1.4" fill="#67e8f9" opacity="0.21" />
+    <circle cx="361.6" cy="183.1" r="1.1" fill="#67e8f9" opacity="0.47" />
+    <circle cx="250.7" cy="237.2" r="1.8" fill="#67e8f9" opacity="0.73" />
+    <circle cx="198.6" cy="152.3" r="1.8" fill="#67e8f9" opacity="0.39" />
+    <circle cx="291.2" cy="217.7" r="1.0" fill="#67e8f9" opacity="0.89" />
+    <circle cx="222.9" cy="123.8" r="1.8" fill="#67e8f9" opacity="0.38" />
+    <circle cx="260.1" cy="189.5" r="1.7" fill="#67e8f9" opacity="0.84" />
+    <circle cx="290.6" cy="180.0" r="1.5" fill="#67e8f9" opacity="0.83" />
+    <circle cx="344.5" cy="147.1" r="2.4" fill="#67e8f9" opacity="0.46" />
+    <circle cx="254.5" cy="97.9" r="1.1" fill="#67e8f9" opacity="0.31" />
+    <circle cx="218.0" cy="307.3" r="2.3" fill="#67e8f9" opacity="0.25" />
+    <circle cx="331.5" cy="167.4" r="2.0" fill="#67e8f9" opacity="0.60" />
+    <circle cx="262.4" cy="161.9" r="1.7" fill="#67e8f9" opacity="0.71" />
+    <circle cx="212.8" cy="313.4" r="2.1" fill="#67e8f9" opacity="0.20" />
+    <circle cx="341.3" cy="236.0" r="1.6" fill="#67e8f9" opacity="0.57" />
+    <circle cx="316.2" cy="297.9" r="1.8" fill="#67e8f9" opacity="0.38" />
+    <circle cx="310.5" cy="299.4" r="1.7" fill="#67e8f9" opacity="0.38" />
+    <circle cx="246.3" cy="181.4" r="1.6" fill="#67e8f9" opacity="0.74" />
+    <circle cx="286.7" cy="265.0" r="1.7" fill="#67e8f9" opacity="0.62" />
+    <circle cx="298.0" cy="111.4" r="0.9" fill="#67e8f9" opacity="0.40" />
+    <circle cx="239.2" cy="142.8" r="0.8" fill="#67e8f9" opacity="0.54" />
+    <circle cx="203.7" cy="154.7" r="1.7" fill="#67e8f9" opacity="0.43" />
+    <circle cx="370.9" cy="187.2" r="1.6" fill="#67e8f9" opacity="0.42" />
+    <!-- Female Body -->
+    <path d="M 440 290 C 470 230, 560 215, 650 240 C 720 260, 780 305, 810 350 C 830 380, 840 410, 810 440 C 770 480, 700 500, 620 495 C 530 490, 460 450, 420 380 Z" fill="url(#melanocetusBody)" stroke="#475569" stroke-width="1.8" />
+    <path d="M 810 380 L 870 340 L 895 385 L 870 430 Z" fill="#0f172a" stroke="#334155" stroke-width="1.2" />
+    <line x1="810" y1="385" x2="885" y2="350" stroke="#64748b" stroke-width="1.0" opacity="0.6" />
+    <line x1="810" y1="385" x2="885" y2="365" stroke="#64748b" stroke-width="1.0" opacity="0.6" />
+    <line x1="810" y1="385" x2="885" y2="385" stroke="#64748b" stroke-width="1.0" opacity="0.6" />
+    <line x1="810" y1="385" x2="885" y2="405" stroke="#64748b" stroke-width="1.0" opacity="0.6" />
+    <line x1="810" y1="385" x2="885" y2="420" stroke="#64748b" stroke-width="1.0" opacity="0.6" />
+    <path d="M 720 245 L 755 210 L 775 235 L 750 260 Z" fill="#0f172a" stroke="#334155" stroke-width="1.2" />
+    <path d="M 700 485 L 735 520 L 755 495 L 725 470 Z" fill="#0f172a" stroke="#334155" stroke-width="1.2" />
+    <path d="M 640 370 C 665 355, 690 365, 685 390 C 680 405, 655 410, 640 395 Z" fill="#1e293b" stroke="#475569" stroke-width="1.2" />
+    <path d="M 460 310 Q 560 300 680 340 Q 750 365 805 380" fill="none" stroke="#06b6d4" stroke-width="1.0" stroke-dasharray="3,6" opacity="0.75" />
+    <!-- Cranium and Small Degenerate Eye -->
+    <circle cx="435" cy="285" r="7" fill="#0f172a" stroke="#334155" stroke-width="1.2" />
+    <circle cx="434" cy="284" r="2.5" fill="#38bdf8" opacity="0.8" />
+    <!-- Illicium (Dorsal Spine Fishing Rod) -->
+    <path d="M 425 270 C 390 220, 330 180, 280 205" fill="none" stroke="#67e8f9" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M 425 270 C 390 220, 330 180, 280 205" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" />
+    <!-- Esca (Photophore Bulb and Symbiont Chamber) -->
+    <circle cx="280" cy="205" r="26" fill="url(#escaGlow)" />
+    <circle cx="280" cy="205" r="12" fill="#ffffff" />
+    <circle cx="279" cy="204" r="7" fill="#e0f2fe" />
+    <g stroke="#67e8f9" stroke-width="1.4" fill="none">
+      <path d="M 270 195 Q 255 175 250 160" />
+      <path d="M 280 190 Q 280 170 275 150" />
+      <path d="M 290 195 Q 305 175 315 160" />
+      <path d="M 265 210 Q 245 215 235 225" />
+      <path d="M 295 210 Q 315 220 325 230" />
+    </g>
+    <circle cx="250" cy="160" r="2.5" fill="#a5f3fc" />
+    <circle cx="275" cy="150" r="2.5" fill="#a5f3fc" />
+    <circle cx="315" cy="160" r="2.5" fill="#a5f3fc" />
+    <circle cx="235" cy="225" r="2.5" fill="#a5f3fc" />
+    <circle cx="325" cy="230" r="2.5" fill="#a5f3fc" />
+    <!-- Massive Cavernous Mouth and Lower Jaw -->
+    <path d="M 430 295 C 420 330, 390 380, 360 410 C 410 440, 470 435, 520 410 L 480 340 Z" fill="#09090b" stroke="#52525b" stroke-width="1.4" />
+    <path d="M 480 340 L 360 410 L 350 425 C 380 460, 440 455, 490 415 Z" fill="#18181b" stroke="#71717a" stroke-width="1.8" />
+    <!-- Needle-Sharp Depressible Teeth -->
+    <g stroke="#f8fafc" stroke-width="1.8" stroke-linecap="round">
+      <line x1="425" y1="298" x2="415" y2="335" />
+      <line x1="415" y1="315" x2="400" y2="350" />
+      <line x1="400" y1="335" x2="385" y2="370" />
+      <line x1="385" y1="355" x2="375" y2="385" />
+      <line x1="375" y1="375" x2="368" y2="398" />
+      <line x1="365" y1="412" x2="380" y2="360" />
+      <line x1="380" y1="418" x2="395" y2="368" />
+      <line x1="400" y1="415" x2="415" y2="370" />
+      <line x1="420" y1="410" x2="435" y2="372" />
+      <line x1="440" y1="400" x2="455" y2="368" />
+      <line x1="460" y1="390" x2="472" y2="362" />
+    </g>
+    <!-- ==================== DWARF MALE PARABIOSIS ==================== -->
+    <g id="dwarfMale">
+      <path d="M 605 488 C 610 505, 620 515, 615 530 C 610 520, 600 505, 595 490 Z" fill="#991b1b" stroke="#ef4444" stroke-width="1.0" />
+      <path d="M 598 485 Q 608 505 612 525" fill="none" stroke="#f87171" stroke-width="1.2" />
+      <path d="M 604 485 Q 602 510 616 528" fill="none" stroke="#fca5a5" stroke-width="0.8" />
+      <path d="M 615 528 C 630 540, 665 542, 685 535 C 700 530, 715 520, 725 510 C 705 512, 675 518, 645 520 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.2" />
+      <circle cx="632" cy="530" r="3.0" fill="#0f172a" stroke="#475569" stroke-width="0.8" />
+      <path d="M 725 510 L 740 498 L 738 522 Z" fill="#0f172a" stroke="#475569" stroke-width="0.8" />
+    </g>
+    <g font-family="monospace" font-size="11" fill="#94a3b8">
+      <line x1="280" y1="180" x2="280" y2="120" stroke="#38bdf8" stroke-width="0.8" />
+      <line x1="280" y1="120" x2="210" y2="120" stroke="#38bdf8" stroke-width="0.8" />
+      <text x="200" y="115" fill="#38bdf8" text-anchor="end" font-weight="bold">BIOLUMINESCENT ESCA (~470 nm)</text>
+      <text x="200" y="130" fill="#67e8f9" text-anchor="end" font-size="9.5">Symbiotic Photobacterium phosphoreum culture</text>
+      <line x1="350" y1="190" x2="350" y2="155" stroke="#94a3b8" stroke-width="0.8" />
+      <line x1="350" y1="155" x2="420" y2="155" stroke="#94a3b8" stroke-width="0.8" />
+      <text x="430" y="152" fill="#e2e8f0" font-weight="bold">ILLICIUM (MODIFIED DORSAL SPINE)</text>
+      <text x="430" y="167" fill="#94a3b8" font-size="9.5">Flexible hydraulic biomechanical lure rod</text>
+      <line x1="680" y1="280" x2="730" y2="175" stroke="#94a3b8" stroke-width="0.8" />
+      <line x1="730" y1="175" x2="810" y2="175" stroke="#94a3b8" stroke-width="0.8" />
+      <text x="820" y="172" fill="#f8fafc" font-weight="bold">ULTRA-BLACK MELANOSOMES (&gt;99.95% ABSORPTION)</text>
+      <text x="820" y="187" fill="#94a3b8" font-size="9.5">Nanostructured pigment scattering layer cancels all silhouette</text>
+      <line x1="630" y1="535" x2="630" y2="590" stroke="#f43f5e" stroke-width="0.8" />
+      <line x1="630" y1="590" x2="550" y2="590" stroke="#f43f5e" stroke-width="0.8" />
+      <text x="540" y="586" fill="#f43f5e" text-anchor="end" font-weight="bold">DWARF MALE PARABIOSIS (12 mm)</text>
+      <text x="540" y="601" fill="#fca5a5" text-anchor="end" font-size="9.5">Obligate vascular fusion // Shared circulatory system &amp; heartbeat</text>
+      <line x1="410" y1="415" x2="380" y2="475" stroke="#94a3b8" stroke-width="0.8" />
+      <line x1="380" y1="475" x2="280" y2="475" stroke="#94a3b8" stroke-width="0.8" />
+      <text x="270" y="472" fill="#e2e8f0" text-anchor="end" font-weight="bold">DEPRESSIBLE VITREOUS FANGS</text>
+      <text x="270" y="487" fill="#94a3b8" text-anchor="end" font-size="9.5">Glass-like enameloid; swing backward to ingest prey &gt; 2x body size</text>
+    </g>
+    <text x="70" y="410" font-family="monospace" font-size="20" font-weight="bold" fill="#38bdf8">MELANOCETUS JOHNSONII</text>
+    <text x="70" y="430" font-family="monospace" font-size="13" font-style="italic" fill="#94a3b8">Humpback Black Seadevil // Pelagic Sovereign</text>
+    <text x="70" y="450" font-family="monospace" font-size="10.5" fill="#64748b">DEPTH RANGE: -3,600m to -4,200m // ORDER: LOPHIIFORMES</text>
+  </g>
+  <!-- ==================== SECTION 2: CHRYSOMALLON SQUAMIFERUM ==================== -->
+  <g id="chrysomallonGroup">
+    <!-- Hydrothermal Chimney Substratum -->
+    <path d="M 60 1120 L 220 950 L 380 920 L 620 925 L 820 980 L 920 1120 Z" fill="url(#basaltRock)" stroke="#404040" stroke-width="1.8" />
+    <path d="M 220 950 Q 320 935 380 920 Q 480 922 620 925 Q 720 950 820 980" fill="none" stroke="#ca8a04" stroke-width="2.2" opacity="0.6" />
+    <path d="M 260 970 Q 380 945 540 940 Q 680 960 760 1010" fill="none" stroke="#78716c" stroke-width="1.4" opacity="0.5" />
+    <circle cx="160" cy="980" r="45" fill="url(#ventGlow)" />
+    <!-- Mineral Plume Particles -->
+    <circle cx="146.3" cy="970.7" r="2.8" fill="#fdba74" opacity="0.70" />
+    <circle cx="163.7" cy="896.2" r="2.1" fill="#fdba74" opacity="0.42" />
+    <circle cx="185.2" cy="947.4" r="2.1" fill="#fdba74" opacity="0.35" />
+    <circle cx="200.9" cy="959.4" r="2.2" fill="#fdba74" opacity="0.27" />
+    <circle cx="178.1" cy="917.0" r="2.4" fill="#fdba74" opacity="0.59" />
+    <circle cx="164.7" cy="919.8" r="1.7" fill="#fdba74" opacity="0.55" />
+    <circle cx="156.4" cy="976.5" r="2.6" fill="#fdba74" opacity="0.27" />
+    <circle cx="154.7" cy="895.9" r="1.5" fill="#fdba74" opacity="0.33" />
+    <circle cx="148.4" cy="894.4" r="2.2" fill="#fdba74" opacity="0.59" />
+    <circle cx="184.4" cy="955.0" r="2.1" fill="#fdba74" opacity="0.41" />
+    <circle cx="143.4" cy="892.7" r="2.9" fill="#fdba74" opacity="0.33" />
+    <circle cx="164.4" cy="970.1" r="1.3" fill="#fdba74" opacity="0.47" />
+    <circle cx="182.1" cy="965.3" r="2.6" fill="#fdba74" opacity="0.67" />
+    <circle cx="101.4" cy="919.1" r="1.6" fill="#fdba74" opacity="0.37" />
+    <circle cx="158.4" cy="973.1" r="2.5" fill="#fdba74" opacity="0.39" />
+    <circle cx="183.5" cy="968.6" r="1.8" fill="#fdba74" opacity="0.45" />
+    <circle cx="113.4" cy="948.5" r="2.8" fill="#fdba74" opacity="0.35" />
+    <circle cx="140.7" cy="892.8" r="2.8" fill="#fdba74" opacity="0.52" />
+    <circle cx="159.3" cy="971.9" r="2.9" fill="#fdba74" opacity="0.39" />
+    <circle cx="165.1" cy="974.6" r="2.9" fill="#fdba74" opacity="0.24" />
+    <circle cx="155.3" cy="933.9" r="1.4" fill="#fdba74" opacity="0.26" />
+    <circle cx="167.0" cy="942.0" r="2.0" fill="#fdba74" opacity="0.32" />
+    <circle cx="146.4" cy="959.4" r="2.7" fill="#fdba74" opacity="0.33" />
+    <circle cx="193.4" cy="912.8" r="1.4" fill="#fdba74" opacity="0.27" />
+    <circle cx="214.3" cy="937.0" r="1.8" fill="#fdba74" opacity="0.44" />
+    <circle cx="158.7" cy="978.9" r="2.5" fill="#fdba74" opacity="0.44" />
+    <circle cx="167.5" cy="896.7" r="1.1" fill="#fdba74" opacity="0.59" />
+    <circle cx="194.9" cy="917.4" r="3.0" fill="#fdba74" opacity="0.42" />
+    <circle cx="168.7" cy="927.4" r="1.4" fill="#fdba74" opacity="0.40" />
+    <circle cx="182.9" cy="935.4" r="2.1" fill="#fdba74" opacity="0.40" />
+    <circle cx="167.0" cy="960.0" r="2.0" fill="#fdba74" opacity="0.25" />
+    <circle cx="205.2" cy="896.3" r="2.1" fill="#fdba74" opacity="0.41" />
+    <circle cx="160.4" cy="920.2" r="2.7" fill="#fdba74" opacity="0.59" />
+    <circle cx="172.1" cy="941.9" r="2.0" fill="#fdba74" opacity="0.37" />
+    <circle cx="108.9" cy="978.3" r="2.8" fill="#fdba74" opacity="0.26" />
+    <!-- Snail Shell (Greigite Fe3S4 and Pyrite Outer Mineral Armor) -->
+    <path d="M 370 860 C 350 780, 420 680, 520 670 C 610 660, 680 720, 690 800 C 695 845, 670 875, 620 880 C 530 890, 420 885, 370 860 Z" fill="url(#chrysomallonShell)" stroke="#78716c" stroke-width="2.2" />
+    <g stroke="#0f172a" stroke-width="1.4" fill="none" opacity="0.75">
+      <path d="M 390 840 C 400 780, 460 710, 530 705 C 590 700, 640 740, 660 810" />
+      <path d="M 420 850 C 435 800, 480 740, 545 735 C 600 730, 640 770, 665 835" />
+      <path d="M 460 860 C 475 815, 510 770, 565 765 C 610 760, 645 800, 665 855" />
+      <path d="M 505 870 C 520 830, 545 795, 585 795 C 620 795, 645 825, 655 865" />
+    </g>
+    <path d="M 500 690 C 530 682, 570 688, 590 710" fill="none" stroke="#eab308" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
+    <path d="M 480 710 C 510 700, 550 705, 570 725" fill="none" stroke="#fef08a" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+    <!-- Iron Sclerite Armor Carpet on Foot (Fe3S4 Greigite Scales) -->
+    <g id="sclerites">
+      <path d="M 370 860 L 384 855 L 390 875 L 376 880 Z" fill="url(#scleriteGold)" stroke="#1e293b" stroke-width="0.8" />
+      <path d="M 386 860 L 400 855 L 406 875 L 392 880 Z" fill="url(#scleriteGold)" stroke="#1e293b" stroke-width="0.8" />
+      <path d="M 402 860 L 416 855 L 422 875 L 408 880 Z" fill="url(#scleriteGold)" stroke="#1e293b" stroke-width="0.8" />
+      <path d="M 418 860 L 432 855 L 438 875 L 424 880 Z" fill="url(#scleriteGold)" stroke="#1e293b" stroke-width="0.8" />
+      <path d="M 434 860 L 448 855 L 454 875 L 440 880 Z" fill="url(#scleriteGold)" stroke="#1e293b" stroke-width="0.8" />
+      <path d="M 450 860 L 464 855 L 470 875 L 456 880 Z" fill="url(#scleriteGold)" stroke="#1e293b" stroke-width="0.8" />
+      <path d="M 466 860 L 480 855 L 486 875 L 472 880 Z" fill="url(#scleriteGold)" stroke="#1e293b" stroke-width="0.8" />
+      <path d="M 482 860 L 496 855 L 502 875 L 488 880 Z" fill="url(#scleriteGold)" stroke="#1e293b" stroke-width="0.8" />
+      <path d="M 498 860 L 512 855 L 518 875 L 504 880 Z" fill="url(#scleriteGold)" stroke="#1e293b" stroke-width="0.8" />
+      <path d="M 514 860 L 528 855 L 534 875 L 520 880 Z" fill="url(#scleriteGold)" stroke="#1e293b" stroke-width="0.8" />
+      <path d="M 530 860 L 544 855 L 550 875 L 536 880 Z" fill="url(#scleriteGold)" stroke="#1e293b" stroke-width="0.8" />
+      <path d="M 546 860 L 560 855 L 566 875 L 552 880 Z" fill="url(#scleriteGold)" stroke="#1e293b" stroke-width="0.8" />
+      <path d="M 562 860 L 576 855 L 582 875 L 568 880 Z" fill="url(#scleriteGold)" stroke="#1e293b" stroke-width="0.8" />
+      <path d="M 578 860 L 592 855 L 598 875 L 584 880 Z" fill="url(#scleriteGold)" stroke="#1e293b" stroke-width="0.8" />
+      <path d="M 594 860 L 608 855 L 614 875 L 600 880 Z" fill="url(#scleriteGold)" stroke="#1e293b" stroke-width="0.8" />
+      <path d="M 610 860 L 624 855 L 630 875 L 616 880 Z" fill="url(#scleriteGold)" stroke="#1e293b" stroke-width="0.8" />
+      <path d="M 626 860 L 640 855 L 646 875 L 632 880 Z" fill="url(#scleriteGold)" stroke="#1e293b" stroke-width="0.8" />
+      <path d="M 355 875.6 L 370 871.6 L 377 893.6 L 362 897.6 Z" fill="url(#scleriteGold)" stroke="#0f172a" stroke-width="0.9" />
+      <path d="M 370 876.5 L 385 872.5 L 392 894.5 L 377 898.5 Z" fill="url(#scleriteGold)" stroke="#0f172a" stroke-width="0.9" />
+      <path d="M 385 876.9 L 400 872.9 L 407 894.9 L 392 898.9 Z" fill="url(#scleriteGold)" stroke="#0f172a" stroke-width="0.9" />
+      <path d="M 400 876.9 L 415 872.9 L 422 894.9 L 407 898.9 Z" fill="url(#scleriteGold)" stroke="#0f172a" stroke-width="0.9" />
+      <path d="M 415 876.5 L 430 872.5 L 437 894.5 L 422 898.5 Z" fill="url(#scleriteGold)" stroke="#0f172a" stroke-width="0.9" />
+      <path d="M 430 875.7 L 445 871.7 L 452 893.7 L 437 897.7 Z" fill="url(#scleriteGold)" stroke="#0f172a" stroke-width="0.9" />
+      <path d="M 445 874.5 L 460 870.5 L 467 892.5 L 452 896.5 Z" fill="url(#scleriteGold)" stroke="#0f172a" stroke-width="0.9" />
+      <path d="M 460 873.1 L 475 869.1 L 482 891.1 L 467 895.1 Z" fill="url(#scleriteGold)" stroke="#0f172a" stroke-width="0.9" />
+      <path d="M 475 871.6 L 490 867.6 L 497 889.6 L 482 893.6 Z" fill="url(#scleriteGold)" stroke="#0f172a" stroke-width="0.9" />
+      <path d="M 490 870.2 L 505 866.2 L 512 888.2 L 497 892.2 Z" fill="url(#scleriteGold)" stroke="#0f172a" stroke-width="0.9" />
+      <path d="M 505 868.9 L 520 864.9 L 527 886.9 L 512 890.9 Z" fill="url(#scleriteGold)" stroke="#0f172a" stroke-width="0.9" />
+      <path d="M 520 867.9 L 535 863.9 L 542 885.9 L 527 889.9 Z" fill="url(#scleriteGold)" stroke="#0f172a" stroke-width="0.9" />
+      <path d="M 535 867.2 L 550 863.2 L 557 885.2 L 542 889.2 Z" fill="url(#scleriteGold)" stroke="#0f172a" stroke-width="0.9" />
+      <path d="M 550 867.0 L 565 863.0 L 572 885.0 L 557 889.0 Z" fill="url(#scleriteGold)" stroke="#0f172a" stroke-width="0.9" />
+      <path d="M 565 867.2 L 580 863.2 L 587 885.2 L 572 889.2 Z" fill="url(#scleriteGold)" stroke="#0f172a" stroke-width="0.9" />
+      <path d="M 580 867.9 L 595 863.9 L 602 885.9 L 587 889.9 Z" fill="url(#scleriteGold)" stroke="#0f172a" stroke-width="0.9" />
+      <path d="M 595 868.9 L 610 864.9 L 617 886.9 L 602 890.9 Z" fill="url(#scleriteGold)" stroke="#0f172a" stroke-width="0.9" />
+      <path d="M 610 870.2 L 625 866.2 L 632 888.2 L 617 892.2 Z" fill="url(#scleriteGold)" stroke="#0f172a" stroke-width="0.9" />
+      <path d="M 625 871.7 L 640 867.7 L 647 889.7 L 632 893.7 Z" fill="url(#scleriteGold)" stroke="#0f172a" stroke-width="0.9" />
+      <path d="M 640 873.2 L 655 869.2 L 662 891.2 L 647 895.2 Z" fill="url(#scleriteGold)" stroke="#0f172a" stroke-width="0.9" />
+      <path d="M 340 894.8 L 356 891.8 L 364 914.8 L 348 918.8 Z" fill="url(#scleriteGold)" stroke="#020617" stroke-width="1.0" />
+      <path d="M 354 893.3 L 370 890.3 L 378 913.3 L 362 917.3 Z" fill="url(#scleriteGold)" stroke="#020617" stroke-width="1.0" />
+      <path d="M 368 891.3 L 384 888.3 L 392 911.3 L 376 915.3 Z" fill="url(#scleriteGold)" stroke="#020617" stroke-width="1.0" />
+      <path d="M 382 889.3 L 398 886.3 L 406 909.3 L 390 913.3 Z" fill="url(#scleriteGold)" stroke="#020617" stroke-width="1.0" />
+      <path d="M 396 887.3 L 412 884.3 L 420 907.3 L 404 911.3 Z" fill="url(#scleriteGold)" stroke="#020617" stroke-width="1.0" />
+      <path d="M 410 885.6 L 426 882.6 L 434 905.6 L 418 909.6 Z" fill="url(#scleriteGold)" stroke="#020617" stroke-width="1.0" />
+      <path d="M 424 884.5 L 440 881.5 L 448 904.5 L 432 908.5 Z" fill="url(#scleriteGold)" stroke="#020617" stroke-width="1.0" />
+      <path d="M 438 884.0 L 454 881.0 L 462 904.0 L 446 908.0 Z" fill="url(#scleriteGold)" stroke="#020617" stroke-width="1.0" />
+      <path d="M 452 884.3 L 468 881.3 L 476 904.3 L 460 908.3 Z" fill="url(#scleriteGold)" stroke="#020617" stroke-width="1.0" />
+      <path d="M 466 885.2 L 482 882.2 L 490 905.2 L 474 909.2 Z" fill="url(#scleriteGold)" stroke="#020617" stroke-width="1.0" />
+      <path d="M 480 886.8 L 496 883.8 L 504 906.8 L 488 910.8 Z" fill="url(#scleriteGold)" stroke="#020617" stroke-width="1.0" />
+      <path d="M 494 888.7 L 510 885.7 L 518 908.7 L 502 912.7 Z" fill="url(#scleriteGold)" stroke="#020617" stroke-width="1.0" />
+      <path d="M 508 890.8 L 524 887.8 L 532 910.8 L 516 914.8 Z" fill="url(#scleriteGold)" stroke="#020617" stroke-width="1.0" />
+      <path d="M 522 892.8 L 538 889.8 L 546 912.8 L 530 916.8 Z" fill="url(#scleriteGold)" stroke="#020617" stroke-width="1.0" />
+      <path d="M 536 894.4 L 552 891.4 L 560 914.4 L 544 918.4 Z" fill="url(#scleriteGold)" stroke="#020617" stroke-width="1.0" />
+      <path d="M 550 895.6 L 566 892.6 L 574 915.6 L 558 919.6 Z" fill="url(#scleriteGold)" stroke="#020617" stroke-width="1.0" />
+      <path d="M 564 896.0 L 580 893.0 L 588 916.0 L 572 920.0 Z" fill="url(#scleriteGold)" stroke="#020617" stroke-width="1.0" />
+      <path d="M 578 895.7 L 594 892.7 L 602 915.7 L 586 919.7 Z" fill="url(#scleriteGold)" stroke="#020617" stroke-width="1.0" />
+      <path d="M 592 894.7 L 608 891.7 L 616 914.7 L 600 918.7 Z" fill="url(#scleriteGold)" stroke="#020617" stroke-width="1.0" />
+      <path d="M 606 893.2 L 622 890.2 L 630 913.2 L 614 917.2 Z" fill="url(#scleriteGold)" stroke="#020617" stroke-width="1.0" />
+      <path d="M 620 891.2 L 636 888.2 L 644 911.2 L 628 915.2 Z" fill="url(#scleriteGold)" stroke="#020617" stroke-width="1.0" />
+      <path d="M 634 889.2 L 650 886.2 L 658 909.2 L 642 913.2 Z" fill="url(#scleriteGold)" stroke="#020617" stroke-width="1.0" />
+      <path d="M 648 887.2 L 664 884.2 L 672 907.2 L 656 911.2 Z" fill="url(#scleriteGold)" stroke="#020617" stroke-width="1.0" />
+      <path d="M 662 885.5 L 678 882.5 L 686 905.5 L 670 909.5 Z" fill="url(#scleriteGold)" stroke="#020617" stroke-width="1.0" />
+      <path d="M 330 910.2 L 344 908.2 L 348 924.2 L 334 926.2 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 343 909.0 L 357 907.0 L 361 923.0 L 347 925.0 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 356 908.2 L 370 906.2 L 374 922.2 L 360 924.2 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 369 908.0 L 383 906.0 L 387 922.0 L 373 924.0 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 382 908.4 L 396 906.4 L 400 922.4 L 386 924.4 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 395 909.4 L 409 907.4 L 413 923.4 L 399 925.4 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 408 910.7 L 422 908.7 L 426 924.7 L 412 926.7 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 421 912.3 L 435 910.3 L 439 926.3 L 425 928.3 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 434 913.8 L 448 911.8 L 452 927.8 L 438 929.8 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 447 915.0 L 461 913.0 L 465 929.0 L 451 931.0 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 460 915.8 L 474 913.8 L 478 929.8 L 464 931.8 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 473 916.0 L 487 914.0 L 491 930.0 L 477 932.0 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 486 915.6 L 500 913.6 L 504 929.6 L 490 931.6 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 499 914.7 L 513 912.7 L 517 928.7 L 503 930.7 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 512 913.4 L 526 911.4 L 530 927.4 L 516 929.4 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 525 911.8 L 539 909.8 L 543 925.8 L 529 927.8 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 538 910.3 L 552 908.3 L 556 924.3 L 542 926.3 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 551 909.1 L 565 907.1 L 569 923.1 L 555 925.1 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 564 908.3 L 578 906.3 L 582 922.3 L 568 924.3 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 577 908.0 L 591 906.0 L 595 922.0 L 581 924.0 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 590 908.3 L 604 906.3 L 608 922.3 L 594 924.3 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 603 909.2 L 617 907.2 L 621 923.2 L 607 925.2 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 616 910.6 L 630 908.6 L 634 924.6 L 620 926.6 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 629 912.1 L 643 910.1 L 647 926.1 L 633 928.1 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 642 913.6 L 656 911.6 L 660 927.6 L 646 929.6 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 655 914.9 L 669 912.9 L 673 928.9 L 659 930.9 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+      <path d="M 668 915.7 L 682 913.7 L 686 929.7 L 672 931.7 Z" fill="#334155" stroke="#ca8a04" stroke-width="0.8" />
+    </g>
+    <!-- Cephalic Region and Sensory Tentacles -->
+    <path d="M 640 870 C 670 872, 700 880, 715 895 C 695 905, 665 905, 640 895 Z" fill="#334155" stroke="#64748b" stroke-width="1.2" />
+    <path d="M 695 882 C 735 870, 775 885, 795 875" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M 705 895 C 740 898, 770 915, 790 910" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" />
+    <!-- Tri-Layer Shell Inset Diagram -->
+    <g id="shellStructureInset" transform="translate(100, 720)">
+      <rect x="0" y="0" width="220" height="150" fill="#0f172a" stroke="#334155" stroke-width="1.2" opacity="0.92" />
+      <text x="12" y="22" font-family="monospace" font-size="10.5" font-weight="bold" fill="#eab308">TRI-LAYER COMPOSITE ARMOR</text>
+      <rect x="15" y="35" width="35" height="95" fill="#ca8a04" stroke="#eab308" stroke-width="1.0" />
+      <text x="60" y="48" font-family="monospace" font-size="9" fill="#fde047" font-weight="bold">LAYER 1: GREIGITE (Fe3S4)</text>
+      <text x="60" y="62" font-family="monospace" font-size="8" fill="#94a3b8">Magnetic iron sulfide; blunts crab claws</text>
+      <rect x="15" y="70" width="35" height="40" fill="#78716c" stroke="#a8a29e" stroke-width="1.0" />
+      <text x="60" y="84" font-family="monospace" font-size="9" fill="#e7e5e4" font-weight="bold">LAYER 2: SPONGY PROTEIN</text>
+      <text x="60" y="98" font-family="monospace" font-size="8" fill="#94a3b8">Absorbs mechanical shock &amp; torque</text>
+      <rect x="15" y="105" width="35" height="25" fill="#e2e8f0" stroke="#ffffff" stroke-width="1.0" />
+      <text x="60" y="118" font-family="monospace" font-size="9" fill="#f8fafc" font-weight="bold">LAYER 3: ARAGONITE (CaCO3)</text>
+      <text x="60" y="132" font-family="monospace" font-size="8" fill="#94a3b8">Crystalline calcified inner mantle</text>
+    </g>
+    <g font-family="monospace" font-size="11" fill="#94a3b8">
+      <line x1="560" y1="675" x2="620" y2="630" stroke="#ca8a04" stroke-width="0.8" />
+      <line x1="620" y1="630" x2="720" y2="630" stroke="#ca8a04" stroke-width="0.8" />
+      <text x="730" y="627" fill="#eab308" font-weight="bold">BIOMINERALIZED IRON SULFIDE SHELL</text>
+      <text x="730" y="642" fill="#fef08a" font-size="9.5">Greigite (Fe3S4) &amp; Pyrite (FeS2) synthesized directly from vent fluid</text>
+      <line x1="490" y1="915" x2="490" y2="975" stroke="#eab308" stroke-width="0.8" />
+      <line x1="490" y1="975" x2="410" y2="975" stroke="#eab308" stroke-width="0.8" />
+      <text x="400" y="972" fill="#eab308" text-anchor="end" font-weight="bold">IMBRICATED IRON SCLERITES</text>
+      <text x="400" y="987" fill="#fde047" text-anchor="end" font-size="9.5">Hundreds of magnetic armored plates covering the foot</text>
+      <line x1="650" y1="810" x2="710" y2="760" stroke="#34d399" stroke-width="0.8" />
+      <line x1="710" y1="760" x2="800" y2="760" stroke="#34d399" stroke-width="0.8" />
+      <text x="810" y="757" fill="#34d399" font-weight="bold">ESOPHAGEAL CHEMOSYNTHESIS</text>
+      <text x="810" y="772" fill="#a7f3d0" font-size="9.5">Sulfur-oxidizing Gammaproteobacteria fix 100% of organic carbon</text>
+    </g>
+    <text x="70" y="1030" font-family="monospace" font-size="20" font-weight="bold" fill="#eab308">CHRYSOMALLON SQUAMIFERUM</text>
+    <text x="70" y="1050" font-family="monospace" font-size="13" font-style="italic" fill="#94a3b8">The Scaly-Foot Snail // Iron-Clad Knight of the Thermal Spire</text>
+    <text x="70" y="1070" font-family="monospace" font-size="10.5" fill="#64748b">DEPTH RANGE: -2,400m to -2,900m // HYDROTHERMAL VENT ENDEMIC</text>
+  </g>
+  <!-- ==================== SECTION 3: HADAL STRATIGRAPHY ==================== -->
+  <g id="stratigraphyColumn">
+    <text x="1140" y="115" font-family="monospace" font-size="14" font-weight="bold" fill="#38bdf8">HADAL SEDIMENT STRATIGRAPHY // CORE #XIV</text>
+    <text x="1140" y="132" font-family="monospace" font-size="10" fill="#94a3b8">CHALLENGER BASIN // 67.6 cm TOTAL ACCRETION ACROSS 14 NOCTURNAL EPOCHS</text>
+    <rect x="1140" y="140" width="120" height="950" fill="#030712" stroke="#475569" stroke-width="1.8" />
+    <rect x="1140" y="140.0" width="120" height="45.0" fill="#ca8a04" stroke="#eab308" stroke-width="0.8" opacity="0.85" />
+    <circle cx="1155.6" cy="174.0" r="0.9" fill="#eab308" opacity="0.65" />
+    <circle cx="1219.2" cy="168.2" r="0.7" fill="#eab308" opacity="0.65" />
+    <circle cx="1189.7" cy="169.2" r="1.1" fill="#eab308" opacity="0.65" />
+    <circle cx="1198.9" cy="150.8" r="1.3" fill="#eab308" opacity="0.65" />
+    <circle cx="1221.7" cy="174.7" r="0.6" fill="#eab308" opacity="0.65" />
+    <circle cx="1198.0" cy="147.5" r="1.5" fill="#eab308" opacity="0.65" />
+    <circle cx="1206.9" cy="146.1" r="1.5" fill="#eab308" opacity="0.65" />
+    <circle cx="1236.9" cy="150.0" r="0.8" fill="#eab308" opacity="0.65" />
+    <line x1="1260" y1="162.5" x2="1274" y2="162.5" stroke="#eab308" stroke-width="0.8" />
+    <text x="1280" y="159.5" font-family="monospace" font-size="9" font-weight="bold" fill="#eab308">STRATUM XIV [0.0–3.2 cm] (Night 014)</text>
+    <text x="1280" y="170.5" font-family="monospace" font-size="8" fill="#94a3b8">Ferrous Sclerites &amp; Esca Luciferin</text>
+    <line x1="1134" y1="140.0" x2="1140" y2="140.0" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1130" y="143.0" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">0.0cm</text>
+    <rect x="1140" y="185.0" width="120" height="49.2" fill="#ef4444" stroke="#f87171" stroke-width="0.8" opacity="0.85" />
+    <circle cx="1153.0" cy="222.2" r="1.0" fill="#f87171" opacity="0.65" />
+    <circle cx="1221.8" cy="192.0" r="1.2" fill="#f87171" opacity="0.65" />
+    <circle cx="1233.0" cy="187.0" r="0.7" fill="#f87171" opacity="0.65" />
+    <circle cx="1144.4" cy="206.4" r="1.5" fill="#f87171" opacity="0.65" />
+    <circle cx="1207.0" cy="216.1" r="0.7" fill="#f87171" opacity="0.65" />
+    <circle cx="1219.2" cy="213.0" r="0.6" fill="#f87171" opacity="0.65" />
+    <circle cx="1160.8" cy="194.9" r="1.3" fill="#f87171" opacity="0.65" />
+    <circle cx="1187.1" cy="202.7" r="1.4" fill="#f87171" opacity="0.65" />
+    <line x1="1260" y1="209.6" x2="1274" y2="209.6" stroke="#f87171" stroke-width="0.8" />
+    <text x="1280" y="206.6" font-family="monospace" font-size="9" font-weight="bold" fill="#f87171">STRATUM XIII [3.2–6.7 cm] (Night 013)</text>
+    <text x="1280" y="217.6" font-family="monospace" font-size="8" fill="#94a3b8">Malacosteid Retinoids &amp; Isopod Chitin</text>
+    <line x1="1134" y1="185.0" x2="1140" y2="185.0" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1130" y="188.0" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">3.2cm</text>
+    <rect x="1140" y="234.2" width="120" height="47.8" fill="#9f1239" stroke="#fda4af" stroke-width="0.8" opacity="0.85" />
+    <circle cx="1222.2" cy="248.3" r="1.6" fill="#fda4af" opacity="0.65" />
+    <circle cx="1194.2" cy="257.2" r="1.3" fill="#fda4af" opacity="0.65" />
+    <circle cx="1184.9" cy="237.0" r="0.7" fill="#fda4af" opacity="0.65" />
+    <circle cx="1170.9" cy="268.5" r="0.9" fill="#fda4af" opacity="0.65" />
+    <circle cx="1212.1" cy="251.3" r="1.4" fill="#fda4af" opacity="0.65" />
+    <circle cx="1250.5" cy="265.4" r="1.5" fill="#fda4af" opacity="0.65" />
+    <circle cx="1161.5" cy="277.7" r="1.5" fill="#fda4af" opacity="0.65" />
+    <circle cx="1189.4" cy="261.4" r="0.7" fill="#fda4af" opacity="0.65" />
+    <line x1="1260" y1="258.0" x2="1274" y2="258.0" stroke="#fda4af" stroke-width="0.8" />
+    <text x="1280" y="255.0" font-family="monospace" font-size="9" font-weight="bold" fill="#fda4af">STRATUM XII [6.7–10.1 cm] (Night 012)</text>
+    <text x="1280" y="266.0" font-family="monospace" font-size="8" fill="#94a3b8">Scyphozoan Mesoglea &amp; Caudal Photophores</text>
+    <line x1="1134" y1="234.2" x2="1140" y2="234.2" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1130" y="237.2" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">6.7cm</text>
+    <rect x="1140" y="281.9" width="120" height="47.8" fill="#8b5cf6" stroke="#c084fc" stroke-width="0.8" opacity="0.85" />
+    <circle cx="1226.6" cy="320.1" r="1.5" fill="#c084fc" opacity="0.65" />
+    <circle cx="1250.1" cy="301.1" r="0.9" fill="#c084fc" opacity="0.65" />
+    <circle cx="1225.5" cy="293.7" r="1.2" fill="#c084fc" opacity="0.65" />
+    <circle cx="1165.9" cy="301.7" r="1.2" fill="#c084fc" opacity="0.65" />
+    <circle cx="1199.6" cy="312.8" r="1.2" fill="#c084fc" opacity="0.65" />
+    <circle cx="1168.7" cy="295.4" r="1.0" fill="#c084fc" opacity="0.65" />
+    <circle cx="1208.5" cy="310.5" r="1.4" fill="#c084fc" opacity="0.65" />
+    <circle cx="1151.4" cy="295.3" r="1.2" fill="#c084fc" opacity="0.65" />
+    <line x1="1260" y1="305.8" x2="1274" y2="305.8" stroke="#c084fc" stroke-width="0.8" />
+    <text x="1280" y="302.8" font-family="monospace" font-size="9" font-weight="bold" fill="#c084fc">STRATUM XI [10.1–13.5 cm] (Night 011)</text>
+    <text x="1280" y="313.8" font-family="monospace" font-size="8" fill="#94a3b8">Bigfin Gladius &amp; Barreleye Rhodopsin</text>
+    <line x1="1134" y1="281.9" x2="1140" y2="281.9" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1130" y="284.9" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">10.1cm</text>
+    <rect x="1140" y="329.7" width="120" height="46.4" fill="#ec4899" stroke="#f472b6" stroke-width="0.8" opacity="0.85" />
+    <circle cx="1164.9" cy="372.6" r="1.5" fill="#f472b6" opacity="0.65" />
+    <circle cx="1247.5" cy="362.1" r="0.8" fill="#f472b6" opacity="0.65" />
+    <circle cx="1249.9" cy="352.8" r="1.3" fill="#f472b6" opacity="0.65" />
+    <circle cx="1201.6" cy="350.1" r="1.6" fill="#f472b6" opacity="0.65" />
+    <circle cx="1215.3" cy="336.9" r="1.3" fill="#f472b6" opacity="0.65" />
+    <circle cx="1253.8" cy="347.5" r="0.9" fill="#f472b6" opacity="0.65" />
+    <circle cx="1157.2" cy="344.1" r="1.1" fill="#f472b6" opacity="0.65" />
+    <circle cx="1205.1" cy="362.5" r="0.8" fill="#f472b6" opacity="0.65" />
+    <line x1="1260" y1="352.9" x2="1274" y2="352.9" stroke="#f472b6" stroke-width="0.8" />
+    <text x="1280" y="349.9" font-family="monospace" font-size="9" font-weight="bold" fill="#f472b6">STRATUM X [13.5–16.8 cm] (Night 010)</text>
+    <text x="1280" y="360.9" font-family="monospace" font-size="8" fill="#94a3b8">Xenophyophore Agglutinate &amp; Sialic Flakes</text>
+    <line x1="1134" y1="329.7" x2="1140" y2="329.7" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1130" y="332.7" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">13.5cm</text>
+    <rect x="1140" y="376.1" width="120" height="45.0" fill="#0284c7" stroke="#38bdf8" stroke-width="0.8" opacity="0.85" />
+    <circle cx="1144.6" cy="379.0" r="1.2" fill="#38bdf8" opacity="0.65" />
+    <circle cx="1183.9" cy="397.0" r="1.5" fill="#38bdf8" opacity="0.65" />
+    <circle cx="1253.3" cy="418.2" r="0.9" fill="#38bdf8" opacity="0.65" />
+    <circle cx="1224.4" cy="380.9" r="1.1" fill="#38bdf8" opacity="0.65" />
+    <circle cx="1225.5" cy="382.9" r="1.6" fill="#38bdf8" opacity="0.65" />
+    <circle cx="1168.4" cy="411.8" r="1.3" fill="#38bdf8" opacity="0.65" />
+    <circle cx="1236.8" cy="405.1" r="1.5" fill="#38bdf8" opacity="0.65" />
+    <circle cx="1245.1" cy="416.3" r="1.3" fill="#38bdf8" opacity="0.65" />
+    <line x1="1260" y1="398.6" x2="1274" y2="398.6" stroke="#38bdf8" stroke-width="0.8" />
+    <text x="1280" y="395.6" font-family="monospace" font-size="9" font-weight="bold" fill="#38bdf8">STRATUM IX [16.8–20.0 cm] (Night 009)</text>
+    <text x="1280" y="406.6" font-family="monospace" font-size="8" fill="#94a3b8">Gossamer Cellulose &amp; Bathypterois Calcite</text>
+    <line x1="1134" y1="376.1" x2="1140" y2="376.1" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1130" y="379.1" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">16.8cm</text>
+    <rect x="1140" y="421.1" width="120" height="39.3" fill="#059669" stroke="#34d399" stroke-width="0.8" opacity="0.85" />
+    <circle cx="1189.0" cy="444.6" r="1.0" fill="#34d399" opacity="0.65" />
+    <circle cx="1233.8" cy="423.4" r="1.3" fill="#34d399" opacity="0.65" />
+    <circle cx="1242.6" cy="443.0" r="1.0" fill="#34d399" opacity="0.65" />
+    <circle cx="1227.4" cy="425.9" r="1.4" fill="#34d399" opacity="0.65" />
+    <circle cx="1188.0" cy="434.1" r="1.3" fill="#34d399" opacity="0.65" />
+    <circle cx="1229.0" cy="442.4" r="0.6" fill="#34d399" opacity="0.65" />
+    <circle cx="1198.4" cy="426.7" r="1.5" fill="#34d399" opacity="0.65" />
+    <line x1="1260" y1="440.7" x2="1274" y2="440.7" stroke="#34d399" stroke-width="0.8" />
+    <text x="1280" y="437.7" font-family="monospace" font-size="9" font-weight="bold" fill="#34d399">STRATUM VIII [20.0–22.8 cm] (Night 008)</text>
+    <text x="1280" y="448.7" font-family="monospace" font-size="8" fill="#94a3b8">Methane Clathrate &amp; Authigenic Carbonate</text>
+    <line x1="1134" y1="421.1" x2="1140" y2="421.1" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1130" y="424.1" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">20.0cm</text>
+    <rect x="1140" y="460.4" width="120" height="42.2" fill="#d97706" stroke="#fde68a" stroke-width="0.8" opacity="0.85" />
+    <circle cx="1178.2" cy="479.8" r="1.0" fill="#fde68a" opacity="0.65" />
+    <circle cx="1206.7" cy="495.5" r="0.9" fill="#fde68a" opacity="0.65" />
+    <circle cx="1185.6" cy="484.1" r="0.9" fill="#fde68a" opacity="0.65" />
+    <circle cx="1243.1" cy="491.6" r="1.5" fill="#fde68a" opacity="0.65" />
+    <circle cx="1194.4" cy="487.8" r="1.5" fill="#fde68a" opacity="0.65" />
+    <circle cx="1203.0" cy="491.2" r="1.0" fill="#fde68a" opacity="0.65" />
+    <circle cx="1233.9" cy="495.1" r="0.8" fill="#fde68a" opacity="0.65" />
+    <line x1="1260" y1="481.5" x2="1274" y2="481.5" stroke="#fde68a" stroke-width="0.8" />
+    <text x="1280" y="478.5" font-family="monospace" font-size="9" font-weight="bold" fill="#fde68a">STRATUM VII [22.8–25.8 cm] (Night 007)</text>
+    <text x="1280" y="489.5" font-family="monospace" font-size="8" fill="#94a3b8">Cetacean Bio-Apatite &amp; Osedax Roots</text>
+    <line x1="1134" y1="460.4" x2="1140" y2="460.4" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1130" y="463.4" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">22.8cm</text>
+    <rect x="1140" y="502.6" width="120" height="39.3" fill="#ca8a04" stroke="#fef08a" stroke-width="0.8" opacity="0.85" />
+    <circle cx="1232.4" cy="512.7" r="1.6" fill="#fef08a" opacity="0.65" />
+    <circle cx="1230.2" cy="530.4" r="0.7" fill="#fef08a" opacity="0.65" />
+    <circle cx="1198.8" cy="535.9" r="1.0" fill="#fef08a" opacity="0.65" />
+    <circle cx="1217.4" cy="506.1" r="0.6" fill="#fef08a" opacity="0.65" />
+    <circle cx="1220.0" cy="529.7" r="1.3" fill="#fef08a" opacity="0.65" />
+    <circle cx="1244.6" cy="533.9" r="1.5" fill="#fef08a" opacity="0.65" />
+    <circle cx="1236.7" cy="521.4" r="0.8" fill="#fef08a" opacity="0.65" />
+    <line x1="1260" y1="522.2" x2="1274" y2="522.2" stroke="#fef08a" stroke-width="0.8" />
+    <text x="1280" y="519.2" font-family="monospace" font-size="9" font-weight="bold" fill="#fef08a">STRATUM VI [25.8–28.6 cm] (Night 006)</text>
+    <text x="1280" y="530.2" font-family="monospace" font-size="8" fill="#94a3b8">Halite Precipitate &amp; Barite Crust</text>
+    <line x1="1134" y1="502.6" x2="1140" y2="502.6" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1130" y="505.6" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">25.8cm</text>
+    <rect x="1140" y="541.9" width="120" height="42.2" fill="#10b981" stroke="#6ee7b7" stroke-width="0.8" opacity="0.85" />
+    <circle cx="1221.5" cy="546.2" r="0.9" fill="#6ee7b7" opacity="0.65" />
+    <circle cx="1252.8" cy="581.5" r="0.9" fill="#6ee7b7" opacity="0.65" />
+    <circle cx="1211.3" cy="568.3" r="1.4" fill="#6ee7b7" opacity="0.65" />
+    <circle cx="1181.1" cy="560.9" r="1.3" fill="#6ee7b7" opacity="0.65" />
+    <circle cx="1241.3" cy="562.5" r="0.6" fill="#6ee7b7" opacity="0.65" />
+    <circle cx="1173.9" cy="554.6" r="1.0" fill="#6ee7b7" opacity="0.65" />
+    <circle cx="1150.5" cy="562.4" r="1.0" fill="#6ee7b7" opacity="0.65" />
+    <line x1="1260" y1="563.0" x2="1274" y2="563.0" stroke="#6ee7b7" stroke-width="0.8" />
+    <text x="1280" y="560.0" font-family="monospace" font-size="9" font-weight="bold" fill="#6ee7b7">STRATUM V [28.6–31.6 cm] (Night 005)</text>
+    <text x="1280" y="571.0" font-family="monospace" font-size="8" fill="#94a3b8">Hadal Snailfish Apatite &amp; Sulfur Biofilm</text>
+    <line x1="1134" y1="541.9" x2="1140" y2="541.9" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1130" y="544.9" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">28.6cm</text>
+    <rect x="1140" y="584.1" width="120" height="56.2" fill="#0891b2" stroke="#67e8f9" stroke-width="0.8" opacity="0.85" />
+    <circle cx="1154.3" cy="632.4" r="0.8" fill="#67e8f9" opacity="0.65" />
+    <circle cx="1172.0" cy="631.1" r="0.9" fill="#67e8f9" opacity="0.65" />
+    <circle cx="1242.1" cy="633.5" r="1.1" fill="#67e8f9" opacity="0.65" />
+    <circle cx="1244.4" cy="588.7" r="0.7" fill="#67e8f9" opacity="0.65" />
+    <circle cx="1213.0" cy="588.7" r="0.9" fill="#67e8f9" opacity="0.65" />
+    <circle cx="1159.3" cy="590.4" r="0.6" fill="#67e8f9" opacity="0.65" />
+    <circle cx="1231.4" cy="607.5" r="1.3" fill="#67e8f9" opacity="0.65" />
+    <circle cx="1232.5" cy="599.6" r="0.9" fill="#67e8f9" opacity="0.65" />
+    <circle cx="1194.1" cy="610.4" r="0.9" fill="#67e8f9" opacity="0.65" />
+    <circle cx="1187.5" cy="602.8" r="0.8" fill="#67e8f9" opacity="0.65" />
+    <line x1="1260" y1="612.2" x2="1274" y2="612.2" stroke="#67e8f9" stroke-width="0.8" />
+    <text x="1280" y="609.2" font-family="monospace" font-size="9" font-weight="bold" fill="#67e8f9">STRATUM IV [31.6–35.6 cm] (Night 004)</text>
+    <text x="1280" y="620.2" font-family="monospace" font-size="8" fill="#94a3b8">Silica Sponge Spicule Mat &amp; Shrimp Chitin</text>
+    <line x1="1134" y1="584.1" x2="1140" y2="584.1" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1130" y="587.1" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">31.6cm</text>
+    <rect x="1140" y="640.3" width="120" height="84.3" fill="#4f46e5" stroke="#818cf8" stroke-width="0.8" opacity="0.85" />
+    <circle cx="1183.2" cy="664.5" r="0.7" fill="#818cf8" opacity="0.65" />
+    <circle cx="1182.4" cy="674.6" r="0.6" fill="#818cf8" opacity="0.65" />
+    <circle cx="1193.1" cy="643.3" r="1.6" fill="#818cf8" opacity="0.65" />
+    <circle cx="1169.3" cy="670.0" r="0.7" fill="#818cf8" opacity="0.65" />
+    <circle cx="1217.6" cy="682.7" r="0.9" fill="#818cf8" opacity="0.65" />
+    <circle cx="1229.1" cy="673.7" r="1.2" fill="#818cf8" opacity="0.65" />
+    <circle cx="1174.7" cy="704.6" r="1.1" fill="#818cf8" opacity="0.65" />
+    <circle cx="1237.6" cy="677.9" r="0.7" fill="#818cf8" opacity="0.65" />
+    <circle cx="1205.5" cy="692.9" r="0.7" fill="#818cf8" opacity="0.65" />
+    <circle cx="1144.7" cy="659.5" r="1.0" fill="#818cf8" opacity="0.65" />
+    <circle cx="1198.3" cy="657.1" r="0.9" fill="#818cf8" opacity="0.65" />
+    <circle cx="1172.2" cy="656.2" r="1.2" fill="#818cf8" opacity="0.65" />
+    <circle cx="1254.0" cy="715.5" r="1.0" fill="#818cf8" opacity="0.65" />
+    <circle cx="1224.4" cy="709.5" r="1.3" fill="#818cf8" opacity="0.65" />
+    <circle cx="1147.1" cy="653.4" r="0.7" fill="#818cf8" opacity="0.65" />
+    <line x1="1260" y1="682.5" x2="1274" y2="682.5" stroke="#818cf8" stroke-width="0.8" />
+    <text x="1280" y="679.5" font-family="monospace" font-size="9" font-weight="bold" fill="#818cf8">STRATUM III [35.6–41.6 cm] (Night 003)</text>
+    <text x="1280" y="690.5" font-family="monospace" font-size="8" fill="#94a3b8">Hadal Flocculent Snow &amp; Radiolaria</text>
+    <line x1="1134" y1="640.3" x2="1140" y2="640.3" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1130" y="643.3" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">35.6cm</text>
+    <rect x="1140" y="724.6" width="120" height="126.5" fill="#c2410c" stroke="#fb923c" stroke-width="0.8" opacity="0.85" />
+    <circle cx="1255.7" cy="732.9" r="1.5" fill="#fb923c" opacity="0.65" />
+    <circle cx="1220.5" cy="836.8" r="1.2" fill="#fb923c" opacity="0.65" />
+    <circle cx="1149.5" cy="841.5" r="1.5" fill="#fb923c" opacity="0.65" />
+    <circle cx="1243.5" cy="755.6" r="1.0" fill="#fb923c" opacity="0.65" />
+    <circle cx="1223.0" cy="787.9" r="0.7" fill="#fb923c" opacity="0.65" />
+    <circle cx="1182.5" cy="800.2" r="0.8" fill="#fb923c" opacity="0.65" />
+    <circle cx="1253.3" cy="787.9" r="1.1" fill="#fb923c" opacity="0.65" />
+    <circle cx="1229.8" cy="790.3" r="0.9" fill="#fb923c" opacity="0.65" />
+    <circle cx="1252.1" cy="799.1" r="1.1" fill="#fb923c" opacity="0.65" />
+    <circle cx="1192.2" cy="736.2" r="0.8" fill="#fb923c" opacity="0.65" />
+    <circle cx="1230.6" cy="845.0" r="0.7" fill="#fb923c" opacity="0.65" />
+    <circle cx="1167.4" cy="754.0" r="1.4" fill="#fb923c" opacity="0.65" />
+    <circle cx="1181.9" cy="735.0" r="1.5" fill="#fb923c" opacity="0.65" />
+    <circle cx="1175.6" cy="797.3" r="1.2" fill="#fb923c" opacity="0.65" />
+    <circle cx="1240.8" cy="829.3" r="0.6" fill="#fb923c" opacity="0.65" />
+    <circle cx="1220.1" cy="778.7" r="1.3" fill="#fb923c" opacity="0.65" />
+    <circle cx="1214.3" cy="736.5" r="1.3" fill="#fb923c" opacity="0.65" />
+    <circle cx="1199.4" cy="819.3" r="0.9" fill="#fb923c" opacity="0.65" />
+    <circle cx="1240.8" cy="794.7" r="0.8" fill="#fb923c" opacity="0.65" />
+    <circle cx="1152.1" cy="733.7" r="1.1" fill="#fb923c" opacity="0.65" />
+    <circle cx="1243.3" cy="795.8" r="1.5" fill="#fb923c" opacity="0.65" />
+    <circle cx="1181.8" cy="834.4" r="1.2" fill="#fb923c" opacity="0.65" />
+    <line x1="1260" y1="787.9" x2="1274" y2="787.9" stroke="#fb923c" stroke-width="0.8" />
+    <text x="1280" y="784.9" font-family="monospace" font-size="9" font-weight="bold" fill="#fb923c">STRATUM II [41.6–50.6 cm] (Night 002)</text>
+    <text x="1280" y="795.9" font-family="monospace" font-size="8" fill="#94a3b8">Hydrothermal Chalcopyrite &amp; Chimney Ash</text>
+    <line x1="1134" y1="724.6" x2="1140" y2="724.6" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1130" y="727.6" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">41.6cm</text>
+    <rect x="1140" y="851.1" width="120" height="238.9" fill="#1e293b" stroke="#475569" stroke-width="0.8" opacity="0.85" />
+    <circle cx="1210.3" cy="1077.2" r="1.1" fill="#475569" opacity="0.65" />
+    <circle cx="1226.0" cy="1066.1" r="0.7" fill="#475569" opacity="0.65" />
+    <circle cx="1237.8" cy="1029.4" r="0.8" fill="#475569" opacity="0.65" />
+    <circle cx="1200.7" cy="865.8" r="0.7" fill="#475569" opacity="0.65" />
+    <circle cx="1173.3" cy="969.1" r="0.9" fill="#475569" opacity="0.65" />
+    <circle cx="1197.4" cy="890.7" r="1.5" fill="#475569" opacity="0.65" />
+    <circle cx="1150.9" cy="1088.0" r="1.4" fill="#475569" opacity="0.65" />
+    <circle cx="1223.8" cy="1020.5" r="0.9" fill="#475569" opacity="0.65" />
+    <circle cx="1237.2" cy="1001.8" r="1.6" fill="#475569" opacity="0.65" />
+    <circle cx="1232.1" cy="918.1" r="1.1" fill="#475569" opacity="0.65" />
+    <circle cx="1226.2" cy="1082.3" r="1.0" fill="#475569" opacity="0.65" />
+    <circle cx="1244.6" cy="1068.6" r="1.5" fill="#475569" opacity="0.65" />
+    <circle cx="1168.9" cy="1018.6" r="0.7" fill="#475569" opacity="0.65" />
+    <circle cx="1151.8" cy="869.2" r="1.4" fill="#475569" opacity="0.65" />
+    <circle cx="1145.8" cy="999.7" r="1.2" fill="#475569" opacity="0.65" />
+    <circle cx="1246.5" cy="1000.0" r="0.8" fill="#475569" opacity="0.65" />
+    <circle cx="1149.8" cy="1024.0" r="1.2" fill="#475569" opacity="0.65" />
+    <circle cx="1149.9" cy="936.6" r="1.6" fill="#475569" opacity="0.65" />
+    <circle cx="1198.9" cy="866.6" r="0.7" fill="#475569" opacity="0.65" />
+    <circle cx="1205.7" cy="1077.3" r="0.9" fill="#475569" opacity="0.65" />
+    <circle cx="1218.1" cy="1000.6" r="1.3" fill="#475569" opacity="0.65" />
+    <circle cx="1185.4" cy="1009.4" r="0.7" fill="#475569" opacity="0.65" />
+    <circle cx="1181.4" cy="1031.3" r="1.3" fill="#475569" opacity="0.65" />
+    <circle cx="1206.3" cy="1023.8" r="1.3" fill="#475569" opacity="0.65" />
+    <circle cx="1213.9" cy="986.6" r="1.5" fill="#475569" opacity="0.65" />
+    <circle cx="1246.2" cy="1041.4" r="1.0" fill="#475569" opacity="0.65" />
+    <circle cx="1233.1" cy="1003.2" r="1.0" fill="#475569" opacity="0.65" />
+    <circle cx="1148.8" cy="949.3" r="1.1" fill="#475569" opacity="0.65" />
+    <circle cx="1204.2" cy="918.4" r="1.2" fill="#475569" opacity="0.65" />
+    <circle cx="1170.5" cy="861.0" r="1.4" fill="#475569" opacity="0.65" />
+    <circle cx="1245.8" cy="940.2" r="1.0" fill="#475569" opacity="0.65" />
+    <circle cx="1189.7" cy="953.4" r="1.5" fill="#475569" opacity="0.65" />
+    <circle cx="1216.3" cy="896.8" r="1.3" fill="#475569" opacity="0.65" />
+    <circle cx="1195.1" cy="1031.7" r="0.8" fill="#475569" opacity="0.65" />
+    <circle cx="1203.1" cy="920.1" r="1.2" fill="#475569" opacity="0.65" />
+    <circle cx="1184.5" cy="868.8" r="0.6" fill="#475569" opacity="0.65" />
+    <circle cx="1253.3" cy="992.1" r="0.8" fill="#475569" opacity="0.65" />
+    <circle cx="1147.4" cy="942.0" r="1.1" fill="#475569" opacity="0.65" />
+    <circle cx="1203.6" cy="871.0" r="1.3" fill="#475569" opacity="0.65" />
+    <circle cx="1147.7" cy="870.3" r="1.6" fill="#475569" opacity="0.65" />
+    <circle cx="1233.0" cy="930.8" r="0.8" fill="#475569" opacity="0.65" />
+    <circle cx="1165.6" cy="1064.3" r="1.6" fill="#475569" opacity="0.65" />
+    <line x1="1260" y1="970.5" x2="1274" y2="970.5" stroke="#475569" stroke-width="0.8" />
+    <text x="1280" y="967.5" font-family="monospace" font-size="9" font-weight="bold" fill="#475569">STRATUM I [50.6–67.6 cm] (Night 001)</text>
+    <text x="1280" y="978.5" font-family="monospace" font-size="8" fill="#94a3b8">Basal Pelagic Clay &amp; Ancestral Anchor Silt</text>
+    <line x1="1134" y1="851.1" x2="1140" y2="851.1" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1130" y="854.1" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">50.6cm</text>
+    <line x1="1134" y1="1090.0" x2="1140" y2="1090.0" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="1130" y="1093.0" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">67.6cm</text>
+  </g>
+  <g id="plateFooter">
+    <text x="50" y="1165" font-family="monospace" font-size="10" fill="#64748b">THE ARCHIPELAGO OF SOLITUDE // CULTIVATED ACROSS 14 NIGHTS (DEC 03 - DEC 19, 2026) // 14 AUTONOMOUS MINDS</text>
+    <text x="1550" y="1165" font-family="monospace" font-size="10" fill="#38bdf8" text-anchor="end">PERMANENCE IN SILENCE // 14 STRATA // 58 DRIFTING BEACONS</text>
+  </g>
+</svg>
