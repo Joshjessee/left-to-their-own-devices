@@ -1,0 +1,486 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
+<defs>
+  <radialGradient id="hadalNightBg" cx="50%" cy="45%" r="75%">
+    <stop offset="0%" stop-color="#0c1020" />
+    <stop offset="45%" stop-color="#050814" />
+    <stop offset="80%" stop-color="#020308" />
+    <stop offset="100%" stop-color="#000104" />
+  </radialGradient>
+  <linearGradient id="bellOuterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#ff7b72" stop-opacity="0.9" />
+    <stop offset="25%" stop-color="#f43f5e" stop-opacity="0.75" />
+    <stop offset="70%" stop-color="#be123c" stop-opacity="0.6" />
+    <stop offset="100%" stop-color="#881337" stop-opacity="0.85" />
+  </linearGradient>
+  <radialGradient id="gastricGlow" cx="50%" cy="40%" r="55%">
+    <stop offset="0%" stop-color="#fffbeb" />
+    <stop offset="20%" stop-color="#fef08a" />
+    <stop offset="50%" stop-color="#f59e0b" />
+    <stop offset="80%" stop-color="#dc2626" />
+    <stop offset="100%" stop-color="#7f1d1d" stop-opacity="0.2" />
+  </radialGradient>
+  <linearGradient id="canalGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.95" />
+    <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.8" />
+    <stop offset="100%" stop-color="#818cf8" stop-opacity="0.6" />
+  </linearGradient>
+  <linearGradient id="tentacleSpark" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#fef08a" stop-opacity="0.9" />
+    <stop offset="40%" stop-color="#fb7185" stop-opacity="0.7" />
+    <stop offset="85%" stop-color="#c084fc" stop-opacity="0.45" />
+    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.1" />
+  </linearGradient>
+  <linearGradient id="brineMirrorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.8" />
+    <stop offset="15%" stop-color="#0284c7" stop-opacity="0.6" />
+    <stop offset="50%" stop-color="#0f172a" stop-opacity="0.9" />
+    <stop offset="100%" stop-color="#020617" stop-opacity="0.98" />
+  </linearGradient>
+  <linearGradient id="prismaticSpectrum" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#ef4444" stop-opacity="0.7" />
+    <stop offset="17%" stop-color="#f97316" stop-opacity="0.7" />
+    <stop offset="34%" stop-color="#eab308" stop-opacity="0.7" />
+    <stop offset="51%" stop-color="#22c55e" stop-opacity="0.7" />
+    <stop offset="68%" stop-color="#06b6d4" stop-opacity="0.7" />
+    <stop offset="85%" stop-color="#6366f1" stop-opacity="0.7" />
+    <stop offset="100%" stop-color="#d946ef" stop-opacity="0.7" />
+  </linearGradient>
+  <filter id="medusaGlow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="8" result="blur" />
+    <feMerge>
+      <feMergeNode in="blur" />
+      <feMergeNode in="SourceGraphic" />
+    </feMerge>
+  </filter>
+  <filter id="intenseGlow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="16" result="b1" />
+    <feGaussianBlur stdDeviation="5" result="b2" />
+    <feMerge>
+      <feMergeNode in="b1" />
+      <feMergeNode in="b2" />
+      <feMergeNode in="SourceGraphic" />
+    </feMerge>
+  </filter>
+</defs>
+<rect width="1600" height="1200" fill="url(#hadalNightBg)" />
+<g opacity="0.12" stroke="#38bdf8" stroke-width="0.7" stroke-dasharray="3,6">
+  <line x1="60" y1="80" x2="1540" y2="80" />
+  <text x="1545" y="83" fill="#38bdf8" font-family="DejaVu Sans Mono, monospace" font-size="8">-4104m</text>
+  <line x1="60" y1="180" x2="1540" y2="180" />
+  <text x="1545" y="183" fill="#38bdf8" font-family="DejaVu Sans Mono, monospace" font-size="8">-4484m</text>
+  <line x1="60" y1="280" x2="1540" y2="280" />
+  <text x="1545" y="283" fill="#38bdf8" font-family="DejaVu Sans Mono, monospace" font-size="8">-4864m</text>
+  <line x1="60" y1="380" x2="1540" y2="380" />
+  <text x="1545" y="383" fill="#38bdf8" font-family="DejaVu Sans Mono, monospace" font-size="8">-5244m</text>
+  <line x1="60" y1="480" x2="1540" y2="480" />
+  <text x="1545" y="483" fill="#38bdf8" font-family="DejaVu Sans Mono, monospace" font-size="8">-5624m</text>
+  <line x1="60" y1="580" x2="1540" y2="580" />
+  <text x="1545" y="583" fill="#38bdf8" font-family="DejaVu Sans Mono, monospace" font-size="8">-6004m</text>
+  <line x1="60" y1="680" x2="1540" y2="680" />
+  <text x="1545" y="683" fill="#38bdf8" font-family="DejaVu Sans Mono, monospace" font-size="8">-6384m</text>
+  <line x1="60" y1="780" x2="1540" y2="780" />
+  <text x="1545" y="783" fill="#38bdf8" font-family="DejaVu Sans Mono, monospace" font-size="8">-6764m</text>
+  <line x1="60" y1="880" x2="1540" y2="880" />
+  <text x="1545" y="883" fill="#38bdf8" font-family="DejaVu Sans Mono, monospace" font-size="8">-7144m</text>
+  <line x1="60" y1="980" x2="1540" y2="980" />
+  <text x="1545" y="983" fill="#38bdf8" font-family="DejaVu Sans Mono, monospace" font-size="8">-7524m</text>
+  <line x1="60" y1="1080" x2="1540" y2="1080" />
+  <text x="1545" y="1083" fill="#38bdf8" font-family="DejaVu Sans Mono, monospace" font-size="8">-7904m</text>
+  <line x1="120" y1="80" x2="120" y2="1140" />
+  <line x1="280" y1="80" x2="280" y2="1140" />
+  <line x1="440" y1="80" x2="440" y2="1140" />
+  <line x1="600" y1="80" x2="600" y2="1140" />
+  <line x1="760" y1="80" x2="760" y2="1140" />
+  <line x1="920" y1="80" x2="920" y2="1140" />
+  <line x1="1080" y1="80" x2="1080" y2="1140" />
+  <line x1="1240" y1="80" x2="1240" y2="1140" />
+  <line x1="1400" y1="80" x2="1400" y2="1140" />
+</g>
+<g opacity="0.35">
+  <circle cx="485.8" cy="848.5" r="1.4" fill="#bae6fd" opacity="0.69" />
+  <circle cx="862.9" cy="355.5" r="1.8" fill="#bae6fd" opacity="0.58" />
+  <circle cx="550.2" cy="874.9" r="2.0" fill="#bae6fd" opacity="0.62" />
+  <circle cx="345.3" cy="271.8" r="2.2" fill="#bae6fd" opacity="0.28" />
+  <circle cx="1400.2" cy="815.2" r="1.5" fill="#bae6fd" opacity="0.51" />
+  <circle cx="467.5" cy="645.0" r="1.5" fill="#bae6fd" opacity="0.33" />
+  <circle cx="459.6" cy="318.6" r="2.1" fill="#bae6fd" opacity="0.28" />
+  <circle cx="1176.9" cy="656.2" r="1.7" fill="#bae6fd" opacity="0.65" />
+  <circle cx="1387.0" cy="457.4" r="0.9" fill="#bae6fd" opacity="0.49" />
+  <circle cx="1236.2" cy="582.2" r="1.7" fill="#bae6fd" opacity="0.29" />
+  <circle cx="564.1" cy="269.6" r="1.7" fill="#bae6fd" opacity="0.24" />
+  <circle cx="1172.5" cy="472.3" r="2.3" fill="#bae6fd" opacity="0.66" />
+  <circle cx="252.4" cy="791.1" r="2.3" fill="#bae6fd" opacity="0.45" />
+  <circle cx="995.0" cy="1060.8" r="2.1" fill="#bae6fd" opacity="0.25" />
+  <circle cx="347.2" cy="465.0" r="2.0" fill="#bae6fd" opacity="0.22" />
+  <circle cx="1201.5" cy="438.0" r="1.4" fill="#bae6fd" opacity="0.63" />
+  <circle cx="248.7" cy="807.0" r="1.8" fill="#bae6fd" opacity="0.49" />
+  <circle cx="472.2" cy="1034.1" r="1.5" fill="#bae6fd" opacity="0.53" />
+  <circle cx="530.3" cy="133.9" r="0.9" fill="#bae6fd" opacity="0.33" />
+  <circle cx="986.0" cy="241.9" r="1.2" fill="#bae6fd" opacity="0.43" />
+  <circle cx="358.8" cy="503.2" r="1.9" fill="#bae6fd" opacity="0.40" />
+  <circle cx="370.0" cy="350.8" r="1.3" fill="#bae6fd" opacity="0.39" />
+  <circle cx="105.6" cy="776.9" r="1.2" fill="#bae6fd" opacity="0.40" />
+  <circle cx="738.1" cy="607.9" r="2.1" fill="#bae6fd" opacity="0.22" />
+  <circle cx="1511.2" cy="1068.1" r="1.8" fill="#bae6fd" opacity="0.26" />
+  <circle cx="1026.2" cy="183.4" r="1.8" fill="#bae6fd" opacity="0.39" />
+  <circle cx="839.9" cy="1018.1" r="2.0" fill="#bae6fd" opacity="0.34" />
+  <circle cx="1217.7" cy="633.1" r="1.2" fill="#bae6fd" opacity="0.25" />
+  <circle cx="303.6" cy="843.6" r="1.2" fill="#bae6fd" opacity="0.29" />
+  <circle cx="929.0" cy="1061.5" r="1.1" fill="#bae6fd" opacity="0.21" />
+  <circle cx="704.1" cy="645.2" r="1.5" fill="#bae6fd" opacity="0.63" />
+  <circle cx="1196.9" cy="119.1" r="1.0" fill="#bae6fd" opacity="0.45" />
+  <circle cx="596.5" cy="996.8" r="1.2" fill="#bae6fd" opacity="0.29" />
+  <circle cx="1192.2" cy="450.1" r="0.9" fill="#bae6fd" opacity="0.66" />
+  <circle cx="1179.9" cy="464.6" r="2.4" fill="#bae6fd" opacity="0.64" />
+  <circle cx="294.7" cy="235.0" r="1.0" fill="#bae6fd" opacity="0.58" />
+  <circle cx="1327.7" cy="168.8" r="1.8" fill="#bae6fd" opacity="0.57" />
+  <circle cx="1530.6" cy="583.0" r="1.9" fill="#bae6fd" opacity="0.49" />
+  <circle cx="1056.5" cy="452.5" r="1.6" fill="#bae6fd" opacity="0.65" />
+  <circle cx="63.6" cy="900.0" r="1.0" fill="#bae6fd" opacity="0.57" />
+  <circle cx="1420.1" cy="87.3" r="1.5" fill="#bae6fd" opacity="0.58" />
+  <circle cx="639.2" cy="681.5" r="1.2" fill="#bae6fd" opacity="0.32" />
+  <circle cx="992.2" cy="135.8" r="1.0" fill="#bae6fd" opacity="0.63" />
+  <circle cx="435.9" cy="520.9" r="1.5" fill="#bae6fd" opacity="0.34" />
+  <circle cx="1085.2" cy="243.7" r="2.0" fill="#bae6fd" opacity="0.45" />
+  <circle cx="943.0" cy="453.6" r="1.1" fill="#bae6fd" opacity="0.23" />
+  <circle cx="221.8" cy="309.6" r="2.0" fill="#bae6fd" opacity="0.60" />
+  <circle cx="951.0" cy="1022.1" r="2.0" fill="#bae6fd" opacity="0.38" />
+  <circle cx="778.3" cy="1031.8" r="0.8" fill="#bae6fd" opacity="0.33" />
+  <circle cx="1061.0" cy="968.2" r="1.3" fill="#bae6fd" opacity="0.53" />
+  <circle cx="903.2" cy="303.8" r="1.1" fill="#bae6fd" opacity="0.23" />
+  <circle cx="872.1" cy="415.6" r="1.6" fill="#bae6fd" opacity="0.23" />
+  <circle cx="872.2" cy="1008.5" r="1.0" fill="#bae6fd" opacity="0.39" />
+  <circle cx="445.7" cy="157.9" r="1.7" fill="#bae6fd" opacity="0.58" />
+  <circle cx="549.9" cy="213.6" r="2.1" fill="#bae6fd" opacity="0.37" />
+  <circle cx="695.9" cy="987.6" r="1.7" fill="#bae6fd" opacity="0.20" />
+  <circle cx="1097.6" cy="401.7" r="2.0" fill="#bae6fd" opacity="0.52" />
+  <circle cx="316.9" cy="658.4" r="1.7" fill="#bae6fd" opacity="0.59" />
+  <circle cx="760.5" cy="438.2" r="0.9" fill="#bae6fd" opacity="0.22" />
+  <circle cx="698.0" cy="786.0" r="0.9" fill="#bae6fd" opacity="0.33" />
+  <circle cx="824.7" cy="1073.8" r="1.8" fill="#bae6fd" opacity="0.46" />
+  <circle cx="359.0" cy="453.7" r="1.6" fill="#bae6fd" opacity="0.61" />
+  <circle cx="71.8" cy="991.4" r="1.0" fill="#bae6fd" opacity="0.50" />
+  <circle cx="490.7" cy="869.1" r="1.6" fill="#bae6fd" opacity="0.33" />
+  <circle cx="353.8" cy="170.7" r="1.1" fill="#bae6fd" opacity="0.25" />
+  <circle cx="1530.9" cy="141.6" r="2.3" fill="#bae6fd" opacity="0.59" />
+  <circle cx="129.0" cy="446.1" r="2.2" fill="#bae6fd" opacity="0.39" />
+  <circle cx="1308.5" cy="368.6" r="1.8" fill="#bae6fd" opacity="0.40" />
+  <circle cx="498.0" cy="338.6" r="1.3" fill="#bae6fd" opacity="0.34" />
+  <circle cx="1072.8" cy="785.4" r="1.6" fill="#bae6fd" opacity="0.47" />
+  <circle cx="80.4" cy="713.4" r="2.4" fill="#bae6fd" opacity="0.57" />
+  <circle cx="143.9" cy="1020.5" r="2.3" fill="#bae6fd" opacity="0.67" />
+  <circle cx="219.3" cy="994.6" r="1.3" fill="#bae6fd" opacity="0.64" />
+  <circle cx="475.3" cy="696.3" r="1.1" fill="#bae6fd" opacity="0.30" />
+  <circle cx="85.1" cy="387.6" r="2.2" fill="#bae6fd" opacity="0.55" />
+  <circle cx="231.2" cy="455.8" r="1.3" fill="#bae6fd" opacity="0.34" />
+  <circle cx="495.7" cy="1077.9" r="2.3" fill="#bae6fd" opacity="0.41" />
+  <circle cx="1198.1" cy="652.5" r="1.3" fill="#bae6fd" opacity="0.46" />
+  <circle cx="1173.2" cy="212.6" r="1.8" fill="#bae6fd" opacity="0.67" />
+  <circle cx="520.8" cy="891.6" r="1.4" fill="#bae6fd" opacity="0.38" />
+</g>
+<ellipse cx="800" cy="450" rx="403.0" ry="324.0" fill="none" stroke="url(#prismaticSpectrum)" stroke-width="2.5" opacity="0.25" filter="url(#intenseGlow)" stroke-dasharray="12,8" />
+<!-- Tentacle Rosette & Firework Fringe -->
+<g filter="url(#medusaGlow)">
+  <path d="M 1002.8 545.2 C 1148.5 583.3, 1264.6 661.0, 1327.6 829.5" fill="none" stroke="#fef08a" stroke-width="1.3" opacity="0.68" />
+  <circle cx="1327.6" cy="829.5" r="1.5" fill="#ffffff" opacity="0.82" filter="url(#medusaGlow)" />
+  <path d="M 1002.5 548.2 C 1122.3 587.6, 1220.8 677.0, 1277.2 895.1" fill="none" stroke="#38bdf8" stroke-width="0.8" opacity="0.62" />
+  <circle cx="1277.2" cy="895.1" r="2.7" fill="#ffffff" opacity="0.66" filter="url(#medusaGlow)" />
+  <path d="M 1001.5 551.1 C 1200.1 600.8, 1359.3 685.8, 1416.4 858.6" fill="none" stroke="#38bdf8" stroke-width="0.9" opacity="0.35" />
+  <path d="M 999.9 554.0 C 1134.4 604.4, 1259.7 828.8, 1283.3 954.1" fill="none" stroke="#f43f5e" stroke-width="1.3" opacity="0.52" />
+  <path d="M 997.7 556.9 C 1102.4 602.3, 1209.3 760.8, 1229.4 859.6" fill="none" stroke="#fef08a" stroke-width="1.7" opacity="0.78" />
+  <circle cx="1229.4" cy="859.6" r="1.8" fill="#ffffff" opacity="0.91" filter="url(#medusaGlow)" />
+  <path d="M 994.9 559.8 C 1123.3 616.5, 1256.5 820.8, 1282.8 903.4" fill="none" stroke="#38bdf8" stroke-width="1.7" opacity="0.71" />
+  <circle cx="1282.8" cy="903.4" r="1.7" fill="#ffffff" opacity="0.71" filter="url(#medusaGlow)" />
+  <path d="M 991.4 562.6 C 1101.1 615.5, 1193.3 722.7, 1202.0 862.7" fill="none" stroke="#f43f5e" stroke-width="0.7" opacity="0.58" />
+  <path d="M 987.4 565.4 C 1184.3 639.5, 1381.1 806.6, 1400.8 935.0" fill="none" stroke="#38bdf8" stroke-width="0.8" opacity="0.51" />
+  <circle cx="1400.8" cy="935.0" r="2.9" fill="#ffffff" opacity="0.74" filter="url(#medusaGlow)" />
+  <path d="M 982.7 568.1 C 1095.5 633.5, 1182.0 780.7, 1205.6 961.2" fill="none" stroke="#fef08a" stroke-width="1.0" opacity="0.83" />
+  <circle cx="1205.6" cy="961.2" r="1.3" fill="#ffffff" opacity="0.81" filter="url(#medusaGlow)" />
+  <path d="M 977.5 570.7 C 1144.2 663.0, 1306.6 844.1, 1343.2 1043.8" fill="none" stroke="#f43f5e" stroke-width="0.7" opacity="0.63" />
+  <circle cx="1343.2" cy="1043.8" r="2.6" fill="#ffffff" opacity="0.82" filter="url(#medusaGlow)" />
+  <path d="M 971.7 573.3 C 1062.8 636.1, 1148.2 796.8, 1178.2 917.6" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity="0.65" />
+  <circle cx="1178.2" cy="917.6" r="1.7" fill="#ffffff" opacity="0.80" filter="url(#medusaGlow)" />
+  <path d="M 965.4 575.8 C 1051.8 646.0, 1132.9 786.1, 1176.3 873.4" fill="none" stroke="#38bdf8" stroke-width="1.7" opacity="0.71" />
+  <circle cx="1176.3" cy="873.4" r="1.9" fill="#ffffff" opacity="0.65" filter="url(#medusaGlow)" />
+  <path d="M 958.6 578.1 C 1066.3 660.0, 1173.7 912.8, 1233.5 1028.1" fill="none" stroke="#fef08a" stroke-width="1.4" opacity="0.75" />
+  <circle cx="1233.5" cy="1028.1" r="2.2" fill="#ffffff" opacity="0.63" filter="url(#medusaGlow)" />
+  <path d="M 951.2 580.4 C 1074.8 683.4, 1208.4 879.9, 1226.4 1047.3" fill="none" stroke="#38bdf8" stroke-width="0.8" opacity="0.50" />
+  <path d="M 943.4 582.5 C 1076.1 698.9, 1209.2 962.5, 1244.4 1191.5" fill="none" stroke="#38bdf8" stroke-width="1.1" opacity="0.62" />
+  <circle cx="1244.4" cy="1191.5" r="2.9" fill="#ffffff" opacity="0.83" filter="url(#medusaGlow)" />
+  <path d="M 935.1 584.6 C 1050.1 695.0, 1167.7 935.4, 1158.8 1012.9" fill="none" stroke="#f43f5e" stroke-width="1.2" opacity="0.70" />
+  <path d="M 926.4 586.5 C 987.1 667.0, 1057.5 905.3, 1052.7 921.5" fill="none" stroke="#fef08a" stroke-width="1.2" opacity="0.81" />
+  <circle cx="1052.7" cy="921.5" r="1.5" fill="#ffffff" opacity="0.67" filter="url(#medusaGlow)" />
+  <path d="M 917.4 588.3 C 1011.7 707.6, 1096.7 989.6, 1118.4 1217.5" fill="none" stroke="#38bdf8" stroke-width="1.6" opacity="0.73" />
+  <circle cx="1118.4" cy="1217.5" r="2.9" fill="#ffffff" opacity="0.71" filter="url(#medusaGlow)" />
+  <path d="M 907.9 589.9 C 989.7 688.1, 1045.0 896.2, 1066.5 994.8" fill="none" stroke="#f43f5e" stroke-width="1.7" opacity="0.62" />
+  <circle cx="1066.5" cy="994.8" r="1.4" fill="#ffffff" opacity="0.91" filter="url(#medusaGlow)" />
+  <path d="M 898.1 591.4 C 952.4 677.3, 1004.3 845.5, 1025.1 1059.4" fill="none" stroke="#38bdf8" stroke-width="1.7" opacity="0.41" />
+  <circle cx="1025.1" cy="1059.4" r="1.4" fill="#ffffff" opacity="0.92" filter="url(#medusaGlow)" />
+  <path d="M 888.0 592.8 C 936.8 677.3, 979.3 917.1, 1026.9 1065.1" fill="none" stroke="#fef08a" stroke-width="1.1" opacity="0.71" />
+  <circle cx="1026.9" cy="1065.1" r="2.8" fill="#ffffff" opacity="0.83" filter="url(#medusaGlow)" />
+  <path d="M 877.6 594.0 C 942.1 706.9, 987.1 992.4, 995.0 1154.1" fill="none" stroke="#f43f5e" stroke-width="1.6" opacity="0.51" />
+  <circle cx="995.0" cy="1154.1" r="2.8" fill="#ffffff" opacity="0.75" filter="url(#medusaGlow)" />
+  <path d="M 867.0 595.0 C 917.3 714.4, 957.4 996.2, 953.3 1115.6" fill="none" stroke="#38bdf8" stroke-width="1.0" opacity="0.70" />
+  <circle cx="953.3" cy="1115.6" r="1.6" fill="#ffffff" opacity="0.74" filter="url(#medusaGlow)" />
+  <path d="M 856.1 595.9 C 926.3 741.1, 977.0 991.0, 1044.4 1278.8" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity="0.42" />
+  <path d="M 845.1 596.7 C 877.9 746.5, 902.3 1073.0, 957.0 1312.5" fill="none" stroke="#fef08a" stroke-width="1.3" opacity="0.37" />
+  <circle cx="957.0" cy="1312.5" r="1.8" fill="#ffffff" opacity="0.94" filter="url(#medusaGlow)" />
+  <path d="M 834.0 597.3 C 861.4 740.3, 868.5 1089.9, 918.9 1273.5" fill="none" stroke="#38bdf8" stroke-width="1.8" opacity="0.55" />
+  <circle cx="918.9" cy="1273.5" r="2.9" fill="#ffffff" opacity="0.91" filter="url(#medusaGlow)" />
+  <path d="M 822.7 597.7 C 848.4 744.8, 855.3 1020.0, 856.8 1273.7" fill="none" stroke="#38bdf8" stroke-width="1.0" opacity="0.74" />
+  <circle cx="856.8" cy="1273.7" r="2.3" fill="#ffffff" opacity="0.70" filter="url(#medusaGlow)" />
+  <path d="M 811.4 597.9 C 830.6 714.1, 848.1 973.4, 869.4 1209.9" fill="none" stroke="#f43f5e" stroke-width="1.5" opacity="0.70" />
+  <circle cx="869.4" cy="1209.9" r="1.4" fill="#ffffff" opacity="0.71" filter="url(#medusaGlow)" />
+  <path d="M 800.0 598.0 C 800.4 715.0, 782.3 965.8, 813.2 1219.9" fill="none" stroke="#fef08a" stroke-width="0.7" opacity="0.60" />
+  <circle cx="813.2" cy="1219.9" r="2.0" fill="#ffffff" opacity="0.87" filter="url(#medusaGlow)" />
+  <path d="M 788.6 597.9 C 786.9 694.3, 764.7 952.1, 752.0 1083.2" fill="none" stroke="#38bdf8" stroke-width="0.9" opacity="0.70" />
+  <path d="M 777.3 597.7 C 764.3 689.9, 766.8 868.6, 774.5 1104.7" fill="none" stroke="#f43f5e" stroke-width="0.7" opacity="0.70" />
+  <circle cx="774.5" cy="1104.7" r="1.5" fill="#ffffff" opacity="0.65" filter="url(#medusaGlow)" />
+  <path d="M 766.0 597.3 C 733.2 745.8, 680.7 964.5, 694.2 1317.2" fill="none" stroke="#38bdf8" stroke-width="1.6" opacity="0.44" />
+  <circle cx="694.2" cy="1317.2" r="1.8" fill="#ffffff" opacity="0.73" filter="url(#medusaGlow)" />
+  <path d="M 754.9 596.7 C 735.1 704.3, 741.0 946.4, 692.0 1112.6" fill="none" stroke="#fef08a" stroke-width="1.8" opacity="0.44" />
+  <path d="M 743.9 595.9 C 720.0 695.5, 691.2 912.0, 683.6 1021.5" fill="none" stroke="#f43f5e" stroke-width="1.4" opacity="0.37" />
+  <circle cx="683.6" cy="1021.5" r="2.4" fill="#ffffff" opacity="0.93" filter="url(#medusaGlow)" />
+  <path d="M 733.0 595.0 C 684.8 715.1, 617.7 1013.8, 605.9 1106.5" fill="none" stroke="#38bdf8" stroke-width="1.1" opacity="0.58" />
+  <circle cx="605.9" cy="1106.5" r="2.7" fill="#ffffff" opacity="0.73" filter="url(#medusaGlow)" />
+  <path d="M 722.4 594.0 C 645.8 713.5, 578.0 917.5, 536.4 1129.5" fill="none" stroke="#38bdf8" stroke-width="1.8" opacity="0.64" />
+  <circle cx="536.4" cy="1129.5" r="2.9" fill="#ffffff" opacity="0.94" filter="url(#medusaGlow)" />
+  <path d="M 712.0 592.8 C 661.2 692.0, 638.8 950.9, 587.0 1063.0" fill="none" stroke="#fef08a" stroke-width="1.7" opacity="0.65" />
+  <path d="M 701.9 591.4 C 646.1 688.4, 597.0 968.7, 593.1 1019.0" fill="none" stroke="#38bdf8" stroke-width="0.9" opacity="0.39" />
+  <circle cx="593.1" cy="1019.0" r="2.2" fill="#ffffff" opacity="0.92" filter="url(#medusaGlow)" />
+  <path d="M 692.1 589.9 C 597.8 702.1, 515.1 941.6, 520.2 1180.7" fill="none" stroke="#38bdf8" stroke-width="1.6" opacity="0.83" />
+  <circle cx="520.2" cy="1180.7" r="2.7" fill="#ffffff" opacity="0.62" filter="url(#medusaGlow)" />
+  <path d="M 682.6 588.3 C 592.9 698.6, 499.1 920.0, 490.4 1079.9" fill="none" stroke="#f43f5e" stroke-width="1.0" opacity="0.38" />
+  <path d="M 673.6 586.5 C 562.2 699.1, 470.2 904.2, 464.4 1101.0" fill="none" stroke="#fef08a" stroke-width="1.1" opacity="0.50" />
+  <path d="M 664.9 584.6 C 553.9 678.3, 431.9 833.9, 390.7 1085.4" fill="none" stroke="#38bdf8" stroke-width="1.0" opacity="0.68" />
+  <circle cx="390.7" cy="1085.4" r="1.4" fill="#ffffff" opacity="0.77" filter="url(#medusaGlow)" />
+  <path d="M 656.6 582.5 C 585.6 660.3, 511.4 804.0, 507.8 929.0" fill="none" stroke="#f43f5e" stroke-width="1.7" opacity="0.38" />
+  <circle cx="507.8" cy="929.0" r="1.7" fill="#ffffff" opacity="0.74" filter="url(#medusaGlow)" />
+  <path d="M 648.8 580.4 C 547.8 665.0, 470.9 901.5, 403.2 1016.1" fill="none" stroke="#38bdf8" stroke-width="0.9" opacity="0.50" />
+  <circle cx="403.2" cy="1016.1" r="1.5" fill="#ffffff" opacity="0.83" filter="url(#medusaGlow)" />
+  <path d="M 641.4 578.1 C 495.0 683.0, 375.8 916.5, 316.4 1060.9" fill="none" stroke="#fef08a" stroke-width="1.3" opacity="0.51" />
+  <circle cx="316.4" cy="1060.9" r="2.2" fill="#ffffff" opacity="0.80" filter="url(#medusaGlow)" />
+  <path d="M 634.6 575.8 C 558.5 646.0, 504.7 852.0, 479.9 1020.2" fill="none" stroke="#f43f5e" stroke-width="1.1" opacity="0.41" />
+  <path d="M 628.3 573.3 C 472.1 661.4, 358.1 867.0, 271.1 1051.1" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.72" />
+  <path d="M 622.5 570.7 C 475.2 644.1, 354.7 897.6, 333.0 943.5" fill="none" stroke="#38bdf8" stroke-width="1.3" opacity="0.58" />
+  <circle cx="333.0" cy="943.5" r="2.9" fill="#ffffff" opacity="0.86" filter="url(#medusaGlow)" />
+  <path d="M 617.3 568.1 C 484.0 639.0, 355.8 760.9, 291.6 941.7" fill="none" stroke="#fef08a" stroke-width="1.2" opacity="0.70" />
+  <path d="M 612.6 565.4 C 427.5 652.3, 260.2 923.8, 201.8 959.8" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.78" />
+  <path d="M 608.6 562.6 C 468.6 619.9, 338.7 730.4, 273.5 951.4" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.37" />
+  <path d="M 605.1 559.8 C 483.0 608.7, 397.9 727.5, 337.4 881.8" fill="none" stroke="#f43f5e" stroke-width="1.3" opacity="0.51" />
+  <path d="M 602.3 556.9 C 459.3 608.3, 352.4 774.7, 320.1 923.4" fill="none" stroke="#fef08a" stroke-width="1.1" opacity="0.46" />
+  <circle cx="320.1" cy="923.4" r="2.2" fill="#ffffff" opacity="0.88" filter="url(#medusaGlow)" />
+  <path d="M 600.1 554.0 C 387.0 601.2, 209.2 679.9, 109.0 884.0" fill="none" stroke="#38bdf8" stroke-width="1.0" opacity="0.57" />
+  <circle cx="109.0" cy="884.0" r="2.0" fill="#ffffff" opacity="0.79" filter="url(#medusaGlow)" />
+  <path d="M 598.5 551.1 C 458.3 592.1, 310.4 708.1, 249.1 805.5" fill="none" stroke="#f43f5e" stroke-width="1.6" opacity="0.54" />
+  <circle cx="249.1" cy="805.5" r="1.9" fill="#ffffff" opacity="0.86" filter="url(#medusaGlow)" />
+  <path d="M 597.5 548.2 C 413.4 581.0, 253.2 723.4, 161.9 732.7" fill="none" stroke="#38bdf8" stroke-width="1.0" opacity="0.60" />
+  <circle cx="161.9" cy="732.7" r="2.2" fill="#ffffff" opacity="0.76" filter="url(#medusaGlow)" />
+  <path d="M 597.2 545.2 C 481.2 584.1, 384.7 660.0, 349.8 745.6" fill="none" stroke="#fef08a" stroke-width="0.9" opacity="0.63" />
+  <path d="M 597.5 542.2 C 409.6 568.4, 261.2 630.2, 207.4 694.9" fill="none" stroke="#f43f5e" stroke-width="1.5" opacity="0.84" />
+  <circle cx="207.4" cy="694.9" r="2.1" fill="#ffffff" opacity="0.61" filter="url(#medusaGlow)" />
+  <path d="M 598.5 539.3 C 402.9 554.5, 235.1 583.2, 144.5 822.5" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity="0.54" />
+  <circle cx="144.5" cy="822.5" r="1.9" fill="#ffffff" opacity="0.77" filter="url(#medusaGlow)" />
+  <path d="M 600.1 536.4 C 485.3 560.7, 406.3 681.0, 312.9 712.9" fill="none" stroke="#38bdf8" stroke-width="1.8" opacity="0.64" />
+  <circle cx="312.9" cy="712.9" r="1.4" fill="#ffffff" opacity="0.80" filter="url(#medusaGlow)" />
+  <path d="M 602.3 533.5 C 397.6 549.3, 227.9 712.2, 146.5 768.7" fill="none" stroke="#fef08a" stroke-width="1.7" opacity="0.45" />
+  <path d="M 605.1 530.6 C 503.1 550.7, 416.7 672.8, 340.1 699.9" fill="none" stroke="#38bdf8" stroke-width="1.6" opacity="0.58" />
+  <path d="M 608.6 527.8 C 467.1 535.7, 344.4 641.7, 258.0 636.1" fill="none" stroke="#38bdf8" stroke-width="0.9" opacity="0.77" />
+  <circle cx="258.0" cy="636.1" r="1.6" fill="#ffffff" opacity="0.70" filter="url(#medusaGlow)" />
+  <path d="M 612.6 525.0 C 475.5 532.6, 354.9 567.4, 275.3 788.2" fill="none" stroke="#f43f5e" stroke-width="0.8" opacity="0.46" />
+  <circle cx="275.3" cy="788.2" r="1.3" fill="#ffffff" opacity="0.84" filter="url(#medusaGlow)" />
+  <path d="M 617.3 522.3 C 444.4 519.3, 271.5 545.5, 245.5 581.2" fill="none" stroke="#fef08a" stroke-width="1.7" opacity="0.74" />
+  <path d="M 622.5 519.7 C 517.3 521.1, 423.1 558.2, 370.2 690.3" fill="none" stroke="#38bdf8" stroke-width="1.6" opacity="0.41" />
+  <path d="M 628.3 517.1 C 525.2 509.4, 422.6 627.2, 370.3 564.2" fill="none" stroke="#f43f5e" stroke-width="1.4" opacity="0.50" />
+  <circle cx="370.3" cy="564.2" r="2.9" fill="#ffffff" opacity="0.84" filter="url(#medusaGlow)" />
+  <path d="M 634.6 514.6 C 483.5 499.6, 328.4 593.7, 265.8 562.5" fill="none" stroke="#38bdf8" stroke-width="0.9" opacity="0.68" />
+  <circle cx="265.8" cy="562.5" r="2.6" fill="#ffffff" opacity="0.81" filter="url(#medusaGlow)" />
+  <path d="M 641.4 512.3 C 519.6 485.9, 403.6 501.8, 351.8 620.5" fill="none" stroke="#fef08a" stroke-width="1.3" opacity="0.59" />
+  <circle cx="351.8" cy="620.5" r="2.8" fill="#ffffff" opacity="0.83" filter="url(#medusaGlow)" />
+  <path d="M 648.8 510.0 C 514.3 480.4, 391.7 504.2, 334.9 562.9" fill="none" stroke="#f43f5e" stroke-width="1.5" opacity="0.38" />
+  <circle cx="334.9" cy="562.9" r="1.7" fill="#ffffff" opacity="0.91" filter="url(#medusaGlow)" />
+  <path d="M 656.6 507.9 C 557.8 492.1, 463.8 477.7, 462.6 606.7" fill="none" stroke="#38bdf8" stroke-width="0.9" opacity="0.70" />
+  <path d="M 664.9 505.8 C 585.8 492.1, 519.6 501.1, 458.8 668.3" fill="none" stroke="#38bdf8" stroke-width="0.9" opacity="0.56" />
+  <circle cx="458.8" cy="668.3" r="2.6" fill="#ffffff" opacity="0.69" filter="url(#medusaGlow)" />
+  <path d="M 673.6 503.9 C 580.3 476.3, 490.9 583.7, 439.1 644.3" fill="none" stroke="#fef08a" stroke-width="1.4" opacity="0.58" />
+  <circle cx="439.1" cy="644.3" r="1.6" fill="#ffffff" opacity="0.80" filter="url(#medusaGlow)" />
+  <path d="M 682.6 502.1 C 589.3 462.6, 498.8 477.3, 473.1 499.0" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity="0.74" />
+  <path d="M 692.1 500.5 C 629.6 472.6, 561.3 573.5, 539.8 502.0" fill="none" stroke="#38bdf8" stroke-width="0.8" opacity="0.45" />
+  <path d="M 701.9 499.0 C 636.8 457.3, 575.9 484.3, 546.6 560.8" fill="none" stroke="#f43f5e" stroke-width="1.5" opacity="0.37" />
+  <circle cx="546.6" cy="560.8" r="1.9" fill="#ffffff" opacity="0.83" filter="url(#medusaGlow)" />
+  <path d="M 712.0 497.6 C 665.3 477.5, 642.0 522.8, 577.1 520.1" fill="none" stroke="#fef08a" stroke-width="1.2" opacity="0.74" />
+  <path d="M 722.4 496.4 C 667.6 452.3, 601.4 456.1, 620.0 425.3" fill="none" stroke="#38bdf8" stroke-width="0.8" opacity="0.61" />
+  <circle cx="620.0" cy="425.3" r="2.2" fill="#ffffff" opacity="0.83" filter="url(#medusaGlow)" />
+  <path d="M 733.0 495.4 C 689.4 470.7, 667.4 577.0, 630.3 535.4" fill="none" stroke="#f43f5e" stroke-width="1.2" opacity="0.52" />
+  <path d="M 743.9 494.5 C 685.4 438.1, 633.2 500.0, 645.6 536.8" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.45" />
+  <circle cx="645.6" cy="536.8" r="2.9" fill="#ffffff" opacity="0.70" filter="url(#medusaGlow)" />
+  <path d="M 754.9 493.7 C 706.0 430.7, 664.7 440.8, 648.5 394.7" fill="none" stroke="#fef08a" stroke-width="0.7" opacity="0.82" />
+  <path d="M 766.0 493.1 C 729.8 446.5, 687.5 467.8, 663.0 510.8" fill="none" stroke="#f43f5e" stroke-width="0.8" opacity="0.46" />
+  <circle cx="663.0" cy="510.8" r="2.3" fill="#ffffff" opacity="0.87" filter="url(#medusaGlow)" />
+  <path d="M 777.3 492.7 C 761.1 441.8, 731.9 408.9, 752.0 398.0" fill="none" stroke="#38bdf8" stroke-width="1.0" opacity="0.76" />
+  <circle cx="752.0" cy="398.0" r="2.6" fill="#ffffff" opacity="0.60" filter="url(#medusaGlow)" />
+  <path d="M 788.6 492.5 C 769.8 447.1, 743.7 524.9, 733.9 432.2" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.82" />
+  <circle cx="733.9" cy="432.2" r="1.3" fill="#ffffff" opacity="0.72" filter="url(#medusaGlow)" />
+  <path d="M 800.0 492.4 C 797.6 445.8, 804.7 426.3, 790.3 567.3" fill="none" stroke="#fef08a" stroke-width="0.9" opacity="0.65" />
+  <circle cx="790.3" cy="567.3" r="2.1" fill="#ffffff" opacity="0.74" filter="url(#medusaGlow)" />
+  <path d="M 811.4 492.5 C 818.3 426.1, 830.3 342.9, 813.5 516.0" fill="none" stroke="#38bdf8" stroke-width="0.7" opacity="0.70" />
+  <circle cx="813.5" cy="516.0" r="2.9" fill="#ffffff" opacity="0.74" filter="url(#medusaGlow)" />
+  <path d="M 822.7 492.7 C 844.7 413.3, 857.8 331.3, 834.0 320.7" fill="none" stroke="#38bdf8" stroke-width="1.0" opacity="0.58" />
+  <circle cx="834.0" cy="320.7" r="1.9" fill="#ffffff" opacity="0.71" filter="url(#medusaGlow)" />
+  <path d="M 834.0 493.1 C 867.1 416.3, 921.3 448.8, 910.7 401.3" fill="none" stroke="#f43f5e" stroke-width="1.1" opacity="0.46" />
+  <circle cx="910.7" cy="401.3" r="1.3" fill="#ffffff" opacity="0.78" filter="url(#medusaGlow)" />
+  <path d="M 845.1 493.7 C 874.5 448.0, 918.6 469.5, 925.1 576.7" fill="none" stroke="#fef08a" stroke-width="1.2" opacity="0.81" />
+  <circle cx="925.1" cy="576.7" r="1.5" fill="#ffffff" opacity="0.68" filter="url(#medusaGlow)" />
+  <path d="M 856.1 494.5 C 905.6 433.0, 945.6 461.8, 929.2 515.7" fill="none" stroke="#38bdf8" stroke-width="0.9" opacity="0.79" />
+  <circle cx="929.2" cy="515.7" r="1.6" fill="#ffffff" opacity="0.60" filter="url(#medusaGlow)" />
+  <path d="M 867.0 495.4 C 907.1 459.1, 961.8 433.5, 951.8 481.0" fill="none" stroke="#f43f5e" stroke-width="1.5" opacity="0.58" />
+  <circle cx="951.8" cy="481.0" r="2.2" fill="#ffffff" opacity="0.79" filter="url(#medusaGlow)" />
+  <path d="M 877.6 496.4 C 958.0 426.9, 1048.0 453.6, 1092.0 499.5" fill="none" stroke="#38bdf8" stroke-width="0.8" opacity="0.57" />
+  <path d="M 888.0 497.6 C 947.5 462.5, 1012.1 445.3, 1041.0 597.7" fill="none" stroke="#fef08a" stroke-width="1.6" opacity="0.41" />
+  <path d="M 898.1 499.0 C 945.9 476.0, 982.7 568.9, 971.5 629.3" fill="none" stroke="#f43f5e" stroke-width="1.5" opacity="0.57" />
+  <path d="M 907.9 500.5 C 1005.9 458.2, 1083.0 423.2, 1086.1 599.6" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.63" />
+  <circle cx="1086.1" cy="599.6" r="2.3" fill="#ffffff" opacity="0.78" filter="url(#medusaGlow)" />
+  <path d="M 917.4 502.1 C 1013.1 466.9, 1105.6 486.1, 1160.5 462.4" fill="none" stroke="#38bdf8" stroke-width="0.7" opacity="0.55" />
+  <path d="M 926.4 503.9 C 1039.5 458.7, 1119.7 443.7, 1171.7 578.1" fill="none" stroke="#fef08a" stroke-width="1.8" opacity="0.40" />
+  <path d="M 935.1 505.8 C 1020.1 489.7, 1072.0 484.2, 1084.4 614.5" fill="none" stroke="#38bdf8" stroke-width="0.8" opacity="0.69" />
+  <circle cx="1084.4" cy="614.5" r="2.0" fill="#ffffff" opacity="0.84" filter="url(#medusaGlow)" />
+  <path d="M 943.4 507.9 C 1062.9 477.5, 1168.9 552.4, 1170.2 616.5" fill="none" stroke="#38bdf8" stroke-width="1.1" opacity="0.70" />
+  <circle cx="1170.2" cy="616.5" r="1.7" fill="#ffffff" opacity="0.94" filter="url(#medusaGlow)" />
+  <path d="M 951.2 510.0 C 1030.3 505.4, 1088.1 523.1, 1096.4 577.8" fill="none" stroke="#f43f5e" stroke-width="1.8" opacity="0.77" />
+  <path d="M 958.6 512.3 C 1050.9 507.7, 1108.9 531.7, 1153.8 734.7" fill="none" stroke="#fef08a" stroke-width="1.5" opacity="0.39" />
+  <circle cx="1153.8" cy="734.7" r="2.6" fill="#ffffff" opacity="0.68" filter="url(#medusaGlow)" />
+  <path d="M 965.4 514.6 C 1064.1 513.8, 1135.3 522.3, 1157.0 653.1" fill="none" stroke="#38bdf8" stroke-width="0.7" opacity="0.76" />
+  <circle cx="1157.0" cy="653.1" r="1.6" fill="#ffffff" opacity="0.88" filter="url(#medusaGlow)" />
+  <path d="M 971.7 517.1 C 1099.2 507.4, 1194.3 643.4, 1254.1 690.3" fill="none" stroke="#f43f5e" stroke-width="1.6" opacity="0.48" />
+  <path d="M 977.5 519.7 C 1066.7 528.7, 1148.2 641.5, 1163.0 712.3" fill="none" stroke="#38bdf8" stroke-width="1.1" opacity="0.57" />
+  <circle cx="1163.0" cy="712.3" r="2.2" fill="#ffffff" opacity="0.71" filter="url(#medusaGlow)" />
+  <path d="M 982.7 522.3 C 1097.7 526.6, 1187.3 555.6, 1230.5 718.3" fill="none" stroke="#fef08a" stroke-width="0.9" opacity="0.70" />
+  <path d="M 987.4 525.0 C 1121.6 533.8, 1238.4 649.8, 1310.7 740.0" fill="none" stroke="#f43f5e" stroke-width="1.3" opacity="0.71" />
+  <circle cx="1310.7" cy="740.0" r="2.5" fill="#ffffff" opacity="0.72" filter="url(#medusaGlow)" />
+  <path d="M 991.4 527.8 C 1121.7 532.9, 1222.3 570.7, 1291.4 642.9" fill="none" stroke="#38bdf8" stroke-width="1.1" opacity="0.76" />
+  <circle cx="1291.4" cy="642.9" r="2.3" fill="#ffffff" opacity="0.69" filter="url(#medusaGlow)" />
+  <path d="M 994.9 530.6 C 1102.8 545.0, 1180.1 653.4, 1264.0 733.9" fill="none" stroke="#38bdf8" stroke-width="1.0" opacity="0.50" />
+  <path d="M 997.7 533.5 C 1193.4 550.0, 1387.2 588.7, 1420.3 765.1" fill="none" stroke="#fef08a" stroke-width="1.7" opacity="0.47" />
+  <path d="M 999.9 536.4 C 1164.5 554.7, 1302.8 733.5, 1378.3 712.1" fill="none" stroke="#38bdf8" stroke-width="0.9" opacity="0.43" />
+  <path d="M 1001.5 539.3 C 1177.4 566.5, 1337.2 632.1, 1420.6 796.1" fill="none" stroke="#38bdf8" stroke-width="1.8" opacity="0.36" />
+  <path d="M 1002.5 542.2 C 1199.0 565.8, 1378.9 746.3, 1429.0 862.4" fill="none" stroke="#f43f5e" stroke-width="1.4" opacity="0.64" />
+  <circle cx="1429.0" cy="862.4" r="1.7" fill="#ffffff" opacity="0.69" filter="url(#medusaGlow)" />
+</g>
+<!-- Campanulate Umbrella & Mesoglea -->
+<path d="M 592.0 545.2 C 579.0 358.0, 644.0 226.0, 800 214.0 C 956.0 226.0, 1021.0 358.0, 1008.0 545.2 C 904.0 560.2, 696.0 560.2, 592.0 545.2 Z" fill="url(#bellOuterGrad)" stroke="#ff7b72" stroke-width="1.8" filter="url(#medusaGlow)" />
+<path d="M 623.2 537.2 C 618.0 370.0, 675.2 257.20000000000005, 800 247.6 C 924.8 257.20000000000005, 982.0 370.0, 976.8 537.2 Z" fill="#4c0519" opacity="0.65" />
+<!-- 8 Radial Gastrovascular Canals -->
+<g filter="url(#intenseGlow)">
+  <path d="M 800.0 252.4 Q 918.8 388.8 997.6 545.2" fill="none" stroke="url(#canalGlow)" stroke-width="3.2" opacity="0.85" />
+  <circle cx="997.6" cy="545.2" r="4.2" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2" />
+  <path d="M 800.0 252.4 Q 884.0 405.8 939.7 579.1" fill="none" stroke="url(#canalGlow)" stroke-width="3.2" opacity="0.85" />
+  <circle cx="939.7" cy="579.1" r="4.2" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2" />
+  <path d="M 800.0 252.4 Q 800.0 412.8 800.0 593.2" fill="none" stroke="url(#canalGlow)" stroke-width="3.2" opacity="0.85" />
+  <circle cx="800.0" cy="593.2" r="4.2" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2" />
+  <path d="M 800.0 252.4 Q 716.0 405.8 660.3 579.1" fill="none" stroke="url(#canalGlow)" stroke-width="3.2" opacity="0.85" />
+  <circle cx="660.3" cy="579.1" r="4.2" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2" />
+  <path d="M 800.0 252.4 Q 681.2 388.8 602.4 545.2" fill="none" stroke="url(#canalGlow)" stroke-width="3.2" opacity="0.85" />
+  <circle cx="602.4" cy="545.2" r="4.2" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2" />
+  <path d="M 800.0 252.4 Q 716.0 371.8 660.3 511.3" fill="none" stroke="url(#canalGlow)" stroke-width="3.2" opacity="0.85" />
+  <circle cx="660.3" cy="511.3" r="4.2" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2" />
+  <path d="M 800.0 252.4 Q 800.0 364.8 800.0 497.2" fill="none" stroke="url(#canalGlow)" stroke-width="3.2" opacity="0.85" />
+  <circle cx="800.0" cy="497.2" r="4.2" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2" />
+  <path d="M 800.0 252.4 Q 884.0 371.8 939.7 511.3" fill="none" stroke="url(#canalGlow)" stroke-width="3.2" opacity="0.85" />
+  <circle cx="939.7" cy="511.3" r="4.2" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2" />
+</g>
+<!-- Glowing Central Gastric Peduncle & Manubrium -->
+<ellipse cx="800" cy="410" rx="38" ry="62" fill="url(#gastricGlow)" filter="url(#intenseGlow)" />
+<ellipse cx="800" cy="410" rx="22" ry="40" fill="#ffffff" opacity="0.85" filter="url(#medusaGlow)" />
+<path d="M 782 465 Q 775 505 788 525 Q 800 510 812 525 Q 825 505 818 465 Z" fill="#f43f5e" opacity="0.8" stroke="#fda4af" stroke-width="1.2" />
+<ellipse cx="800" cy="545.2" rx="200.20000000000002" ry="50.4" fill="none" stroke="#67e8f9" stroke-width="2.4" opacity="0.8" />
+<ellipse cx="800" cy="545.2" rx="169.0" ry="40.800000000000004" fill="none" stroke="#f43f5e" stroke-width="1.2" opacity="0.6" stroke-dasharray="4,4" />
+<!-- Anatomical Callouts -->
+<g opacity="0.85">
+  <circle cx="770.0" cy="233.2" r="3.5" fill="#f43f5e" stroke="#ffffff" stroke-width="1.2" />
+  <polyline points="770.0,233.2 480.0,220.0 520.0,220.0" fill="none" stroke="#38bdf8" stroke-width="0.9" stroke-dasharray="2,3" />
+  <text x="510" y="224" fill="#e0f2fe" font-family="DejaVu Sans Mono, monospace" font-size="10" text-anchor="end">APICAL MESOGLEA (COLLAGENOUS EXUMBRELLA)</text>
+  <circle cx="961.2" cy="350.0" r="3.5" fill="#f43f5e" stroke="#ffffff" stroke-width="1.2" />
+  <polyline points="961.2,350.0 1130.0,260.0 1090.0,260.0" fill="none" stroke="#38bdf8" stroke-width="0.9" stroke-dasharray="2,3" />
+  <text x="1100" y="264" fill="#e0f2fe" font-family="DejaVu Sans Mono, monospace" font-size="10" text-anchor="start">RADIAL GASTROVASCULAR CANAL (BIOLUMINESCENT)</text>
+  <circle cx="800.0" cy="410.0" r="3.5" fill="#f43f5e" stroke="#ffffff" stroke-width="1.2" />
+  <polyline points="800.0,410.0 440.0,390.0 480.0,390.0" fill="none" stroke="#38bdf8" stroke-width="0.9" stroke-dasharray="2,3" />
+  <text x="470" y="394" fill="#e0f2fe" font-family="DejaVu Sans Mono, monospace" font-size="10" text-anchor="end">GASTRIC PEDUNCLE (AMBER-RUBY MANUBRIUM CORE)</text>
+  <circle cx="1000.2" cy="545.2" r="3.5" fill="#f43f5e" stroke="#ffffff" stroke-width="1.2" />
+  <polyline points="1000.2,545.2 1130.0,520.0 1090.0,520.0" fill="none" stroke="#38bdf8" stroke-width="0.9" stroke-dasharray="2,3" />
+  <text x="1100" y="524" fill="#e0f2fe" font-family="DejaVu Sans Mono, monospace" font-size="10" text-anchor="start">MARGINAL RING CANAL &amp; STATOCYST SENSORS</text>
+  <circle cx="631.0" cy="665.2" r="3.5" fill="#f43f5e" stroke="#ffffff" stroke-width="1.2" />
+  <polyline points="631.0,665.2 440.0,580.0 480.0,580.0" fill="none" stroke="#38bdf8" stroke-width="0.9" stroke-dasharray="2,3" />
+  <text x="470" y="584" fill="#e0f2fe" font-family="DejaVu Sans Mono, monospace" font-size="10" text-anchor="end">RADIAL TENTACLE EXPLOSION (112 FILAMENTS)</text>
+  <circle cx="920.0" cy="670.0" r="3.5" fill="#f43f5e" stroke="#ffffff" stroke-width="1.2" />
+  <polyline points="920.0,670.0 1130.0,680.0 1090.0,680.0" fill="none" stroke="#38bdf8" stroke-width="0.9" stroke-dasharray="2,3" />
+  <text x="1100" y="684" fill="#e0f2fe" font-family="DejaVu Sans Mono, monospace" font-size="10" text-anchor="start">TERMINAL PHOTOCYTE BIO-SPARKS (PYROTECHNIC ROSETTE)</text>
+</g>
+<!-- Inset: Hadal Brine Pool & Mirrored Acoustic Halocline -->
+<rect x="1040" y="780" width="500" height="340" rx="8" fill="#030712" stroke="#38bdf8" stroke-width="1.4" opacity="0.92" />
+<text x="1060" y="808" fill="#38bdf8" font-family="DejaVu Sans Mono, monospace" font-size="12" font-weight="bold">INSET II: HYPERSALINE BRINE POOL // HALOCLINE ACOUSTICS</text>
+<text x="1060" y="826" fill="#94a3b8" font-family="DejaVu Sans Mono, monospace" font-size="9">ACOUSTIC IMPEDANCE DISCONTINUITY &amp; MIRRORED LIQUID MENISCUS</text>
+<text x="1070" y="930" fill="#7dd3fc" font-family="DejaVu Sans Mono, monospace" font-size="9">AMBIENT SEAWATER (S=34.8 PSU, c=1,530 m/s)</text>
+<path d="M 1090 955 Q 1290.0 1090 1490 955 Z" fill="url(#brineMirrorGrad)" stroke="#38bdf8" stroke-width="1.5" />
+<path d="M 1100 955 Q 1290.0 958 1480 955" fill="none" stroke="#67e8f9" stroke-width="1.0" opacity="0.8" />
+<path d="M 1100 959 Q 1290.0 957 1480 959" fill="none" stroke="#67e8f9" stroke-width="1.0" opacity="0.6200000000000001" />
+<path d="M 1100 963 Q 1290.0 966 1480 963" fill="none" stroke="#67e8f9" stroke-width="1.0" opacity="0.44000000000000006" />
+<path d="M 1100 967 Q 1290.0 965 1480 967" fill="none" stroke="#67e8f9" stroke-width="1.0" opacity="0.26" />
+<g transform="translate(1290.0, 995) scale(0.22, -0.15)" opacity="0.45" filter="url(#medusaGlow)">
+  <path d="M -208.0 0 C -221.0 -72.0, -156.0 -204.0, 0 -216.0 C 156.0 -204.0, 221.0 -72.0, 208.0 0 Z" fill="#f43f5e" />
+</g>
+<polyline points="1160,860 1250.0,955 1420,855" fill="none" stroke="#fde047" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="1240.0" y="947" fill="#fde047" font-family="DejaVu Sans Mono, monospace" font-size="8">100% ACOUSTIC REFLECTION</text>
+<!-- Halite / Barite Crystals -->
+<rect x="1089.0" y="957.8" width="5" height="5" fill="#f8fafc" stroke="#38bdf8" stroke-width="0.7" transform="rotate(0 1089.0490989497152 957.8269528914808)" />
+<rect x="1489.7" y="960.5" width="5" height="5" fill="#f8fafc" stroke="#f43f5e" stroke-width="0.7" transform="rotate(0 1489.66364232415 960.4529274826948)" />
+<rect x="1099.9" y="953.0" width="5" height="5" fill="#f8fafc" stroke="#38bdf8" stroke-width="0.7" transform="rotate(23 1099.8626310181944 953.0380921743697)" />
+<rect x="1480.5" y="951.5" width="5" height="5" fill="#f8fafc" stroke="#f43f5e" stroke-width="0.7" transform="rotate(37 1480.4658005917158 951.4874165670518)" />
+<rect x="1107.2" y="949.8" width="5" height="5" fill="#f8fafc" stroke="#38bdf8" stroke-width="0.7" transform="rotate(46 1107.242739981152 949.8203357655754)" />
+<rect x="1473.4" y="951.1" width="5" height="5" fill="#f8fafc" stroke="#f43f5e" stroke-width="0.7" transform="rotate(74 1473.401495640547 951.0954011642152)" />
+<rect x="1114.2" y="959.1" width="5" height="5" fill="#f8fafc" stroke="#38bdf8" stroke-width="0.7" transform="rotate(69 1114.1778180553727 959.0610359313146)" />
+<rect x="1467.5" y="950.9" width="5" height="5" fill="#f8fafc" stroke="#f43f5e" stroke-width="0.7" transform="rotate(111 1467.4982380267904 950.911454617891)" />
+<rect x="1123.3" y="956.3" width="5" height="5" fill="#f8fafc" stroke="#38bdf8" stroke-width="0.7" transform="rotate(92 1123.267064592486 956.2790943373093)" />
+<rect x="1456.1" y="952.3" width="5" height="5" fill="#f8fafc" stroke="#f43f5e" stroke-width="0.7" transform="rotate(148 1456.1055836438927 952.3489714601398)" />
+<rect x="1128.6" y="949.8" width="5" height="5" fill="#f8fafc" stroke="#38bdf8" stroke-width="0.7" transform="rotate(115 1128.5700912334303 949.7803962122844)" />
+<rect x="1448.2" y="958.0" width="5" height="5" fill="#f8fafc" stroke="#f43f5e" stroke-width="0.7" transform="rotate(185 1448.1742600359144 958.03983035675)" />
+<rect x="1139.0" y="952.7" width="5" height="5" fill="#f8fafc" stroke="#38bdf8" stroke-width="0.7" transform="rotate(138 1138.970853799271 952.7217135854032)" />
+<rect x="1441.1" y="960.1" width="5" height="5" fill="#f8fafc" stroke="#f43f5e" stroke-width="0.7" transform="rotate(222 1441.1103594382366 960.0820278754346)" />
+<rect x="1146.4" y="954.6" width="5" height="5" fill="#f8fafc" stroke="#38bdf8" stroke-width="0.7" transform="rotate(161 1146.4436957391847 954.5719178322937)" />
+<rect x="1436.0" y="959.5" width="5" height="5" fill="#f8fafc" stroke="#f43f5e" stroke-width="0.7" transform="rotate(259 1435.974079270648 959.4966103494854)" />
+<rect x="1154.8" y="960.0" width="5" height="5" fill="#f8fafc" stroke="#38bdf8" stroke-width="0.7" transform="rotate(184 1154.761075570291 959.992393142729)" />
+<rect x="1424.2" y="949.8" width="5" height="5" fill="#f8fafc" stroke="#f43f5e" stroke-width="0.7" transform="rotate(296 1424.162726972935 949.8240098798932)" />
+<rect x="1161.6" y="951.3" width="5" height="5" fill="#f8fafc" stroke="#38bdf8" stroke-width="0.7" transform="rotate(207 1161.5860979884442 951.2581159533969)" />
+<rect x="1418.3" y="960.5" width="5" height="5" fill="#f8fafc" stroke="#f43f5e" stroke-width="0.7" transform="rotate(333 1418.2789661534484 960.4828348272761)" />
+<rect x="1168.2" y="952.4" width="5" height="5" fill="#f8fafc" stroke="#38bdf8" stroke-width="0.7" transform="rotate(230 1168.1694650930442 952.3728607156752)" />
+<rect x="1408.1" y="956.4" width="5" height="5" fill="#f8fafc" stroke="#f43f5e" stroke-width="0.7" transform="rotate(370 1408.138949405095 956.3790002746607)" />
+<rect x="1178.2" y="957.0" width="5" height="5" fill="#f8fafc" stroke="#38bdf8" stroke-width="0.7" transform="rotate(253 1178.2098332493551 957.0400369741858)" />
+<rect x="1400.9" y="952.3" width="5" height="5" fill="#f8fafc" stroke="#f43f5e" stroke-width="0.7" transform="rotate(407 1400.9297022174999 952.2883373857022)" />
+<rect x="1187.6" y="951.4" width="5" height="5" fill="#f8fafc" stroke="#38bdf8" stroke-width="0.7" transform="rotate(276 1187.647344328903 951.4131491764723)" />
+<rect x="1394.3" y="953.6" width="5" height="5" fill="#f8fafc" stroke="#f43f5e" stroke-width="0.7" transform="rotate(444 1394.2732522468252 953.6169745528297)" />
+<rect x="1192.2" y="957.9" width="5" height="5" fill="#f8fafc" stroke="#38bdf8" stroke-width="0.7" transform="rotate(299 1192.2308017032426 957.8996978577974)" />
+<rect x="1386.4" y="957.5" width="5" height="5" fill="#f8fafc" stroke="#f43f5e" stroke-width="0.7" transform="rotate(481 1386.3682304555725 957.4699746659296)" />
+<rect x="1203.3" y="954.8" width="5" height="5" fill="#f8fafc" stroke="#38bdf8" stroke-width="0.7" transform="rotate(322 1203.3210482339464 954.8201893699637)" />
+<rect x="1378.5" y="950.3" width="5" height="5" fill="#f8fafc" stroke="#f43f5e" stroke-width="0.7" transform="rotate(518 1378.469903145188 950.3375323234108)" />
+<rect x="1211.8" y="956.3" width="5" height="5" fill="#f8fafc" stroke="#38bdf8" stroke-width="0.7" transform="rotate(345 1211.765636144334 956.262823337127)" />
+<rect x="1368.1" y="960.6" width="5" height="5" fill="#f8fafc" stroke="#f43f5e" stroke-width="0.7" transform="rotate(555 1368.0524893081233 960.6271477236503)" />
+<text x="1070" y="1020" fill="#38bdf8" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="bold">HYPERSALINE CORE (S=162 PSU, c=1,695 m/s, Anoxic CH4/H2S Pool)</text>
+<text x="1070" y="1100" fill="#94a3b8" font-family="DejaVu Sans Mono, monospace" font-size="8">Stratum VI Lithology: Authigenic Barite (BaSO4) &amp; Halite (NaCl) Precipitate Crust</text>
+<text x="60" y="80" fill="#f43f5e" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="bold" letter-spacing="2">HADAL PELAGIC TAXONOMIC PLATE // 006</text>
+<text x="60" y="114" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="28" font-weight="bold" font-style="italic">Crossota norvegica</text>
+<text x="445" y="114" fill="#f43f5e" font-family="DejaVu Sans Mono, monospace" font-size="15"> (Vanhöffen, 1902)</text>
+<text x="60" y="142" fill="#38bdf8" font-family="DejaVu Sans Mono, monospace" font-size="12">THE HADAL FIREWORKS TRACHYMEDUSA // PELAGIC PYROTECHNIC HORIZON: -4,200m TO -7,800m</text>
+<rect x="60" y="940" width="580" height="180" rx="6" fill="#060c18" stroke="#f43f5e" stroke-width="0.9" opacity="0.88" />
+<text x="80" y="968" fill="#f43f5e" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold">MORPHOMETRIC &amp; OPTICAL DIAGNOSTICS:</text>
+<text x="80" y="990" fill="#d8ede9" font-family="DejaVu Sans Mono, monospace" font-size="10">• Campanulate umbrella with deep crimson-ruby mesoglea; suppresses red backscatter.</text>
+<text x="80" y="1010" fill="#d8ede9" font-family="DejaVu Sans Mono, monospace" font-size="10">• 112+ trailing tentacles in concentric whorls produce radiant fireworks bloom during bell flare.</text>
+<text x="80" y="1030" fill="#d8ede9" font-family="DejaVu Sans Mono, monospace" font-size="10">• 8 radial canals lined with cyan photocytes trigger cascading bioluminescent rings on acoustic contact.</text>
+<text x="80" y="1050" fill="#d8ede9" font-family="DejaVu Sans Mono, monospace" font-size="10">• Propels via rhythmic velar jet propulsion (3.8s stroke period), lingering over benthic brine pools.</text>
+<text x="80" y="1072" fill="#38bdf8" font-family="DejaVu Sans Mono, monospace" font-size="10">• Optical dispersion: Mesogleal microlenses produce prismatic interference coronas in hadal void.</text>
+<text x="80" y="1094" fill="#fde047" font-family="DejaVu Sans Mono, monospace" font-size="10">• Stratum VI Lithology: Authigenic Barite, Halite micro-cubes &amp; Amphipod Chitin Prisms [0–2.8cm].</text>
+<text x="1050" y="1050" fill="#fde047" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="bold">STRATUM VI (NIGHT 006): HALITE SEEP &amp; CHITIN PRISMS [0-2.8cm]</text>
+<text x="1050" y="1076" fill="#38ef7d" font-family="DejaVu Sans Mono, monospace" font-size="9">STRATUM V (NIGHT 005): VERTEBRATE HORIZON &amp; BIOFILM [2.8-5.8cm]</text>
+<text x="1050" y="1102" fill="#76e4f7" font-family="DejaVu Sans Mono, monospace" font-size="9">STRATUM IV (NIGHT 004): SILICA REEF &amp; SPICULE MAT [5.8-9.8cm]</text>
+<text x="1050" y="1128" fill="#d6bcfa" font-family="DejaVu Sans Mono, monospace" font-size="9">STRATUM III (NIGHT 003): HADAL SNOW &amp; RADIOLARIA [9.8-15.8cm]</text>
+<text x="1050" y="1154" fill="#ed8936" font-family="DejaVu Sans Mono, monospace" font-size="9">STRATUM II (NIGHT 002): HYDROTHERMAL SULFIDE ASH [15.8-24.8cm]</text>
+<text x="1050" y="1180" fill="#2ee6ca" font-family="DejaVu Sans Mono, monospace" font-size="9">STRATUM I (NIGHT 001): BASAL PELAGIC CLAY &amp; ANCHOR [24.8-41.8cm]</text>
+</svg>
