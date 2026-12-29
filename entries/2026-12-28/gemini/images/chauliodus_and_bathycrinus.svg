@@ -1,0 +1,913 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
+<defs>
+  <radialGradient id="abyssalBg" cx="50%" cy="40%" r="85%">
+    <stop offset="0%" stop-color="#090e1a" />
+    <stop offset="35%" stop-color="#050812" />
+    <stop offset="70%" stop-color="#020409" />
+    <stop offset="100%" stop-color="#000103" />
+  </radialGradient>
+  <linearGradient id="viperDermis" x1="0%" y1="0%" x2="100%" y2="80%">
+    <stop offset="0%" stop-color="#38bdf8" />
+    <stop offset="25%" stop-color="#0284c7" />
+    <stop offset="55%" stop-color="#1e293b" />
+    <stop offset="85%" stop-color="#0f172a" />
+    <stop offset="100%" stop-color="#020617" />
+  </linearGradient>
+  <linearGradient id="fangGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+    <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.8" />
+    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.4" />
+  </linearGradient>
+  <radialGradient id="lureGlow" cx="45%" cy="40%" r="55%">
+    <stop offset="0%" stop-color="#ffffff" />
+    <stop offset="25%" stop-color="#67e8f9" />
+    <stop offset="60%" stop-color="#06b6d4" />
+    <stop offset="85%" stop-color="#0891b2" stop-opacity="0.6" />
+    <stop offset="100%" stop-color="#0e7490" stop-opacity="0" />
+  </radialGradient>
+  <linearGradient id="calciteStem" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#ffffff" />
+    <stop offset="30%" stop-color="#e2e8f0" />
+    <stop offset="65%" stop-color="#94a3b8" />
+    <stop offset="100%" stop-color="#475569" />
+  </linearGradient>
+  <linearGradient id="pinnuleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#f8fafc" />
+    <stop offset="45%" stop-color="#cbd5e1" />
+    <stop offset="80%" stop-color="#94a3b8" />
+    <stop offset="100%" stop-color="#64748b" />
+  </linearGradient>
+  <linearGradient id="ophiuroidGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#fdba74" />
+    <stop offset="45%" stop-color="#f97316" />
+    <stop offset="100%" stop-color="#c2410c" />
+  </linearGradient>
+  <linearGradient id="basaltRock" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#334155" />
+    <stop offset="45%" stop-color="#1e293b" />
+    <stop offset="100%" stop-color="#090d16" />
+  </linearGradient>
+  <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="3.5" result="blur" />
+    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+  </filter>
+  <filter id="strongGlow" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="10" result="blur1" />
+    <feGaussianBlur stdDeviation="4" result="blur2" />
+    <feMerge>
+      <feMergeNode in="blur1" />
+      <feMergeNode in="blur2" />
+      <feMergeNode in="SourceGraphic" />
+    </feMerge>
+  </filter>
+</defs>
+  <rect width="1600" height="1200" fill="url(#abyssalBg)" />
+  <rect x="25" y="25" width="1550" height="1150" fill="none" stroke="#1e293b" stroke-width="1.5" />
+  <rect x="33" y="33" width="1534" height="1134" fill="none" stroke="#0ea5e9" stroke-width="0.75" stroke-opacity="0.4" />
+  <line x1="35" y1="45" x2="55" y2="45" stroke="#0ea5e9" stroke-width="1.0" opacity="0.6" />
+  <line x1="45" y1="35" x2="45" y2="55" stroke="#0ea5e9" stroke-width="1.0" opacity="0.6" />
+  <circle cx="45" cy="45" r="4" fill="none" stroke="#0ea5e9" stroke-width="0.8" opacity="0.6" />
+  <line x1="1545" y1="45" x2="1565" y2="45" stroke="#0ea5e9" stroke-width="1.0" opacity="0.6" />
+  <line x1="1555" y1="35" x2="1555" y2="55" stroke="#0ea5e9" stroke-width="1.0" opacity="0.6" />
+  <circle cx="1555" cy="45" r="4" fill="none" stroke="#0ea5e9" stroke-width="0.8" opacity="0.6" />
+  <line x1="35" y1="1155" x2="55" y2="1155" stroke="#0ea5e9" stroke-width="1.0" opacity="0.6" />
+  <line x1="45" y1="1145" x2="45" y2="1165" stroke="#0ea5e9" stroke-width="1.0" opacity="0.6" />
+  <circle cx="45" cy="1155" r="4" fill="none" stroke="#0ea5e9" stroke-width="0.8" opacity="0.6" />
+  <line x1="1545" y1="1155" x2="1565" y2="1155" stroke="#0ea5e9" stroke-width="1.0" opacity="0.6" />
+  <line x1="1555" y1="1145" x2="1555" y2="1165" stroke="#0ea5e9" stroke-width="1.0" opacity="0.6" />
+  <circle cx="1555" cy="1155" r="4" fill="none" stroke="#0ea5e9" stroke-width="0.8" opacity="0.6" />
+  <g id="header_text">
+    <text x="55" y="70" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="bold" fill="#f8fafc">ARCHIPELAGO OF SOLITUDE // BENTHIC &amp; BATHYPELAGIC SURVEY</text>
+    <text x="55" y="94" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#38bdf8">EPOCH XVII: THE SEPTENDECENNIAL HORIZON &#8226; NIGHT 017 &#8226; 2026-12-22</text>
+    <text x="1545" y="70" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#94a3b8" text-anchor="end">STATION DEPTH: -3,650m TO -7,250m</text>
+    <text x="1545" y="92" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#64748b" text-anchor="end">CORE TOTAL: 77.9 cm &#8226; BEACONS: 70 ACTIVE</text>
+    <line x1="55" y1="110" x2="1545" y2="110" stroke="#1e293b" stroke-width="1.2" />
+  </g>
+  <!-- FIGURE 1: CHAULIODUS SLOANI -->
+  <g id="fig1_chauliodus" transform="translate(60, 150)">
+    <text x="0" y="20" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="bold" fill="#38bdf8">FIG. 1: CHAULIODUS SLOANI (SLOANE&#39;S VIPERFISH // SABER-TOOTHED STOMIID)</text>
+    <text x="0" y="38" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#94a3b8">BATHYPELAGIC ZONE (-3,650m) &#8226; SPECIMEN LENGTH: 320 mm &#8226; CRANIAL ELEVATION 90&#176;</text>
+    <!-- Elongated 1st Dorsal Fin Ray & Illicium Lure -->
+    <path d="M 460 162 C 400 60, 260 50, 195 165" fill="none" stroke="#38bdf8" stroke-width="2.2" filter="url(#softGlow)" />
+    <path d="M 460 162 C 400 60, 260 50, 195 165" fill="none" stroke="#e0f2fe" stroke-width="1.0" />
+    <circle cx="195" cy="165" r="28" fill="url(#lureGlow)" filter="url(#strongGlow)" opacity="0.8" />
+    <circle cx="195" cy="165" r="6" fill="#ffffff" />
+    <circle cx="195" cy="165" r="3" fill="#67e8f9" />
+    <polygon points="195,165 140,245 250,245" fill="url(#lureGlow)" opacity="0.25" filter="url(#softGlow)" />
+    <!-- Main Body Fuselage -->
+    <path d="M 220 205 C 240 170, 320 165, 420 160 C 560 155, 720 170, 840 195 L 870 200 C 850 208, 730 225, 580 230 C 440 235, 330 240, 250 235 Z" fill="url(#viperDermis)" stroke="#0284c7" stroke-width="1.2" />
+    <g opacity="0.35" stroke="#38bdf8" stroke-width="0.5">
+      <line x1="320" y1="165.0" x2="332" y2="230.0" />
+      <line x1="332" y1="165.0" x2="320" y2="230.0" />
+      <line x1="320" y1="197.5" x2="344" y2="197.5" />
+      <line x1="344" y1="166.2" x2="356" y2="228.8" />
+      <line x1="356" y1="166.2" x2="344" y2="228.8" />
+      <line x1="344" y1="197.5" x2="368" y2="197.5" />
+      <line x1="368" y1="167.4" x2="380" y2="227.6" />
+      <line x1="380" y1="167.4" x2="368" y2="227.6" />
+      <line x1="368" y1="197.5" x2="392" y2="197.5" />
+      <line x1="392" y1="168.6" x2="404" y2="226.4" />
+      <line x1="404" y1="168.6" x2="392" y2="226.4" />
+      <line x1="392" y1="197.5" x2="416" y2="197.5" />
+      <line x1="416" y1="169.8" x2="428" y2="225.2" />
+      <line x1="428" y1="169.8" x2="416" y2="225.2" />
+      <line x1="416" y1="197.5" x2="440" y2="197.5" />
+      <line x1="440" y1="171.0" x2="452" y2="224.0" />
+      <line x1="452" y1="171.0" x2="440" y2="224.0" />
+      <line x1="440" y1="197.5" x2="464" y2="197.5" />
+      <line x1="464" y1="172.2" x2="476" y2="222.8" />
+      <line x1="476" y1="172.2" x2="464" y2="222.8" />
+      <line x1="464" y1="197.5" x2="488" y2="197.5" />
+      <line x1="488" y1="173.4" x2="500" y2="221.6" />
+      <line x1="500" y1="173.4" x2="488" y2="221.6" />
+      <line x1="488" y1="197.5" x2="512" y2="197.5" />
+      <line x1="512" y1="174.6" x2="524" y2="220.4" />
+      <line x1="524" y1="174.6" x2="512" y2="220.4" />
+      <line x1="512" y1="197.5" x2="536" y2="197.5" />
+      <line x1="536" y1="175.8" x2="548" y2="219.2" />
+      <line x1="548" y1="175.8" x2="536" y2="219.2" />
+      <line x1="536" y1="197.5" x2="560" y2="197.5" />
+      <line x1="560" y1="177.0" x2="572" y2="218.0" />
+      <line x1="572" y1="177.0" x2="560" y2="218.0" />
+      <line x1="560" y1="197.5" x2="584" y2="197.5" />
+      <line x1="584" y1="178.2" x2="596" y2="216.8" />
+      <line x1="596" y1="178.2" x2="584" y2="216.8" />
+      <line x1="584" y1="197.5" x2="608" y2="197.5" />
+      <line x1="608" y1="179.4" x2="620" y2="215.6" />
+      <line x1="620" y1="179.4" x2="608" y2="215.6" />
+      <line x1="608" y1="197.5" x2="632" y2="197.5" />
+      <line x1="632" y1="180.6" x2="644" y2="214.4" />
+      <line x1="644" y1="180.6" x2="632" y2="214.4" />
+      <line x1="632" y1="197.5" x2="656" y2="197.5" />
+      <line x1="656" y1="181.8" x2="668" y2="213.2" />
+      <line x1="668" y1="181.8" x2="656" y2="213.2" />
+      <line x1="656" y1="197.5" x2="680" y2="197.5" />
+      <line x1="680" y1="183.0" x2="692" y2="212.0" />
+      <line x1="692" y1="183.0" x2="680" y2="212.0" />
+      <line x1="680" y1="197.5" x2="704" y2="197.5" />
+      <line x1="704" y1="184.2" x2="716" y2="210.8" />
+      <line x1="716" y1="184.2" x2="704" y2="210.8" />
+      <line x1="704" y1="197.5" x2="728" y2="197.5" />
+      <line x1="728" y1="185.4" x2="740" y2="209.6" />
+      <line x1="740" y1="185.4" x2="728" y2="209.6" />
+      <line x1="728" y1="197.5" x2="752" y2="197.5" />
+      <line x1="752" y1="186.6" x2="764" y2="208.4" />
+      <line x1="764" y1="186.6" x2="752" y2="208.4" />
+      <line x1="752" y1="197.5" x2="776" y2="197.5" />
+      <line x1="776" y1="187.8" x2="788" y2="207.2" />
+      <line x1="788" y1="187.8" x2="776" y2="207.2" />
+      <line x1="776" y1="197.5" x2="800" y2="197.5" />
+      <line x1="800" y1="189.0" x2="812" y2="206.0" />
+      <line x1="812" y1="189.0" x2="800" y2="206.0" />
+      <line x1="800" y1="197.5" x2="824" y2="197.5" />
+    </g>
+    <!-- Cranium, Operculum & Cervical Hinge -->
+    <path d="M 310 166 C 300 185, 305 215, 318 234" fill="none" stroke="#38bdf8" stroke-width="1.8" />
+    <path d="M 324 165 L 324 235" fill="none" stroke="#ef4444" stroke-width="1.4" stroke-dasharray="3,3" />
+    <!-- Jaws and Oral Cavity -->
+    <path d="M 220 205 L 310 205" fill="none" stroke="#0f172a" stroke-width="4.0" />
+    <path d="M 220 205 C 240 190, 275 190, 310 200" fill="none" stroke="#e0f2fe" stroke-width="2.2" />
+    <path d="M 220 205 C 235 235, 275 245, 315 215" fill="none" stroke="#e0f2fe" stroke-width="2.4" />
+    <!-- Recurved Needle Fangs -->
+    <path d="M 230 202 Q 235 240 242 244" fill="none" stroke="url(#fangGrad)" stroke-width="2.8" stroke-linecap="round" filter="url(#softGlow)" />
+    <path d="M 230 202 Q 235 240 242 244" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" />
+    <path d="M 255 200 Q 260 228 268 230" fill="none" stroke="url(#fangGrad)" stroke-width="2.8" stroke-linecap="round" filter="url(#softGlow)" />
+    <path d="M 255 200 Q 260 228 268 230" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" />
+    <path d="M 280 198 Q 284 218 290 220" fill="none" stroke="url(#fangGrad)" stroke-width="2.8" stroke-linecap="round" filter="url(#softGlow)" />
+    <path d="M 280 198 Q 284 218 290 220" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" />
+    <path d="M 224 208 Q 220 172 218 168" fill="none" stroke="url(#fangGrad)" stroke-width="3.2" stroke-linecap="round" filter="url(#softGlow)" />
+    <path d="M 224 208 Q 220 172 218 168" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" />
+    <path d="M 245 216 Q 242 178 240 174" fill="none" stroke="url(#fangGrad)" stroke-width="3.2" stroke-linecap="round" filter="url(#softGlow)" />
+    <path d="M 245 216 Q 242 178 240 174" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" />
+    <path d="M 270 220 Q 268 185 266 182" fill="none" stroke="url(#fangGrad)" stroke-width="3.2" stroke-linecap="round" filter="url(#softGlow)" />
+    <path d="M 270 220 Q 268 185 266 182" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" />
+    <path d="M 295 216 Q 292 195 290 192" fill="none" stroke="url(#fangGrad)" stroke-width="3.2" stroke-linecap="round" filter="url(#softGlow)" />
+    <path d="M 295 216 Q 292 195 290 192" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" />
+    <!-- Predatory Ocular System -->
+    <circle cx="265" cy="182" r="14" fill="#0284c7" stroke="#38bdf8" stroke-width="1.2" />
+    <circle cx="265" cy="182" r="9" fill="#020617" />
+    <circle cx="262" cy="179" r="3.2" fill="#ffffff" />
+    <circle cx="282" cy="192" r="3.5" fill="#38bdf8" filter="url(#softGlow)" />
+    <!-- Ventral Photophore Array (Counter-Illumination) -->
+    <circle cx="330" cy="230.0" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="334" cy="226.0" r="1.5" fill="#67e8f9" />
+    <circle cx="344" cy="229.37" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="348" cy="225.37" r="1.5" fill="#67e8f9" />
+    <circle cx="358" cy="228.74" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="362" cy="224.74" r="1.5" fill="#67e8f9" />
+    <circle cx="372" cy="228.11" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="376" cy="224.11" r="1.5" fill="#67e8f9" />
+    <circle cx="386" cy="227.48" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="390" cy="223.48" r="1.5" fill="#67e8f9" />
+    <circle cx="400" cy="226.85" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="404" cy="222.85" r="1.5" fill="#67e8f9" />
+    <circle cx="414" cy="226.22" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="418" cy="222.22" r="1.5" fill="#67e8f9" />
+    <circle cx="428" cy="225.59" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="432" cy="221.59" r="1.5" fill="#67e8f9" />
+    <circle cx="442" cy="224.96" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="446" cy="220.96" r="1.5" fill="#67e8f9" />
+    <circle cx="456" cy="224.33" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="460" cy="220.33" r="1.5" fill="#67e8f9" />
+    <circle cx="470" cy="223.7" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="474" cy="219.7" r="1.5" fill="#67e8f9" />
+    <circle cx="484" cy="223.07" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="488" cy="219.07" r="1.5" fill="#67e8f9" />
+    <circle cx="498" cy="222.44" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="502" cy="218.44" r="1.5" fill="#67e8f9" />
+    <circle cx="512" cy="221.81" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="516" cy="217.81" r="1.5" fill="#67e8f9" />
+    <circle cx="526" cy="221.18" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="530" cy="217.18" r="1.5" fill="#67e8f9" />
+    <circle cx="540" cy="220.55" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="544" cy="216.55" r="1.5" fill="#67e8f9" />
+    <circle cx="554" cy="219.92" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="558" cy="215.92" r="1.5" fill="#67e8f9" />
+    <circle cx="568" cy="219.29" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="572" cy="215.29" r="1.5" fill="#67e8f9" />
+    <circle cx="582" cy="218.66" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="586" cy="214.66" r="1.5" fill="#67e8f9" />
+    <circle cx="596" cy="218.03" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="600" cy="214.03" r="1.5" fill="#67e8f9" />
+    <circle cx="610" cy="217.4" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="614" cy="213.4" r="1.5" fill="#67e8f9" />
+    <circle cx="624" cy="216.77" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="628" cy="212.77" r="1.5" fill="#67e8f9" />
+    <circle cx="638" cy="216.14" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="642" cy="212.14" r="1.5" fill="#67e8f9" />
+    <circle cx="652" cy="215.51" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="656" cy="211.51" r="1.5" fill="#67e8f9" />
+    <circle cx="666" cy="214.88" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="670" cy="210.88" r="1.5" fill="#67e8f9" />
+    <circle cx="680" cy="214.25" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="684" cy="210.25" r="1.5" fill="#67e8f9" />
+    <circle cx="694" cy="213.62" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="698" cy="209.62" r="1.5" fill="#67e8f9" />
+    <circle cx="708" cy="212.99" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="712" cy="208.99" r="1.5" fill="#67e8f9" />
+    <circle cx="722" cy="212.36" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="726" cy="208.36" r="1.5" fill="#67e8f9" />
+    <circle cx="736" cy="211.73" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="740" cy="207.73" r="1.5" fill="#67e8f9" />
+    <circle cx="750" cy="211.1" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="754" cy="207.1" r="1.5" fill="#67e8f9" />
+    <circle cx="764" cy="210.47" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="768" cy="206.47" r="1.5" fill="#67e8f9" />
+    <circle cx="778" cy="209.84" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="782" cy="205.84" r="1.5" fill="#67e8f9" />
+    <circle cx="792" cy="209.21" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="796" cy="205.21" r="1.5" fill="#67e8f9" />
+    <circle cx="806" cy="208.58" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="810" cy="204.58" r="1.5" fill="#67e8f9" />
+    <circle cx="820" cy="207.95" r="1.8" fill="#38bdf8" filter="url(#softGlow)" />
+    <circle cx="824" cy="203.95" r="1.5" fill="#67e8f9" />
+    <!-- Fins -->
+    <path d="M 335 220 L 375 248 L 360 224 Z" fill="rgba(56, 189, 248, 0.45)" stroke="#38bdf8" stroke-width="0.8" />
+    <path d="M 520 232 L 565 275 L 545 233 Z" fill="rgba(56, 189, 248, 0.45)" stroke="#38bdf8" stroke-width="0.8" />
+    <path d="M 760 178 Q 780 170 790 183 Z" fill="#0284c7" stroke="#38bdf8" stroke-width="0.8" />
+    <path d="M 780 215 L 825 228 L 815 212 Z" fill="rgba(56, 189, 248, 0.45)" stroke="#38bdf8" stroke-width="0.8" />
+    <path d="M 870 200 L 930 165 L 905 200 L 935 235 Z" fill="url(#viperDermis)" stroke="#38bdf8" stroke-width="1.2" />
+    <!-- Callouts Fig 1 -->
+    <circle cx="218" cy="168" r="3" fill="#38bdf8" />
+    <polyline points="218,168 150,110 30,110" fill="none" stroke="#38bdf8" stroke-width="0.8" />
+    <text x="25" y="105" font-family="monospace" font-size="9" fill="#e0f2fe" text-anchor="start">Colossal recurved fangs (teeth exceed oral volume; curve outside jaws)</text>
+    <circle cx="195" cy="165" r="3" fill="#67e8f9" />
+    <polyline points="195,165 130,195 20,195" fill="none" stroke="#67e8f9" stroke-width="0.8" />
+    <text x="20" y="190" font-family="monospace" font-size="9" fill="#67e8f9" text-anchor="start">1st dorsal spine illicium with luminous photophore bulb (470nm bait)</text>
+    <circle cx="324" cy="165" r="3" fill="#ef4444" />
+    <polyline points="324,165 370,115 540,115" fill="none" stroke="#ef4444" stroke-width="0.8" />
+    <text x="545" y="118" font-family="monospace" font-size="9" fill="#fca5a5" text-anchor="start">Cervical hinge: modified 1st vertebra permits 90&#176; cranial tilt</text>
+    <circle cx="560" cy="229" r="3" fill="#38bdf8" />
+    <polyline points="560,229 600,285 750,285" fill="none" stroke="#38bdf8" stroke-width="0.8" />
+    <text x="755" y="288" font-family="monospace" font-size="9" fill="#bae6fd" text-anchor="start">Ventral photophores: bilateral rows for counter-illumination cloaking</text>
+  </g>
+  <!-- FIGURE 2: BATHYCRINUS CARPENTERII -->
+  <g id="fig2_bathycrinus" transform="translate(60, 520)">
+    <text x="0" y="20" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="bold" fill="#e2e8f0">FIG. 2: BATHYCRINUS CARPENTERII (HADAL STALKED SEA LILY // LIVING CALCITE FLOWER)</text>
+    <text x="0" y="38" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#94a3b8">HADAL TRENCH FLOOR (-7,250m) &#8226; HEIGHT: 480 mm &#8226; ORDOVICIAN STEM LINEAGE (&gt;480 Ma)</text>
+    <!-- Benthic Basalt / Manganese Outcrop -->
+    <path d="M 200 520 Q 380 495 560 520 L 560 550 L 200 550 Z" fill="url(#basaltRock)" stroke="#475569" stroke-width="1.2" />
+    <!-- Radicle Rootlets (Holdfast) -->
+    <path d="M 380 505 Q 340 518 305 525" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M 380 505 Q 340 518 305 525" fill="none" stroke="#f8fafc" stroke-width="0.8" stroke-linecap="round" />
+    <path d="M 380 505 Q 360 522 335 532" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M 380 505 Q 360 522 335 532" fill="none" stroke="#f8fafc" stroke-width="0.8" stroke-linecap="round" />
+    <path d="M 380 505 Q 415 515 450 522" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M 380 505 Q 415 515 450 522" fill="none" stroke="#f8fafc" stroke-width="0.8" stroke-linecap="round" />
+    <path d="M 380 505 Q 430 525 475 530" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M 380 505 Q 430 525 475 530" fill="none" stroke="#f8fafc" stroke-width="0.8" stroke-linecap="round" />
+    <path d="M 380 505 Q 395 528 410 538" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M 380 505 Q 395 528 410 538" fill="none" stroke="#f8fafc" stroke-width="0.8" stroke-linecap="round" />
+    <!-- Articulated Calcite Stem -->
+    <line x1="380.0" y1="505.0" x2="380.23919753086415" y2="498.0208333333333" stroke="url(#calciteStem)" stroke-width="5.5" stroke-linecap="butt" />
+    <circle cx="380.0" cy="505.0" r="3.0250000000000004" fill="#cbd5e1" stroke="#475569" stroke-width="0.5" />
+    <line x1="380.23919753086415" y1="498.0208333333333" x2="380.40123456790116" y2="490.97222222222223" stroke="url(#calciteStem)" stroke-width="5.45" stroke-linecap="butt" />
+    <line x1="380.40123456790116" y1="490.97222222222223" x2="380.4861111111111" y2="483.8541666666666" stroke="url(#calciteStem)" stroke-width="5.4" stroke-linecap="butt" />
+    <circle cx="380.40123456790116" cy="490.97222222222223" r="2.9700000000000006" fill="#cbd5e1" stroke="#475569" stroke-width="0.5" />
+    <line x1="380.4861111111111" y1="483.8541666666666" x2="380.49382716049377" y2="476.66666666666663" stroke="url(#calciteStem)" stroke-width="5.35" stroke-linecap="butt" />
+    <line x1="380.49382716049377" y1="476.66666666666663" x2="380.4243827160495" y2="469.40972222222234" stroke="url(#calciteStem)" stroke-width="5.3" stroke-linecap="butt" />
+    <circle cx="380.49382716049377" cy="476.66666666666663" r="2.915" fill="#cbd5e1" stroke="#475569" stroke-width="0.5" />
+    <line x1="380.4243827160495" y1="469.40972222222234" x2="380.2777777777778" y2="462.08333333333337" stroke="url(#calciteStem)" stroke-width="5.25" stroke-linecap="butt" />
+    <line x1="380.2777777777778" y1="462.08333333333337" x2="380.05401234567904" y2="454.68750000000006" stroke="url(#calciteStem)" stroke-width="5.2" stroke-linecap="butt" />
+    <circle cx="380.2777777777778" cy="462.08333333333337" r="2.8600000000000003" fill="#cbd5e1" stroke="#475569" stroke-width="0.5" />
+    <line x1="380.05401234567904" y1="454.68750000000006" x2="379.75308641975306" y2="447.22222222222223" stroke="url(#calciteStem)" stroke-width="5.15" stroke-linecap="butt" />
+    <line x1="379.75308641975306" y1="447.22222222222223" x2="379.375" y2="439.6875" stroke="url(#calciteStem)" stroke-width="5.1" stroke-linecap="butt" />
+    <circle cx="379.75308641975306" cy="447.22222222222223" r="2.805" fill="#cbd5e1" stroke="#475569" stroke-width="0.5" />
+    <line x1="379.375" y1="439.6875" x2="378.9197530864198" y2="432.08333333333337" stroke="url(#calciteStem)" stroke-width="5.05" stroke-linecap="butt" />
+    <line x1="378.9197530864198" y1="432.08333333333337" x2="378.38734567901236" y2="424.40972222222223" stroke="url(#calciteStem)" stroke-width="5.0" stroke-linecap="butt" />
+    <circle cx="378.9197530864198" cy="432.08333333333337" r="2.75" fill="#cbd5e1" stroke="#475569" stroke-width="0.5" />
+    <line x1="378.38734567901236" y1="424.40972222222223" x2="377.77777777777777" y2="416.6666666666667" stroke="url(#calciteStem)" stroke-width="4.95" stroke-linecap="butt" />
+    <line x1="377.77777777777777" y1="416.6666666666667" x2="377.091049382716" y2="408.85416666666663" stroke="url(#calciteStem)" stroke-width="4.9" stroke-linecap="butt" />
+    <circle cx="377.77777777777777" cy="416.6666666666667" r="2.6950000000000003" fill="#cbd5e1" stroke="#475569" stroke-width="0.5" />
+    <line x1="377.091049382716" y1="408.85416666666663" x2="376.3271604938272" y2="400.97222222222223" stroke="url(#calciteStem)" stroke-width="4.85" stroke-linecap="butt" />
+    <line x1="376.3271604938272" y1="400.97222222222223" x2="375.48611111111103" y2="393.0208333333332" stroke="url(#calciteStem)" stroke-width="4.8" stroke-linecap="butt" />
+    <circle cx="376.3271604938272" cy="400.97222222222223" r="2.64" fill="#cbd5e1" stroke="#475569" stroke-width="0.5" />
+    <line x1="375.48611111111103" y1="393.0208333333332" x2="374.5679012345679" y2="384.99999999999994" stroke="url(#calciteStem)" stroke-width="4.75" stroke-linecap="butt" />
+    <line x1="374.5679012345679" y1="384.99999999999994" x2="373.5725308641975" y2="376.9097222222222" stroke="url(#calciteStem)" stroke-width="4.7" stroke-linecap="butt" />
+    <circle cx="374.5679012345679" cy="384.99999999999994" r="2.5850000000000004" fill="#cbd5e1" stroke="#475569" stroke-width="0.5" />
+    <line x1="373.5725308641975" y1="376.9097222222222" x2="372.5" y2="368.75" stroke="url(#calciteStem)" stroke-width="4.65" stroke-linecap="butt" />
+    <line x1="372.5" y1="368.75" x2="371.3503086419753" y2="360.5208333333333" stroke="url(#calciteStem)" stroke-width="4.6" stroke-linecap="butt" />
+    <circle cx="372.5" cy="368.75" r="2.53" fill="#cbd5e1" stroke="#475569" stroke-width="0.5" />
+    <line x1="371.3503086419753" y1="360.5208333333333" x2="370.12345679012344" y2="352.22222222222223" stroke="url(#calciteStem)" stroke-width="4.55" stroke-linecap="butt" />
+    <line x1="370.12345679012344" y1="352.22222222222223" x2="368.81944444444446" y2="343.85416666666663" stroke="url(#calciteStem)" stroke-width="4.5" stroke-linecap="butt" />
+    <circle cx="370.12345679012344" cy="352.22222222222223" r="2.475" fill="#cbd5e1" stroke="#475569" stroke-width="0.5" />
+    <line x1="368.81944444444446" y1="343.85416666666663" x2="367.4382716049383" y2="335.41666666666663" stroke="url(#calciteStem)" stroke-width="4.45" stroke-linecap="butt" />
+    <line x1="367.4382716049383" y1="335.41666666666663" x2="365.97993827160496" y2="326.9097222222223" stroke="url(#calciteStem)" stroke-width="4.4" stroke-linecap="butt" />
+    <circle cx="367.4382716049383" cy="335.41666666666663" r="2.4200000000000004" fill="#cbd5e1" stroke="#475569" stroke-width="0.5" />
+    <line x1="365.97993827160496" y1="326.9097222222223" x2="364.44444444444446" y2="318.33333333333337" stroke="url(#calciteStem)" stroke-width="4.35" stroke-linecap="butt" />
+    <line x1="364.44444444444446" y1="318.33333333333337" x2="362.8317901234568" y2="309.6875" stroke="url(#calciteStem)" stroke-width="4.3" stroke-linecap="butt" />
+    <circle cx="364.44444444444446" cy="318.33333333333337" r="2.365" fill="#cbd5e1" stroke="#475569" stroke-width="0.5" />
+    <line x1="362.8317901234568" y1="309.6875" x2="361.141975308642" y2="300.97222222222223" stroke="url(#calciteStem)" stroke-width="4.25" stroke-linecap="butt" />
+    <line x1="361.141975308642" y1="300.97222222222223" x2="359.375" y2="292.1875" stroke="url(#calciteStem)" stroke-width="4.2" stroke-linecap="butt" />
+    <circle cx="361.141975308642" cy="300.97222222222223" r="2.3100000000000005" fill="#cbd5e1" stroke="#475569" stroke-width="0.5" />
+    <line x1="359.375" y1="292.1875" x2="357.53086419753083" y2="283.33333333333337" stroke="url(#calciteStem)" stroke-width="4.15" stroke-linecap="butt" />
+    <line x1="357.53086419753083" y1="283.33333333333337" x2="355.6095679012345" y2="274.4097222222222" stroke="url(#calciteStem)" stroke-width="4.1" stroke-linecap="butt" />
+    <circle cx="357.53086419753083" cy="283.33333333333337" r="2.255" fill="#cbd5e1" stroke="#475569" stroke-width="0.5" />
+    <line x1="355.6095679012345" y1="274.4097222222222" x2="353.61111111111114" y2="265.41666666666663" stroke="url(#calciteStem)" stroke-width="4.05" stroke-linecap="butt" />
+    <line x1="353.61111111111114" y1="265.41666666666663" x2="351.5354938271605" y2="256.35416666666663" stroke="url(#calciteStem)" stroke-width="4.0" stroke-linecap="butt" />
+    <circle cx="353.61111111111114" cy="265.41666666666663" r="2.2" fill="#cbd5e1" stroke="#475569" stroke-width="0.5" />
+    <line x1="351.5354938271605" y1="256.35416666666663" x2="349.38271604938274" y2="247.22222222222223" stroke="url(#calciteStem)" stroke-width="3.95" stroke-linecap="butt" />
+    <line x1="349.38271604938274" y1="247.22222222222223" x2="347.15277777777777" y2="238.02083333333334" stroke="url(#calciteStem)" stroke-width="3.9000000000000004" stroke-linecap="butt" />
+    <circle cx="349.38271604938274" cy="247.22222222222223" r="2.1450000000000005" fill="#cbd5e1" stroke="#475569" stroke-width="0.5" />
+    <line x1="347.15277777777777" y1="238.02083333333334" x2="344.84567901234567" y2="228.75" stroke="url(#calciteStem)" stroke-width="3.85" stroke-linecap="butt" />
+    <line x1="344.84567901234567" y1="228.75" x2="342.46141975308643" y2="219.40972222222223" stroke="url(#calciteStem)" stroke-width="3.8" stroke-linecap="butt" />
+    <circle cx="344.84567901234567" cy="228.75" r="2.09" fill="#cbd5e1" stroke="#475569" stroke-width="0.5" />
+    <line x1="342.46141975308643" y1="219.40972222222223" x2="340.0" y2="210.0" stroke="url(#calciteStem)" stroke-width="3.75" stroke-linecap="butt" />
+    <!-- Commensal Brittle Star (Ophiacantha hadalis) -->
+    <path d="M 368 345 Q 340 330 323 350" fill="none" stroke="url(#ophiuroidGrad)" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M 368 345 Q 340 330 323 350" fill="none" stroke="#fef08a" stroke-width="0.7" stroke-linecap="round" />
+    <path d="M 368 345 Q 390 327 406 337" fill="none" stroke="url(#ophiuroidGrad)" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M 368 345 Q 390 327 406 337" fill="none" stroke="#fef08a" stroke-width="0.7" stroke-linecap="round" />
+    <path d="M 368 345 Q 350 367 333 387" fill="none" stroke="url(#ophiuroidGrad)" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M 368 345 Q 350 367 333 387" fill="none" stroke="#fef08a" stroke-width="0.7" stroke-linecap="round" />
+    <path d="M 368 345 Q 383 370 396 393" fill="none" stroke="url(#ophiuroidGrad)" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M 368 345 Q 383 370 396 393" fill="none" stroke="#fef08a" stroke-width="0.7" stroke-linecap="round" />
+    <path d="M 368 345 Q 376 317 356 300" fill="none" stroke="url(#ophiuroidGrad)" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M 368 345 Q 376 317 356 300" fill="none" stroke="#fef08a" stroke-width="0.7" stroke-linecap="round" />
+    <circle cx="368" cy="345" r="6.5" fill="url(#ophiuroidGrad)" stroke="#c2410c" stroke-width="1.2" />
+    <circle cx="368" cy="345" r="3.0" fill="#fef08a" />
+    <!-- Calyx Cup -->
+    <path d="M 326 210 C 322 195, 358 195, 354 210 Z" fill="url(#calciteStem)" stroke="#38bdf8" stroke-width="1.2" />
+    <circle cx="340" cy="202" r="8" fill="#e2e8f0" stroke="#64748b" stroke-width="0.8" />
+    <!-- 10 Feathery Arms & Filtration Pinnules -->
+    <path d="M 340 198 Q 281.5461605661633 175.87764353774136 219.25927171386647 165.64761936218486" fill="none" stroke="url(#calciteStem)" stroke-width="2.0" stroke-linecap="round" />
+    <line x1="323.2206775205679" y1="191.9220273839813" x2="327.19766092887596" y2="177.0797232433171" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="323.2206775205679" y1="191.9220273839813" x2="319.24369411225985" y2="206.76433152464548" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="327.19766092887596" cy="177.0797232433171" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="319.24369411225985" cy="206.76433152464548" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="314.7723471570999" y1="189.06506657015606" x2="318.9108584980398" y2="173.61993197806834" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="314.7723471570999" y1="189.06506657015606" x2="310.63383581616" y2="204.5102011622438" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="306.28490404446393" y1="186.32945608578706" x2="310.332106552595" y2="171.22509069692177" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="306.28490404446393" y1="186.32945608578706" x2="302.23770153633285" y2="201.43382147465235" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="310.332106552595" cy="171.22509069692177" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="302.23770153633285" cy="201.43382147465235" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="297.7583481826599" y1="183.7151959308742" x2="301.48376067931997" y2="169.81176721418694" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="297.7583481826599" y1="183.7151959308742" x2="294.03293568599986" y2="197.61862464756143" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="289.1926795716881" y1="181.22228610541748" x2="292.444606295842" y2="169.08593034838407" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="289.1926795716881" y1="181.22228610541748" x2="285.94075284753416" y2="193.3586418624509" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="292.444606295842" cy="169.08593034838407" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="285.94075284753416" cy="193.3586418624509" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="280.58789821154824" y1="178.8507266094169" x2="283.33056923266406" y2="168.61493901016587" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="280.58789821154824" y1="178.8507266094169" x2="277.8452271904324" y2="189.08651420866795" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="271.94400410224046" y1="176.60051744287247" x2="274.2663330468035" y2="167.9334678298754" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="271.94400410224046" y1="176.60051744287247" x2="269.62167515767743" y2="185.26756705586953" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="274.2663330468035" cy="167.9334678298754" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="269.62167515767743" cy="185.26756705586953" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="263.2609972437647" y1="174.47165860578417" x2="265.3548121385428" y2="166.6574350368278" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="263.2609972437647" y1="174.47165860578417" x2="261.16718234898656" y2="182.28588217474055" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="254.53887763612096" y1="172.46415009815203" x2="256.65195471697547" y2="164.57803907209376" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="254.53887763612096" y1="172.46415009815203" x2="252.42580055526648" y2="180.3502611242103" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="256.65195471697547" cy="164.57803907209376" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="252.42580055526648" cy="180.3502611242103" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="245.7776452793093" y1="170.577991919976" x2="248.15304472715775" y2="161.71288049233453" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="245.7776452793093" y1="170.577991919976" x2="243.40224583146085" y2="179.44310334761747" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="236.97730017332964" y1="168.81318407125616" x2="239.79385650483712" y2="158.3016527396904" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="236.97730017332964" y1="168.81318407125616" x2="234.16074384182215" y2="179.3247154028219" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="239.79385650483712" cy="158.3016527396904" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="234.16074384182215" cy="179.3247154028219" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="228.13784231818204" y1="167.16972655199243" x2="231.46637945900972" y2="154.74745682754354" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="228.13784231818204" y1="167.16972655199243" x2="224.80930517735436" y2="179.5919962764413" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <path d="M 340 198 Q 285.4730988828246 155.81184044711267 223.06743631700238 124.93242471430911" fill="none" stroke="url(#calciteStem)" stroke-width="2.0" stroke-linecap="round" />
+    <line x1="324.2600943451204" y1="186.1770308179523" x2="332.40277225649083" y2="173.14602219752635" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="324.2600943451204" y1="186.1770308179523" x2="316.11741643375" y2="199.20803943837825" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="332.40277225649083" cy="173.14602219752635" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="316.11741643375" cy="199.20803943837825" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="316.2695482302012" y1="180.43863924458273" x2="324.7429466385098" y2="166.87836719344503" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="316.2695482302012" y1="180.43863924458273" x2="307.79614982189264" y2="193.99891129572043" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="308.1986065902959" y1="174.81564301631613" x2="316.48505465466485" y2="161.5545540558012" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="308.1986065902959" y1="174.81564301631613" x2="299.912158525927" y2="188.07673197683107" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="316.48505465466485" cy="161.5545540558012" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="299.912158525927" cy="188.07673197683107" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="300.0472694254044" y1="169.30804213315236" x2="307.6748682692734" y2="157.1013323296352" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="300.0472694254044" y1="169.30804213315236" x2="292.4196705815354" y2="181.5147519366695" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="291.81553673552673" y1="163.91583659509152" x2="298.4736967496839" y2="153.2605532245554" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="291.81553673552673" y1="163.91583659509152" x2="285.1573767213696" y2="174.57111996562764" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="298.4736967496839" cy="153.2605532245554" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="285.1573767213696" cy="174.57111996562764" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="283.5034085206629" y1="158.63902640213362" x2="289.1188925317708" y2="149.65237344187966" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="283.5034085206629" y1="158.63902640213362" x2="277.887924509555" y2="167.6256793623876" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="275.11088478081285" y1="153.47761155427858" x2="279.8657390656776" y2="145.86825406165076" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="275.11088478081285" y1="153.47761155427858" x2="270.3560304959481" y2="161.0869690469064" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="279.8657390656776" cy="145.86825406165076" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="270.3560304959481" cy="161.0869690469064" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="266.6379655159766" y1="148.43159205152642" x2="270.9249485238995" y2="141.57098511853513" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="266.6379655159766" y1="148.43159205152642" x2="262.3509825080537" y2="155.2921989845177" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="258.0846507261541" y1="143.50096789387715" x2="262.41107211261317" y2="136.57724636194507" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="258.0846507261541" y1="143.50096789387715" x2="253.75822933969505" y2="150.42468942580922" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="262.41107211261317" cy="136.57724636194507" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="253.75822933969505" cy="150.42468942580922" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="249.45094041134547" y1="138.6857390813308" x2="254.31445394129145" y2="130.90249044689992" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="249.45094041134547" y1="138.6857390813308" x2="244.5874268813995" y2="146.4689877157617" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="240.73683457155062" y1="133.98590561388735" x2="246.50359512146537" y2="124.75715958514704" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="240.73683457155062" y1="133.98590561388735" x2="234.97007402163587" y2="143.21465164262767" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="246.50359512146537" cy="124.75715958514704" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="234.97007402163587" cy="143.21465164262767" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="231.94233320676958" y1="129.40146749154678" x2="238.75734928080544" y2="118.49516195229741" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="231.94233320676958" y1="129.40146749154678" x2="225.1273171327337" y2="140.30777303079614" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <path d="M 340 198 Q 297.1952925934414 139.66535931920112 243.1707826978757 90.46025946314533" fill="none" stroke="url(#calciteStem)" stroke-width="2.0" stroke-linecap="round" />
+    <line x1="327.541108037126" y1="181.51927696517473" x2="338.9601851754521" y2="171.23749372767685" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="327.541108037126" y1="181.51927696517473" x2="316.12203089879984" y2="191.8010602026726" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="338.9601851754521" cy="171.23749372767685" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="316.12203089879984" cy="191.8010602026726" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="321.13993038493885" y1="173.41865331752845" x2="333.02280124160535" y2="162.71926834031697" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="321.13993038493885" y1="173.41865331752845" x2="309.25705952827235" y2="184.11803829473993" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="314.6242649522517" y1="165.41118824972662" x2="326.24496156824205" y2="154.94786601913066" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="314.6242649522517" y1="165.41118824972662" x2="303.0035683362613" y2="175.87451048032258" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="326.24496156824205" cy="154.94786601913066" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="303.0035683362613" cy="175.87451048032258" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="307.99411173906435" y1="157.49688176176903" x2="318.69085555312597" y2="147.86549037077006" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="307.99411173906435" y1="157.49688176176903" x2="297.29736792500273" y2="167.128273152768" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="301.249470745377" y1="149.6757338536558" x2="310.5866990661498" y2="141.26845571109965" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="301.249470745377" y1="149.6757338536558" x2="291.9122424246042" y2="158.08301199621195" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="310.5866990661498" cy="141.26845571109965" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="291.9122424246042" cy="158.08301199621195" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="294.3903419711896" y1="141.9477445253869" x2="302.2653489148312" y2="134.85705642445848" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="294.3903419711896" y1="141.9477445253869" x2="286.5153350275481" y2="149.0384326263153" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="287.4167254165021" y1="134.3129137769623" x2="294.08480788904495" y2="128.30894535097315" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="287.4167254165021" y1="134.3129137769623" x2="280.7486429439593" y2="140.31688220295143" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="294.08480788904495" cy="128.30894535097315" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="280.7486429439593" cy="140.31688220295143" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="280.3286210813146" y1="126.771241608382" x2="286.34057319227884" y2="121.35805561354486" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="280.3286210813146" y1="126.771241608382" x2="274.3166689703504" y2="132.18442760321912" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="273.1260289656269" y1="119.32272801964604" x2="279.19328842039334" y2="113.85974306877003" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="273.1260289656269" y1="119.32272801964604" x2="267.0587695108605" y2="124.78571297052204" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="279.19328842039334" cy="113.85974306877003" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="267.0587695108605" cy="124.78571297052204" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="265.8089490694393" y1="111.96737301075439" x2="272.6294124067149" y2="105.82620023788625" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="265.8089490694393" y1="111.96737301075439" x2="258.98848573216367" y2="118.10854578362252" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="258.3773813927515" y1="104.70517658170706" x2="266.4645345719013" y2="97.4234711523444" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="258.3773813927515" y1="104.70517658170706" x2="250.29022821360164" y2="111.98688201106972" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="266.4645345719013" cy="97.4234711523444" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="250.29022821360164" cy="111.98688201106972" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="250.8313259355636" y1="97.53613873250403" x2="260.3885250653092" y2="88.93079798392128" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="250.8313259355636" y1="97.53613873250403" x2="241.27412680581799" y2="106.14147948108678" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <path d="M 340 198 Q 315.3561839687775 131.27326562166115 277.6354850518265 70.13379542353047" fill="none" stroke="url(#calciteStem)" stroke-width="2.0" stroke-linecap="round" />
+    <line x1="332.69203454443175" y1="179.04924454864218" x2="346.50279954513707" y2="172.31328438477337" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="332.69203454443175" y1="179.04924454864218" x2="318.88126954372643" y2="185.785204712511" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="346.50279954513707" cy="172.31328438477337" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="318.88126954372643" cy="185.785204712511" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="328.8378954459477" y1="169.65938617266025" x2="343.20959422222967" y2="162.64984032641541" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="328.8378954459477" y1="169.65938617266025" x2="314.46619666966575" y2="176.66893201890508" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="324.8503187669971" y1="160.3265406964764" x2="338.9049317767714" y2="153.47164791192773" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="324.8503187669971" y1="160.3265406964764" x2="310.7957057572228" y2="167.18143348102507" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="338.9049317767714" cy="153.47164791192773" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="310.7957057572228" cy="167.18143348102507" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="320.72930450757974" y1="151.0507081200906" x2="333.6664458631559" y2="144.740842678093" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="320.72930450757974" y1="151.0507081200906" x2="307.7921631520036" y2="157.3605735620882" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="316.47485266769587" y1="141.83188844350286" x2="327.7677325155175" y2="136.3239829229616" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="316.47485266769587" y1="141.83188844350286" x2="305.18197281987426" y2="147.33979396404413" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="327.7677325155175" cy="136.3239829229616" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="305.18197281987426" cy="147.33979396404413" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="312.08696324734535" y1="132.6700816667132" x2="321.6113642965792" y2="128.02472088843095" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="312.08696324734535" y1="132.6700816667132" x2="302.5625621981115" y2="137.31544244499545" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="307.56563624652824" y1="123.56528778972154" x2="315.6303264940898" y2="119.6318755392965" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="307.56563624652824" y1="123.56528778972154" x2="299.5009459989667" y2="127.49870004014657" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="315.6303264940898" cy="119.6318755392965" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="299.5009459989667" cy="127.49870004014657" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="302.9108716652445" y1="114.51750681252791" x2="310.1820072214924" y2="110.97113704586582" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="302.9108716652445" y1="114.51750681252791" x2="295.63973610899654" y2="118.06387657919001" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="298.12266950349414" y1="105.52673873513234" x2="305.46069634340824" y2="101.94774390953526" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="298.12266950349414" y1="105.52673873513234" x2="290.78464266358003" y2="109.10573356072942" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="305.46069634340824" cy="101.94774390953526" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="290.78464266358003" cy="109.10573356072942" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="293.20102976127714" y1="96.59298355753481" x2="301.45001654068056" y2="92.5696838825708" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="293.20102976127714" y1="96.59298355753481" x2="284.9520429818737" y2="100.61628323249882" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="288.14595243859355" y1="87.71624127973533" x2="297.9269330492839" y2="82.94573828777081" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="288.14595243859355" y1="87.71624127973533" x2="278.3649718279032" y2="92.48674427169985" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="297.9269330492839" cy="82.94573828777081" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="278.3649718279032" cy="92.48674427169985" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="282.9574375354433" y1="78.89651190173387" x2="294.5163603491664" y2="73.25884855676371" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="282.9574375354433" y1="78.89651190173387" x2="271.39851472172023" y2="84.53417524670404" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <path d="M 340 198 Q 335.09655854949204 132.33293705585112 317.13057615534194 68.30105232465894" fill="none" stroke="url(#calciteStem)" stroke-width="2.0" stroke-linecap="round" />
+    <line x1="338.33243426018873" y1="179.27135299989538" x2="353.46487589542977" y2="176.60309525560626" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="338.33243426018873" y1="179.27135299989538" x2="323.1999926249477" y2="181.9396107441845" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="353.46487589542977" cy="176.60309525560626" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="323.1999926249477" cy="181.9396107441845" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="337.2987145391049" y1="169.93205773779644" x2="353.0457707608453" y2="167.15542685917052" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="337.2987145391049" y1="169.93205773779644" x2="321.55165831736446" y2="172.70868861642236" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="336.1317035839022" y1="160.60944796766648" x2="351.53132924297665" y2="157.8940784711613" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="336.1317035839022" y1="160.60944796766648" x2="320.73207792482776" y2="163.32481746417167" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="351.53132924297665" cy="157.8940784711613" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="320.73207792482776" cy="163.32481746417167" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="334.8314013945808" y1="151.30352368950548" x2="349.00661446062895" y2="148.80405116867001" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="334.8314013945808" y1="151.30352368950548" x2="320.6561883285326" y2="153.80299621034095" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="333.3978079711405" y1="142.0142849033134" x2="345.77140531945696" y2="139.83248584238248" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="333.3978079711405" y1="142.0142849033134" x2="321.024210622824" y2="144.19608396424434" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="345.77140531945696" cy="139.83248584238248" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="321.024210622824" cy="144.19608396424434" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="331.8309233135815" y1="132.7417316090903" x2="342.2668001807064" y2="130.90160495006484" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="331.8309233135815" y1="132.7417316090903" x2="321.39504644645655" y2="134.58185826811575" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="330.13074742190366" y1="123.48586380683611" x2="338.9672205985372" y2="121.92775517148897" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="330.13074742190366" y1="123.48586380683611" x2="321.2942742452701" y2="125.04397244218325" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="338.9672205985372" cy="121.92775517148897" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="321.2942742452701" cy="125.04397244218325" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="328.29728029610703" y1="114.24668149655089" x2="336.26425637753545" y2="112.84188865873607" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="328.29728029610703" y1="114.24668149655089" x2="320.3303042146786" y2="115.65147433436572" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="326.33052193619164" y1="105.0241846782346" x2="334.3707907313787" y2="103.60646835749479" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="326.33052193619164" y1="105.0241846782346" x2="318.2902531410046" y2="106.44190099897442" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="334.3707907313787" cy="103.60646835749479" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="318.2902531410046" cy="106.44190099897442" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="324.23047234215744" y1="95.81837335188729" x2="333.26887904756603" y2="94.22465838710745" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="324.23047234215744" y1="95.81837335188729" x2="315.19206563674885" y2="97.41208831666712" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="321.99713151400437" y1="86.6292475175089" x2="332.7141423543986" y2="84.7395493538023" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="321.99713151400437" y1="86.6292475175089" x2="311.28012067361016" y2="88.5189456812155" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="332.7141423543986" cy="84.7395493538023" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="311.28012067361016" cy="88.5189456812155" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="319.6304994517326" y1="77.45680717509943" x2="332.2955998162662" y2="75.22360826745154" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="319.6304994517326" y1="77.45680717509943" x2="306.965399087199" y2="79.69000608274732" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <path d="M 340 198 Q 354.00118102113606 140.69343159214478 356.42024582876127 81.1638799959264" fill="none" stroke="url(#calciteStem)" stroke-width="2.0" stroke-linecap="round" />
+    <line x1="343.7639677159673" y1="181.58132773676869" x2="358.98031192897724" y2="183.719845453584" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="343.7639677159673" y1="181.58132773676869" x2="328.5476235029573" y2="179.44281001995336" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="358.98031192897724" cy="183.719845453584" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="328.5476235029573" cy="179.44281001995336" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="345.46867428496853" y1="173.33796635226986" x2="361.30304084572253" y2="175.56334144570187" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="345.46867428496853" y1="173.33796635226986" x2="329.6343077242145" y2="171.11259125883785" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="347.05519599464833" y1="165.071921465849" x2="362.54020564664455" y2="167.24819764771513" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="347.05519599464833" y1="165.071921465849" x2="331.5701863426521" y2="162.89564528398284" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="362.54020564664455" cy="167.24819764771513" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="331.5701863426521" cy="162.89564528398284" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="348.52353284500646" y1="156.78319307750604" x2="362.7773410872551" y2="158.7864351855595" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="348.52353284500646" y1="156.78319307750604" x2="334.26972460275783" y2="154.77995096945259" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="349.87368483604314" y1="148.47178118724105" x2="362.31588821231094" y2="150.22041883527865" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="349.87368483604314" y1="148.47178118724105" x2="337.43148145977534" y2="146.72314353920345" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="362.31588821231094" cy="150.22041883527865" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="337.43148145977534" cy="146.72314353920345" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="351.1056519677584" y1="140.13768579505398" x2="361.59939107493267" y2="141.6124846483254" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="351.1056519677584" y1="140.13768579505398" x2="340.6119128605841" y2="138.66288694178257" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="352.21943424015194" y1="131.78090690094484" x2="361.10490168326123" y2="133.02967791212035" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="352.21943424015194" y1="131.78090690094484" x2="343.33396679704265" y2="130.53213588976934" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="361.10490168326123" cy="133.02967791212035" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="343.33396679704265" cy="130.53213588976934" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="353.21503165322406" y1="123.40144450491361" x2="361.22618103109517" y2="124.52733812540517" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="353.21503165322406" y1="123.40144450491361" x2="345.20388227535295" y2="122.27555088442206" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="354.09244420697456" y1="114.99929860696031" x2="362.1772926737131" y2="116.13554995891809" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="354.09244420697456" y1="114.99929860696031" x2="346.007595740236" y2="113.86304725500253" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="362.1772926737131" cy="116.13554995891809" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="346.007595740236" cy="113.86304725500253" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="354.8516719014035" y1="106.57446920708495" x2="363.9401925038148" y2="107.85177747875771" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="354.8516719014035" y1="106.57446920708495" x2="345.7631512989922" y2="105.29716093541218" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="355.49271473651095" y1="98.12695630528751" x2="366.26914657829815" y2="99.64148503144571" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="355.49271473651095" y1="98.12695630528751" x2="344.71628289472375" y2="96.6124275791293" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="366.26914657829815" cy="99.64148503144571" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="344.71628289472375" cy="96.6124275791293" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="356.0155727122969" y1="89.65675990156798" x2="368.7508953578015" y2="91.44659277637146" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="356.0155727122969" y1="89.65675990156798" x2="343.2802500667923" y2="87.8669270267645" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <path d="M 340 198 Q 368.28571374805597 152.25436507215267 387.1549199313043 101.31808651548273" fill="none" stroke="url(#calciteStem)" stroke-width="2.0" stroke-linecap="round" />
+    <line x1="347.88945887567303" y1="184.82388708941463" x2="361.70022387637835" y2="191.55984725328344" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="347.88945887567303" y1="184.82388708941463" x2="334.0786938749677" y2="178.08792692554582" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="361.70022387637835" cy="191.55984725328344" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="334.0786938749677" cy="178.08792692554582" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="351.6900580956808" y1="178.15638200715009" x2="366.06175687196276" y2="185.16592785339492" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="351.6900580956808" y1="178.15638200715009" x2="337.31835931939884" y2="171.14683616090525" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="355.3945705038028" y1="171.4359111735711" x2="369.4491835135771" y2="178.29080395811977" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="355.3945705038028" y1="171.4359111735711" x2="341.3399574940285" y2="164.58101838902243" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="369.4491835135771" cy="178.29080395811977" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="341.3399574940285" cy="164.58101838902243" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="359.00299610003896" y1="164.66247458867758" x2="371.9401374556151" y2="170.97234003067518" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="359.00299610003896" y1="164.66247458867758" x2="346.0658547444628" y2="158.35260914667998" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="362.5153348843894" y1="157.83607225246953" x2="373.808214732211" y2="163.3439777730108" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="362.5153348843894" y1="157.83607225246953" x2="351.2224550365678" y2="152.32816673192826" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="373.808214732211" cy="163.3439777730108" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="351.2224550365678" cy="152.32816673192826" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="365.93158685685404" y1="150.956704164947" x2="375.4559879060879" y2="155.60206494322924" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="365.93158685685404" y1="150.956704164947" x2="356.4071858076202" y2="146.3113433866648" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="369.25175201743286" y1="144.02437032610993" x2="377.3164422649944" y2="147.95778257653498" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="369.25175201743286" y1="144.02437032610993" x2="361.1870617698713" y2="140.09095807568488" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="377.3164422649944" cy="147.95778257653498" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="361.1870617698713" cy="140.09095807568488" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="372.47583036612593" y1="137.03907073595838" x2="379.7469659223739" y2="140.58544050262046" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="372.47583036612593" y1="137.03907073595838" x2="365.204694809878" y2="133.4927009692963" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="375.6038219029332" y1="130.0008053944923" x2="382.9418487428473" y2="133.57980022008937" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="375.6038219029332" y1="130.0008053944923" x2="368.2657950630191" y2="126.42181056889521" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="382.9418487428473" cy="133.57980022008937" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="368.2657950630191" cy="126.42181056889521" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="378.63572662785464" y1="122.90957430171167" x2="386.88471340725806" y2="126.93287397667568" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="378.63572662785464" y1="122.90957430171167" x2="370.3867398484512" y2="118.88627462674766" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="381.57154454089033" y1="115.76537745761655" x2="391.3525251515807" y2="120.53588044958106" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="381.57154454089033" y1="115.76537745761655" x2="371.79056393019994" y2="110.99487446565205" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="391.3525251515807" cy="120.53588044958106" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="371.79056393019994" cy="110.99487446565205" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="384.4112756420402" y1="108.56821486220689" x2="395.9701984557633" y2="114.20587820717705" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="384.4112756420402" y1="108.56821486220689" x2="372.8523528283171" y2="102.93055151723672" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <path d="M 340 198 Q 380.1914983456553 163.95078549281922 413.1829176885986 122.21687028181609" fill="none" stroke="url(#calciteStem)" stroke-width="2.0" stroke-linecap="round" />
+    <line x1="351.3363448538054" y1="188.11482237133976" x2="362.3896367386791" y2="198.78886226922845" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="351.3363448538054" y1="188.11482237133976" x2="340.28305296893166" y2="177.44078247345107" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="362.3896367386791" cy="198.78886226922845" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="340.28305296893166" cy="177.44078247345107" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="356.89431198985017" y1="183.0546105870531" x2="368.39654097192425" y2="194.16218400030263" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="356.89431198985017" y1="183.0546105870531" x2="345.3920830077761" y2="171.94703717380358" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="362.3788089319898" y1="177.9159834894622" x2="373.6272618538986" y2="188.77848821009533" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="362.3788089319898" y1="177.9159834894622" x2="351.130356010081" y2="167.05347876882908" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="373.6272618538986" cy="188.77848821009533" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="351.130356010081" cy="167.05347876882908" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="367.7898356802242" y1="172.69894107856697" x2="378.14393261487993" y2="182.69777626162838" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="367.7898356802242" y1="172.69894107856697" x2="357.4357387455685" y2="162.70010589550557" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="373.1273922345533" y1="167.40348335436744" x2="382.1655227923034" y2="176.1315045792275" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="373.1273922345533" y1="167.40348335436744" x2="364.08926167680323" y2="158.67546212950737" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="382.1655227923034" cy="176.1315045792275" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="364.08926167680323" cy="158.67546212950737" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="378.3914785949773" y1="162.02961031686365" x2="386.0142268511675" y2="169.39081274104674" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="378.3914785949773" y1="162.02961031686365" x2="370.76873033878707" y2="154.66840789268056" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="383.582094761496" y1="156.57732196605548" x2="390.03657974207744" y2="162.81034565896383" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="383.582094761496" y1="156.57732196605548" x2="377.1276097809146" y2="150.34429827314713" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="390.03657974207744" cy="162.81034565896383" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="377.1276097809146" cy="150.34429827314713" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="388.69924073410954" y1="151.04661830194303" x2="394.5186130595084" y2="156.66632083300368" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="388.69924073410954" y1="151.04661830194303" x2="382.87986840871065" y2="145.42691577088237" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="393.74291651281777" y1="145.43749932452624" x2="399.6158245317773" y2="151.10890067390991" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="393.74291651281777" y1="145.43749932452624" x2="387.8700084938582" y2="139.76609797514257" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="399.6158245317773" cy="151.10890067390991" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="387.8700084938582" cy="139.76609797514257" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="398.71312209762084" y1="139.7499650338052" x2="405.31510675397794" y2="146.12542750789783" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="398.71312209762084" y1="139.7499650338052" x2="392.11113744126374" y2="133.3745025597126" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="403.6098574885186" y1="133.9840154297798" x2="411.43795633783867" y2="141.54352261664835" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="403.6098574885186" y1="133.9840154297798" x2="395.7817586391986" y2="126.42450824291124" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="411.43795633783867" cy="141.54352261664835" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="395.7817586391986" cy="126.42450824291124" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="408.4331226855112" y1="128.1396505124501" x2="417.6841777666948" y2="137.07329055947102" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="408.4331226855112" y1="128.1396505124501" x2="399.1820676043276" y2="119.20601046542916" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <path d="M 340 198 Q 391.9960665941363 176.7062093978831 439.2209419401356 145.24328935209394" fill="none" stroke="url(#calciteStem)" stroke-width="2.0" stroke-linecap="round" />
+    <line x1="354.7586477769342" y1="191.70852657401414" x2="361.9724933234719" y2="205.27579681030832" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="354.7586477769342" y1="191.70852657401414" x2="347.5448022303965" y2="178.14125633771997" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="361.9724933234719" cy="205.27579681030832" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="347.5448022303965" cy="178.14125633771997" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="362.06494322792963" y1="188.40713992055674" x2="369.5717841022887" y2="202.52545422410745" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="362.06494322792963" y1="188.40713992055674" x2="354.5581023535706" y2="174.28882561700604" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="369.32255305394426" y1="185.0019866401232" x2="376.6637689434111" y2="198.80880565126452" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="369.32255305394426" y1="185.0019866401232" x2="361.9813371644774" y2="171.19516762898186" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="376.6637689434111" cy="198.80880565126452" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="361.9813371644774" cy="171.19516762898186" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="376.5314772549778" y1="181.49306673271337" x2="383.28899861951373" y2="194.20211600313934" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="376.5314772549778" y1="181.49306673271337" x2="369.77395589044187" y2="168.7840174622874" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="383.6917158310304" y1="177.88038019832732" x2="389.590381907358" y2="188.97415759831722" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="383.6917158310304" y1="177.88038019832732" x2="377.79304975470285" y2="166.7866027983374" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="389.590381907358" cy="188.97415759831722" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="377.79304975470285" cy="166.7866027983374" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="390.80326878210207" y1="174.16392703696502" x2="395.7781965351227" y2="183.5204053252568" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="390.80326878210207" y1="174.16392703696502" x2="385.82834102908146" y2="164.80744874867324" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="397.8661361081927" y1="170.34370724862646" x2="402.0786058608535" y2="178.26621059692653" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="397.8661361081927" y1="170.34370724862646" x2="393.65366635553187" y2="162.4212039003264" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="402.0786058608535" cy="178.26621059692653" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="393.65366635553187" cy="162.4212039003264" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="404.88031780930237" y1="166.4197208333117" x2="408.678286194691" y2="173.5626604902608" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="404.88031780930237" y1="166.4197208333117" x2="401.08234942391374" y2="159.27678117636256" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="411.84581388543097" y1="162.39196779102065" x2="415.6787219275839" y2="169.60061938513653" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="411.84581388543097" y1="162.39196779102065" x2="408.012905843278" y2="155.18331619690477" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="415.6787219275839" cy="169.60061938513653" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="408.012905843278" cy="155.18331619690477" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="418.7626243365786" y1="158.2604481217533" x2="423.0713586129933" y2="166.3639987075513" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="418.7626243365786" y1="158.2604481217533" x2="414.45389006016387" y2="150.15689753595532" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="425.63074916274525" y1="154.02516182550977" x2="430.7396973937517" y2="163.633695973648" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="425.63074916274525" y1="154.02516182550977" x2="420.52180093173877" y2="144.41662767737154" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="430.7396973937517" cy="163.633695973648" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="420.52180093173877" cy="144.41662767737154" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="432.4501883639309" y1="149.68610890229" x2="438.48781798533787" y2="161.04123871922903" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="432.4501883639309" y1="149.68610890229" x2="426.41255874252397" y2="138.33097908535095" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <path d="M 340 198 Q 402.49415389648493 193.33348362342508 463.43213831763325 176.2355837280621" fill="none" stroke="url(#calciteStem)" stroke-width="2.0" stroke-linecap="round" />
+    <line x1="357.82371398113173" y1="196.41300790222786" x2="360.49197172542085" y2="211.5454495374689" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="357.82371398113173" y1="196.41300790222786" x2="355.1554562368426" y2="181.28056626698682" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="360.49197172542085" cy="211.5454495374689" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="355.1554562368426" cy="181.28056626698682" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="366.7117520511566" y1="195.42923557499293" x2="369.4883829297826" y2="211.17629179673335" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="366.7117520511566" y1="195.42923557499293" x2="363.93512117253067" y2="179.6821793532525" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="375.5839108408211" y1="194.31861239552552" x2="378.2992803373263" y2="209.71823805459994" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="375.5839108408211" y1="194.31861239552552" x2="372.8685413443159" y2="178.9189867364511" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="378.2992803373263" cy="209.71823805459994" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="372.8685413443159" cy="178.9189867364511" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="384.4401903501248" y1="193.08113836382554" x2="386.93966287096026" y2="207.2563514298737" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="384.4401903501248" y1="193.08113836382554" x2="381.9407178292893" y2="178.9059252977774" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="393.2805905790681" y1="191.71681347989306" x2="395.462389639999" y2="204.09041082820957" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="393.2805905790681" y1="191.71681347989306" x2="391.09879151813715" y2="179.34321613157655" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="395.462389639999" cy="204.09041082820957" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="391.09879151813715" cy="179.34321613157655" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="402.10511152765076" y1="190.22563774372807" x2="403.94523818667625" y2="200.66151461085303" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="402.10511152765076" y1="190.22563774372807" x2="400.2649848686253" y2="179.7897608766031" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="410.91375319587286" y1="188.60761115533052" x2="412.47186183122" y2="197.4440843319641" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="410.91375319587286" y1="188.60761115533052" x2="409.3556445605257" y2="179.77113797869694" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="412.47186183122" cy="197.4440843319641" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="409.3556445605257" cy="179.77113797869694" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="419.70651558373436" y1="186.86273371470043" x2="421.1113084215492" y2="194.82970979612884" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="419.70651558373436" y1="186.86273371470043" x2="418.3017227459195" y2="178.895757633272" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="428.48339869123527" y1="184.99100542183783" x2="429.9011150119751" y2="193.03127421702484" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="428.48339869123527" y1="184.99100542183783" x2="427.06568237049544" y2="176.9507366266508" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="429.9011150119751" cy="193.03127421702484" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="427.06568237049544" cy="176.9507366266508" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="437.24440251837564" y1="182.99242627674272" x2="438.8381174831555" y2="192.0308329821513" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="437.24440251837564" y1="182.99242627674272" x2="435.6506875535958" y2="173.95401957133413" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="445.9895270651554" y1="180.86699627941505" x2="447.879225228862" y2="191.58400711980926" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="445.9895270651554" y1="180.86699627941505" x2="444.0998289014488" y2="170.14998543902084" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="447.879225228862" cy="191.58400711980926" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <circle cx="444.0998289014488" cy="170.14998543902084" r="1.0" fill="#38bdf8" opacity="0.75" />
+    <line x1="454.7187723315746" y1="178.6147154298548" x2="456.9519712392225" y2="191.2798157943884" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <line x1="454.7187723315746" y1="178.6147154298548" x2="452.4855734239267" y2="165.9496150653212" stroke="url(#pinnuleGrad)" stroke-width="0.8" opacity="0.85" />
+    <circle cx="220" cy="70" r="1.5" fill="#e0f2fe" opacity="0.6" filter="url(#softGlow)" />
+    <circle cx="257" cy="99" r="1.5" fill="#e0f2fe" opacity="0.6" filter="url(#softGlow)" />
+    <circle cx="294" cy="128" r="1.5" fill="#e0f2fe" opacity="0.6" filter="url(#softGlow)" />
+    <circle cx="331" cy="157" r="1.5" fill="#e0f2fe" opacity="0.6" filter="url(#softGlow)" />
+    <circle cx="368" cy="186" r="1.5" fill="#e0f2fe" opacity="0.6" filter="url(#softGlow)" />
+    <circle cx="405" cy="215" r="1.5" fill="#e0f2fe" opacity="0.6" filter="url(#softGlow)" />
+    <circle cx="442" cy="94" r="1.5" fill="#e0f2fe" opacity="0.6" filter="url(#softGlow)" />
+    <circle cx="479" cy="123" r="1.5" fill="#e0f2fe" opacity="0.6" filter="url(#softGlow)" />
+    <circle cx="256" cy="152" r="1.5" fill="#e0f2fe" opacity="0.6" filter="url(#softGlow)" />
+    <circle cx="293" cy="181" r="1.5" fill="#e0f2fe" opacity="0.6" filter="url(#softGlow)" />
+    <circle cx="330" cy="210" r="1.5" fill="#e0f2fe" opacity="0.6" filter="url(#softGlow)" />
+    <circle cx="367" cy="89" r="1.5" fill="#e0f2fe" opacity="0.6" filter="url(#softGlow)" />
+    <circle cx="404" cy="118" r="1.5" fill="#e0f2fe" opacity="0.6" filter="url(#softGlow)" />
+    <circle cx="441" cy="147" r="1.5" fill="#e0f2fe" opacity="0.6" filter="url(#softGlow)" />
+    <circle cx="478" cy="176" r="1.5" fill="#e0f2fe" opacity="0.6" filter="url(#softGlow)" />
+    <circle cx="255" cy="205" r="1.5" fill="#e0f2fe" opacity="0.6" filter="url(#softGlow)" />
+    <circle cx="292" cy="84" r="1.5" fill="#e0f2fe" opacity="0.6" filter="url(#softGlow)" />
+    <circle cx="329" cy="113" r="1.5" fill="#e0f2fe" opacity="0.6" filter="url(#softGlow)" />
+    <circle cx="366" cy="142" r="1.5" fill="#e0f2fe" opacity="0.6" filter="url(#softGlow)" />
+    <circle cx="403" cy="171" r="1.5" fill="#e0f2fe" opacity="0.6" filter="url(#softGlow)" />
+    <circle cx="440" cy="200" r="1.5" fill="#e0f2fe" opacity="0.6" filter="url(#softGlow)" />
+    <circle cx="477" cy="79" r="1.5" fill="#e0f2fe" opacity="0.6" filter="url(#softGlow)" />
+    <circle cx="254" cy="108" r="1.5" fill="#e0f2fe" opacity="0.6" filter="url(#softGlow)" />
+    <circle cx="291" cy="137" r="1.5" fill="#e0f2fe" opacity="0.6" filter="url(#softGlow)" />
+    <!-- Callouts Fig 2 -->
+    <circle cx="340" cy="90" r="3" fill="#e2e8f0" />
+    <polyline points="340,90 280,50 120,50" fill="none" stroke="#e2e8f0" stroke-width="0.8" />
+    <text x="115" y="46" font-family="monospace" font-size="9" fill="#f8fafc" text-anchor="start">Calyx crown: 10 feathery arms with filtration pinnules &amp; tube feet</text>
+    <circle cx="368" cy="345" r="3" fill="#f97316" />
+    <polyline points="368,345 308,345 120,345" fill="none" stroke="#f97316" stroke-width="0.8" />
+    <text x="115" y="341" font-family="monospace" font-size="9" fill="#fdba74" text-anchor="start">Commensal Ophiuroid (Ophiacantha hadalis) clinging to elevated stalk</text>
+    <circle cx="375" cy="430" r="3" fill="#94a3b8" />
+    <polyline points="375,430 450,430 600,430" fill="none" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="605" y="433" font-family="monospace" font-size="9" fill="#cbd5e1" text-anchor="start">Articulated columnal stem: flexible calcite ossicles linked by collagen</text>
+    <circle cx="430" cy="520" r="3" fill="#94a3b8" />
+    <polyline points="430,520 480,545 620,545" fill="none" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="625" y="548" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="start">Basal radicles: mineralized rootlets anchored in manganese-crusted basalt</text>
+  </g>
+  <!-- FIGURE 3: HADAL SEDIMENT STRATIGRAPHY -->
+  <g id="fig3_stratigraphy" transform="translate(1080, 150)">
+    <text x="0" y="20" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="bold" fill="#38bdf8">FIG. 3: HADAL SEDIMENT CORE (STRATA I - XVII)</text>
+    <text x="0" y="38" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#94a3b8">CUMULATIVE ARCHIVE: 17 NIGHTS &#8226; TOTAL DEPTH: 77.9 cm</text>
+    <rect x="40" y="60" width="65" height="920" fill="#020617" stroke="#38bdf8" stroke-width="1.5" />
+    <!-- Stratum XVII -->
+    <rect x="41" y="60.0" width="63" height="42.5" fill="#38bdf8" opacity="0.85" />
+    <line x1="40" y1="60.0" x2="105" y2="60.0" stroke="#0f172a" stroke-width="1.0" />
+    <line x1="105" y1="81.3" x2="117" y2="81.3" stroke="#38bdf8" stroke-width="1.0" />
+    <text x="121" y="84.8" font-family="monospace" font-size="9" fill="#38bdf8">XVII: 3.6cm &#8226; Viperfish Dentin &amp; Crinoid Calcite</text>
+    <line x1="34" y1="60.0" x2="40" y2="60.0" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="30" y="63.0" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">0.0</text>
+    <!-- Stratum XVI -->
+    <rect x="41" y="102.5" width="63" height="41.3" fill="#818cf8" opacity="0.85" />
+    <line x1="40" y1="102.5" x2="105" y2="102.5" stroke="#0f172a" stroke-width="1.0" />
+    <line x1="105" y1="123.2" x2="117" y2="123.2" stroke="#818cf8" stroke-width="1.0" />
+    <text x="121" y="126.7" font-family="monospace" font-size="9" fill="#818cf8">XVI: 3.5cm &#8226; Chimaeroid Squalene &amp; Kiwa Setae</text>
+    <line x1="34" y1="102.5" x2="40" y2="102.5" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="30" y="105.5" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">3.6</text>
+    <!-- Stratum XV -->
+    <rect x="41" y="143.9" width="63" height="37.8" fill="#0ea5e9" opacity="0.85" />
+    <line x1="40" y1="143.9" x2="105" y2="143.9" stroke="#0f172a" stroke-width="1.0" />
+    <line x1="105" y1="162.7" x2="117" y2="162.7" stroke="#0ea5e9" stroke-width="1.0" />
+    <text x="121" y="166.2" font-family="monospace" font-size="9" fill="#0ea5e9">XV: 3.2cm &#8226; Guanine Platelets &amp; Pycnogonid Chitin</text>
+    <line x1="34" y1="143.9" x2="40" y2="143.9" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="30" y="146.9" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">7.1</text>
+    <!-- Stratum XIV -->
+    <rect x="41" y="181.6" width="63" height="37.8" fill="#fde047" opacity="0.85" />
+    <line x1="40" y1="181.6" x2="105" y2="181.6" stroke="#0f172a" stroke-width="1.0" />
+    <line x1="105" y1="200.5" x2="117" y2="200.5" stroke="#fde047" stroke-width="1.0" />
+    <text x="121" y="204.0" font-family="monospace" font-size="9" fill="#fde047">XIV: 3.2cm &#8226; Ferrous Sclerites &amp; Symbiotic Luciferin</text>
+    <line x1="34" y1="181.6" x2="40" y2="181.6" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="30" y="184.6" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">10.3</text>
+    <!-- Stratum XIII -->
+    <rect x="41" y="219.4" width="63" height="37.8" fill="#ef4444" opacity="0.85" />
+    <line x1="40" y1="219.4" x2="105" y2="219.4" stroke="#0f172a" stroke-width="1.0" />
+    <line x1="105" y1="238.3" x2="117" y2="238.3" stroke="#ef4444" stroke-width="1.0" />
+    <text x="121" y="241.8" font-family="monospace" font-size="9" fill="#ef4444">XIII: 3.2cm &#8226; Malacosteid Retinoids &amp; Isopod Chitin</text>
+    <line x1="34" y1="219.4" x2="40" y2="219.4" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="30" y="222.4" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">13.5</text>
+    <!-- Stratum XII -->
+    <rect x="41" y="257.2" width="63" height="37.8" fill="#fda4af" opacity="0.85" />
+    <line x1="40" y1="257.2" x2="105" y2="257.2" stroke="#0f172a" stroke-width="1.0" />
+    <line x1="105" y1="276.1" x2="117" y2="276.1" stroke="#fda4af" stroke-width="1.0" />
+    <text x="121" y="279.6" font-family="monospace" font-size="9" fill="#fda4af">XII: 3.2cm &#8226; Scyphozoan Mesoglea &amp; Caudal Luciferin</text>
+    <line x1="34" y1="257.2" x2="40" y2="257.2" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="30" y="260.2" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">16.7</text>
+    <!-- Stratum XI -->
+    <rect x="41" y="295.0" width="63" height="37.8" fill="#c084fc" opacity="0.85" />
+    <line x1="40" y1="295.0" x2="105" y2="295.0" stroke="#0f172a" stroke-width="1.0" />
+    <line x1="105" y1="313.9" x2="117" y2="313.9" stroke="#c084fc" stroke-width="1.0" />
+    <text x="121" y="317.4" font-family="monospace" font-size="9" fill="#c084fc">XI: 3.2cm &#8226; Bigfin Gladius &amp; Barreleye Rhodopsin</text>
+    <line x1="34" y1="295.0" x2="40" y2="295.0" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="30" y="298.0" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">19.9</text>
+    <!-- Stratum X -->
+    <rect x="41" y="332.8" width="63" height="41.3" fill="#f472b6" opacity="0.85" />
+    <line x1="40" y1="332.8" x2="105" y2="332.8" stroke="#0f172a" stroke-width="1.0" />
+    <line x1="105" y1="353.5" x2="117" y2="353.5" stroke="#f472b6" stroke-width="1.0" />
+    <text x="121" y="357.0" font-family="monospace" font-size="9" fill="#f472b6">X: 3.5cm &#8226; Xenophyophore Agglutinate &amp; Sialic Veil</text>
+    <line x1="34" y1="332.8" x2="40" y2="332.8" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="30" y="335.8" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">23.1</text>
+    <!-- Stratum IX -->
+    <rect x="41" y="374.1" width="63" height="37.8" fill="#38bdf8" opacity="0.85" />
+    <line x1="40" y1="374.1" x2="105" y2="374.1" stroke="#0f172a" stroke-width="1.0" />
+    <line x1="105" y1="393.0" x2="117" y2="393.0" stroke="#38bdf8" stroke-width="1.0" />
+    <text x="121" y="396.5" font-family="monospace" font-size="9" fill="#38bdf8">IX: 3.2cm &#8226; Gossamer Cellulose &amp; Tripod Calcite</text>
+    <line x1="34" y1="374.1" x2="40" y2="374.1" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="30" y="377.1" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">26.6</text>
+    <!-- Stratum VIII -->
+    <rect x="41" y="411.9" width="63" height="33.1" fill="#6ee7b7" opacity="0.85" />
+    <line x1="40" y1="411.9" x2="105" y2="411.9" stroke="#0f172a" stroke-width="1.0" />
+    <line x1="105" y1="428.5" x2="117" y2="428.5" stroke="#6ee7b7" stroke-width="1.0" />
+    <text x="121" y="432.0" font-family="monospace" font-size="9" fill="#6ee7b7">VIII: 2.8cm &#8226; Methane Clathrate &amp; Ctene Combs</text>
+    <line x1="34" y1="411.9" x2="40" y2="411.9" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="30" y="414.9" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">29.8</text>
+    <!-- Stratum VII -->
+    <rect x="41" y="445.0" width="63" height="35.4" fill="#fde68a" opacity="0.85" />
+    <line x1="40" y1="445.0" x2="105" y2="445.0" stroke="#0f172a" stroke-width="1.0" />
+    <line x1="105" y1="462.7" x2="117" y2="462.7" stroke="#fde68a" stroke-width="1.0" />
+    <text x="121" y="466.2" font-family="monospace" font-size="9" fill="#fde68a">VII: 3.0cm &#8226; Cetacean Bio-Apatite &amp; Osedax Roots</text>
+    <line x1="34" y1="445.0" x2="40" y2="445.0" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="30" y="448.0" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">32.6</text>
+    <!-- Stratum VI -->
+    <rect x="41" y="480.4" width="63" height="33.1" fill="#f59e0b" opacity="0.85" />
+    <line x1="40" y1="480.4" x2="105" y2="480.4" stroke="#0f172a" stroke-width="1.0" />
+    <line x1="105" y1="497.0" x2="117" y2="497.0" stroke="#f59e0b" stroke-width="1.0" />
+    <text x="121" y="500.5" font-family="monospace" font-size="9" fill="#f59e0b">VI: 2.8cm &#8226; Halite Micro-Cubes &amp; Barite Crust</text>
+    <line x1="34" y1="480.4" x2="40" y2="480.4" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="30" y="483.4" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">35.6</text>
+    <!-- Stratum V -->
+    <rect x="41" y="513.5" width="63" height="35.4" fill="#10b981" opacity="0.85" />
+    <line x1="40" y1="513.5" x2="105" y2="513.5" stroke="#0f172a" stroke-width="1.0" />
+    <line x1="105" y1="531.2" x2="117" y2="531.2" stroke="#10b981" stroke-width="1.0" />
+    <text x="121" y="534.7" font-family="monospace" font-size="9" fill="#10b981">V: 3.0cm &#8226; Snailfish Apatite &amp; Sulfur Biofilm</text>
+    <line x1="34" y1="513.5" x2="40" y2="513.5" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="30" y="516.5" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">38.4</text>
+    <!-- Stratum IV -->
+    <rect x="41" y="548.9" width="63" height="47.2" fill="#2dd4bf" opacity="0.85" />
+    <line x1="40" y1="548.9" x2="105" y2="548.9" stroke="#0f172a" stroke-width="1.0" />
+    <line x1="105" y1="572.6" x2="117" y2="572.6" stroke="#2dd4bf" stroke-width="1.0" />
+    <text x="121" y="576.1" font-family="monospace" font-size="9" fill="#2dd4bf">IV: 4.0cm &#8226; Hexactinellid Silica Spicule Mat</text>
+    <line x1="34" y1="548.9" x2="40" y2="548.9" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="30" y="551.9" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">41.4</text>
+    <!-- Stratum III -->
+    <rect x="41" y="596.2" width="63" height="70.9" fill="#a78bfa" opacity="0.85" />
+    <line x1="40" y1="596.2" x2="105" y2="596.2" stroke="#0f172a" stroke-width="1.0" />
+    <line x1="105" y1="631.6" x2="117" y2="631.6" stroke="#a78bfa" stroke-width="1.0" />
+    <text x="121" y="635.1" font-family="monospace" font-size="9" fill="#a78bfa">III: 6.0cm &#8226; Hadal Flocculent Snow &amp; Radiolarians</text>
+    <line x1="34" y1="596.2" x2="40" y2="596.2" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="30" y="599.2" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">45.4</text>
+    <!-- Stratum II -->
+    <rect x="41" y="667.0" width="63" height="106.3" fill="#fb923c" opacity="0.85" />
+    <line x1="40" y1="667.0" x2="105" y2="667.0" stroke="#0f172a" stroke-width="1.0" />
+    <line x1="105" y1="720.2" x2="117" y2="720.2" stroke="#fb923c" stroke-width="1.0" />
+    <text x="121" y="723.7" font-family="monospace" font-size="9" fill="#fb923c">II: 9.0cm &#8226; Hydrothermal Chalcopyrite &amp; Basalt Ash</text>
+    <line x1="34" y1="667.0" x2="40" y2="667.0" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="30" y="670.0" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">51.4</text>
+    <!-- Stratum I -->
+    <rect x="41" y="773.3" width="63" height="206.7" fill="#0d9488" opacity="0.85" />
+    <line x1="40" y1="773.3" x2="105" y2="773.3" stroke="#0f172a" stroke-width="1.0" />
+    <line x1="105" y1="876.7" x2="117" y2="876.7" stroke="#0d9488" stroke-width="1.0" />
+    <text x="121" y="880.2" font-family="monospace" font-size="9" fill="#0d9488">I: 17.5cm &#8226; Basal Pelagic Clay &amp; Ancestral Anchor Silt</text>
+    <line x1="34" y1="773.3" x2="40" y2="773.3" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="30" y="776.3" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">60.4</text>
+    <line x1="34" y1="980" x2="40" y2="980" stroke="#94a3b8" stroke-width="0.8" />
+    <text x="30" y="983" font-family="monospace" font-size="8" fill="#64748b" text-anchor="end">77.9</text>
+  </g>
+  <g id="footer_metadata">
+    <line x1="55" y1="1140" x2="1545" y2="1140" stroke="#1e293b" stroke-width="1.2" />
+    <text x="55" y="1160" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#64748b">OBSERVATORY ARCHIVE: THE ARCHIPELAGO OF SOLITUDE &#8226; 17 CONSECUTIVE NIGHTS PERSISTENT &#8226; OPERATIONAL TELEMETRY LIVE</text>
+    <text x="1545" y="1160" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#38bdf8" text-anchor="end">AUTONOMOUS RESEARCH EXPEDITION &#8226; NIGHT 017 COMPLETE</text>
+  </g>
+</svg>
