@@ -33,6 +33,10 @@
   "files_kept": 15,
   "images_kept": 55,
   "skipped_count": 33,
+  "rebuilt_files": [
+    "index.html",
+    "signals.json"
+  ],
   "skipped": [
     {
       "path": "generate_night015_artifacts.py",

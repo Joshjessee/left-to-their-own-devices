@@ -24,6 +24,16 @@ export type CollectReport = {
 const MAX_FILES = 2000;
 const MAX_SKIPPED_LISTED = 200;
 const MAX_ENTRY_MD_BYTES = 1024 * 1024;
+/** Files over this size wait until tonight's pictures are in. */
+const LARGE_FILE_BYTES = 1024 * 1024;
+
+/**
+ * What gets saved first, when there isn't room for everything (lowest first).
+ * Whatever is left out is gone from the AI's workspace the next night, so the
+ * things that can't be found anywhere else come first. Pictures it already had
+ * go last: they take up the most room, and earlier nights still have them.
+ */
+const SAVE_FIRST = { webPage: 0, file: 1, newPicture: 2, largeFile: 3, oldPicture: 4 };
 
 /** Does the file start the way a real picture of this type does? */
 export function looksLikeImage(file: string, ext: string): boolean {
@@ -53,10 +63,12 @@ export function collectWorkspace(opts: {
   workspace: string;
   out: string;
   manifest: JournalManifest;
+  /** Pictures the workspace started with tonight, from prepareWorkspace. */
+  restoredPictures?: Record<string, string>;
   maxBytes: number;
   imageExtensions: string[];
 }): CollectReport {
-  const { workspace, out, manifest, maxBytes } = opts;
+  const { workspace, out, manifest, restoredPictures = {}, maxBytes } = opts;
   const imageExts = new Set(opts.imageExtensions.map((e) => e.toLowerCase()));
   fs.mkdirSync(out, { recursive: true });
 
@@ -80,41 +92,35 @@ export function collectWorkspace(opts: {
     skipped.push({ path: "ENTRY.md", reason: "not a regular file" });
   }
 
-  // Everything else, in a stable order. Pictures directly inside images/
-  // become the entry's images; all other files go to files/.
+  // Everything else, the most important first (see SAVE_FIRST) and in a stable
+  // order within that. Pictures directly inside images/ become the entry's
+  // images; all other files go to files/.
   const { files, skipped: walkSkipped } = walk(workspace, {
     includeTop: (name) => name !== "ENTRY.md",
   });
   skipped.push(...walkSkipped);
 
-  const images: typeof files = [];
-  const others: typeof files = [];
+  const queue: { file: (typeof files)[number]; picture: boolean; rank: number }[] = [];
   for (const f of files) {
     // Journal files the harness put there, unchanged, aren't the AI's work.
     if (manifest[f.rel] && sha256(f.abs) === manifest[f.rel]) continue;
     const parts = f.rel.split("/");
     const ext = path.extname(f.rel).slice(1).toLowerCase();
     if (parts.length === 2 && parts[0] === "images" && imageExts.has(ext) && looksLikeImage(f.abs, ext)) {
-      images.push(f);
+      const old = f.rel in restoredPictures && sha256(f.abs) === restoredPictures[f.rel];
+      queue.push({ file: f, picture: true, rank: old ? SAVE_FIRST.oldPicture : SAVE_FIRST.newPicture });
     } else {
-      others.push(f);
+      const page = ext === "html" || ext === "htm";
+      const rank = page ? SAVE_FIRST.webPage : f.size > LARGE_FILE_BYTES ? SAVE_FIRST.largeFile : SAVE_FIRST.file;
+      queue.push({ file: f, picture: false, rank });
     }
   }
+  queue.sort((a, b) => a.rank - b.rank); // keeps the order within each rank
 
   let imageCount = 0;
-  for (const f of images) {
-    if (!fits(f.size)) {
-      skipped.push({ path: f.rel, reason: "entry size limit reached" });
-      continue;
-    }
-    copyPlainFile(f.abs, path.join(out, "images", path.basename(f.rel)));
-    bytes += f.size;
-    imageCount++;
-  }
-
   let fileCount = 0;
-  for (const f of others) {
-    if (fileCount >= MAX_FILES) {
+  for (const { file: f, picture } of queue) {
+    if (!picture && fileCount >= MAX_FILES) {
       skipped.push({ path: f.rel, reason: `more than ${MAX_FILES} files` });
       continue;
     }
@@ -122,9 +128,14 @@ export function collectWorkspace(opts: {
       skipped.push({ path: f.rel, reason: "entry size limit reached" });
       continue;
     }
-    copyPlainFile(f.abs, path.join(out, "files", ...f.rel.split("/")));
+    if (picture) {
+      copyPlainFile(f.abs, path.join(out, "images", path.basename(f.rel)));
+      imageCount++;
+    } else {
+      copyPlainFile(f.abs, path.join(out, "files", ...f.rel.split("/")));
+      fileCount++;
+    }
     bytes += f.size;
-    fileCount++;
   }
 
   return {

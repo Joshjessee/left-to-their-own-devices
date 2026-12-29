@@ -16,7 +16,7 @@ import {
   unpricedModels,
   type AgentConfig,
 } from "./meta.ts";
-import { fillPrompt, nightFor, nightInWords, pastNights, prepareWorkspace } from "./prepare.ts";
+import { fillPrompt, nightFor, nightInWords, pastNights, prepareWorkspace, type GiveBack } from "./prepare.ts";
 import { githubBranchReader, nightInBranches, planNight, type BranchReader } from "./plan.ts";
 import { isReplaceable, publishNight, pullRequestText } from "./publish.ts";
 import { redactDir, redactText } from "./redact.ts";
@@ -221,6 +221,49 @@ test("a night that never got to work doesn't wipe the AI's files", () => {
   assert.equal(read(ws, "project/main.py"), "print(1)");
 });
 
+test("prepareWorkspace puts back files the harness lost, once", () => {
+  const entries = makeEntries();
+  const giveBack = [
+    { agent: "claude", from: "2026-11-29", paths: ["old.txt", "never-existed.txt"] },
+    { agent: "gemini", from: "2026-11-29", paths: ["not-for-claude.txt"] },
+  ];
+  const run = (night: string) => {
+    const ws = path.join(tmp(), "workspace");
+    return { ws, ...prepareWorkspace({ entriesDir: entries, agent: "claude", night, workspace: ws, giveBack }) };
+  };
+  const first = run("2026-12-01");
+  assert.deepEqual(first.givenBack, [{ path: "old.txt", from: "2026-11-29" }]);
+  assert.equal(read(first.ws, "old.txt"), "older file");
+
+  // Still waiting for review, or it never got to work: put back again.
+  put(entries, "2026-12-01/claude/meta.json", JSON.stringify({ status: "harness_error", given_back: first.givenBack }));
+  assert.equal(run("2026-12-02").givenBack.length, 1);
+
+  // Once a night that had it is merged, it's the AI's to delete.
+  put(entries, "2026-12-01/claude/meta.json", JSON.stringify({ status: "completed", given_back: first.givenBack }));
+  const later = run("2026-12-02");
+  assert.deepEqual(later.givenBack, []);
+  assert.ok(!exists(later.ws, "old.txt"));
+});
+
+test("prepareWorkspace never puts a lost file back over one the AI has", () => {
+  const ws = path.join(tmp(), "workspace");
+  const entries = makeEntries();
+  put(entries, "2026-11-30/claude/files/old.txt", "a newer one");
+  const giveBack = [{ agent: "claude", from: "2026-11-29", paths: ["old.txt"] }];
+  const r = prepareWorkspace({ entriesDir: entries, agent: "claude", night: "2026-12-01", workspace: ws, giveBack });
+  assert.deepEqual(r.givenBack, []);
+  assert.equal(read(ws, "old.txt"), "a newer one");
+});
+
+test("harness/give-back.json only names files that are really there", () => {
+  const root = path.resolve(import.meta.dirname, "..", "..");
+  const list = JSON.parse(read(root, "harness/give-back.json")) as GiveBack[];
+  for (const { agent, from, paths } of list) {
+    for (const p of paths) assert.ok(exists(root, `entries/${from}/${agent}/files/${p}`), `${from}/${agent}: ${p}`);
+  }
+});
+
 test("prepareWorkspace refuses a folder that isn't empty", () => {
   const ws = tmp();
   put(ws, "leftover.txt");
@@ -261,6 +304,38 @@ test("collect stops adding files at the size limit and says so", () => {
   assert.equal(r.files, 1);
   assert.ok(r.skipped.some((s) => s.path === "b.bin" && /size limit/.test(s.reason)));
   assert.ok(!r.wroteEntry);
+});
+
+test("collect: when space runs out, pictures from earlier nights are left out first", () => {
+  // What happened to Gemini on December 22, 2026: its old pictures nearly
+  // filled the limit, and the web page it had built was left out.
+  const entries = tmp();
+  const picture = (n: number) => Buffer.concat([PNG, Buffer.alloc(300 - PNG.length, n)]);
+  put(entries, "2026-11-30/gemini/meta.json", JSON.stringify({ agent: "gemini" }));
+  for (const n of [1, 2, 3]) put(entries, `2026-11-30/gemini/images/a-old${n}.png`, picture(n));
+  const ws = path.join(tmp(), "workspace");
+  const start = prepareWorkspace({ entriesDir: entries, agent: "gemini", night: "2026-12-01", workspace: ws });
+  put(ws, "images/a-old2.png", picture(9)); // repainted tonight, so it counts as new
+  put(ws, "images/z-new.png", picture(4));
+  put(ws, "index.html", Buffer.alloc(200));
+  put(ws, "make.py", Buffer.alloc(100));
+
+  const out = path.join(tmp(), "out");
+  const r = collectWorkspace({ ...start, workspace: ws, out, maxBytes: 1000, imageExtensions: ["png"] });
+  assert.ok(exists(out, "files/index.html") && exists(out, "files/make.py"));
+  assert.deepEqual(fs.readdirSync(path.join(out, "images")).sort(), ["a-old2.png", "z-new.png"]);
+  assert.deepEqual(r.skipped.map((s) => s.path), ["images/a-old1.png", "images/a-old3.png"]);
+});
+
+test("collect: one huge file doesn't push out tonight's pictures", () => {
+  const ws = tmp();
+  const MB = 1024 * 1024;
+  put(ws, "data.bin", Buffer.alloc(2 * MB));
+  put(ws, "images/new.png", Buffer.concat([PNG, Buffer.alloc(MB)]));
+  const out = path.join(tmp(), "out");
+  const r = collectWorkspace({ workspace: ws, out, manifest: {}, maxBytes: 2.5 * MB, imageExtensions: ["png"] });
+  assert.equal(r.images, 1);
+  assert.deepEqual(r.skipped.map((s) => s.path), ["data.bin"]);
 });
 
 test("copyLog keeps the start and end of a very long log, whole lines only", () => {
@@ -357,12 +432,14 @@ test("buildMeta records facts from the harness and the log", () => {
     test: false,
     summary: summarizeClaudeLog(finishedLog),
     collect: emptyCollect,
+    givenBack: [{ path: "index.html", from: "2026-12-01" }],
     logTruncated: false,
     secretsRedacted: 0,
     redactedFiles: [],
     stderrTail: "",
   });
   assert.equal(meta.status, "completed");
+  assert.deepEqual(meta.given_back, [{ path: "index.html", from: "2026-12-01" }]);
   assert.equal(meta.duration_seconds, 870);
   assert.equal(meta.model_id, "claude-sonnet-5-5");
   assert.equal(meta.cli_version, "2.1.332");

@@ -276,6 +276,7 @@ site shows the change on that night's "Behind the scenes" page.
 | The site's name and one-line description | `lib/site.ts` |
 | Time limit, size limits and the late-run cutoff (only used by GitHub's timer) | `harness/config.json` |
 | The 1:07 a.m. start, the morning check and the nightly review | Scheduled tasks "Start the nightly run", "Morning check" and "Nightly review and merge", at claude.ai/code/routines |
+| Files the harness lost by mistake and puts back in an AI's workspace, once | `harness/give-back.json` |
 | Each AI's tool, model and prices | `agents/<id>.json` |
 | The nightly workflow | `.github/workflows/nightly.yml` |
 | How the harness works | `harness/README.md` |

@@ -1,0 +1,10 @@
+[
+  {
+    "agent": "gemini",
+    "from": "2026-12-22",
+    "paths": [
+      "index.html",
+      "signals.json"
+    ]
+  }
+]

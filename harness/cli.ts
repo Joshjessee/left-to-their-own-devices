@@ -15,7 +15,14 @@ import { parseArgs } from "node:util";
 import { collectWorkspace, copyLog, tailText } from "./lib/collect.ts";
 import { isValidAgentId, isValidDate, readJson, walk, writeJson } from "./lib/files.ts";
 import { buildMeta, summarizeLog, type AgentConfig } from "./lib/meta.ts";
-import { fillPrompt, nightFor, prepareWorkspace, type JournalManifest } from "./lib/prepare.ts";
+import {
+  fillPrompt,
+  nightFor,
+  prepareWorkspace,
+  type GiveBack,
+  type GivenBack,
+  type JournalManifest,
+} from "./lib/prepare.ts";
 import { githubBranchReader, nightInBranches, planNight } from "./lib/plan.ts";
 import { publishNight, pullRequestText } from "./lib/publish.ts";
 import { REDACTED, redactDir, redactText } from "./lib/redact.ts";
@@ -189,14 +196,18 @@ function prepare() {
     agent: agent.id,
     night,
     workspace: need("workspace"),
+    giveBack: readJson<GiveBack[]>(path.join(ROOT, "harness", "give-back.json")),
   });
   fs.mkdirSync(state, { recursive: true });
   writeJson(path.join(state, "manifest.json"), report.manifest);
+  writeJson(path.join(state, "restored-pictures.json"), report.restoredPictures);
+  writeJson(path.join(state, "given-back.json"), report.givenBack);
   const template = fs.readFileSync(path.join(ROOT, "prompts", "nightly.md"), "utf8");
   fs.writeFileSync(path.join(state, "prompt.txt"), fillPrompt(template, timeLimit(test), night));
   console.log(
     `Workspace ready: ${report.journalEntries} journal entries, ${report.restoredFiles} files restored` +
-      (report.restoredFrom ? ` from ${report.restoredFrom}.` : " (first night)."),
+      (report.restoredFrom ? ` from ${report.restoredFrom}.` : " (first night).") +
+      (report.givenBack.length ? ` ${report.givenBack.length} lost files put back.` : ""),
   );
 }
 
@@ -216,6 +227,7 @@ function collect() {
     workspace: need("workspace"),
     out,
     manifest: readJson<JournalManifest>(path.join(state, "manifest.json")),
+    restoredPictures: readJson<Record<string, string>>(path.join(state, "restored-pictures.json")),
     maxBytes: c.max_entry_mb * 1024 * 1024,
     imageExtensions: c.allowed_image_extensions,
   });
@@ -247,6 +259,7 @@ function collect() {
     test,
     summary,
     collect: report,
+    givenBack: readJson<GivenBack[]>(path.join(state, "given-back.json")),
     logTruncated: log.truncated,
     secretsRedacted: scan.total,
     redactedFiles: scan.findings.map((f) => f.file),

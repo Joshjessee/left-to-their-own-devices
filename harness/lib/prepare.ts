@@ -6,6 +6,8 @@
 //                         it actually worked (files/ goes back to the top,
 //                         images/ to ./images/). A night that never got to work
 //                         holds none of its files, so it's passed over.
+//   files we lost         put back once from an earlier night, if the harness
+//                         dropped them by mistake (harness/give-back.json).
 // Sample entries (made-up design tests) are never used.
 
 import crypto from "node:crypto";
@@ -76,12 +78,34 @@ export function pastNights(entriesDir: string, agent: string, night: string): st
 
 export type JournalManifest = Record<string, string>; // "journal/<date>.md" -> sha256
 
+/** Files the harness lost by mistake, to put back once (harness/give-back.json). */
+export type GiveBack = {
+  agent: string;
+  /** The night whose entry holds them. */
+  from: string;
+  /** Where they are in that entry's files/ folder. */
+  paths: string[];
+};
+export type GivenBack = { path: string; from: string };
+
 export type PrepareReport = {
   journalEntries: number;
   restoredFrom: string | null;
   restoredFiles: number;
   manifest: JournalManifest;
+  /** The pictures it starts with: "images/<name>" -> sha256. */
+  restoredPictures: Record<string, string>;
+  /** Lost files put back tonight. Recorded in meta.json, which is how later nights know it's done. */
+  givenBack: GivenBack[];
 };
+
+/** Was this file already put back on one of these nights? */
+function alreadyGivenBack(entriesDir: string, agent: string, nights: string[], item: GivenBack): boolean {
+  return nights.some((d) => {
+    const meta = readJson<{ given_back?: GivenBack[] }>(path.join(entriesDir, d, agent, "meta.json"));
+    return (meta.given_back ?? []).some((g) => g.path === item.path && g.from === item.from);
+  });
+}
 
 export function sha256(file: string): string {
   return crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
@@ -92,6 +116,7 @@ export function prepareWorkspace(opts: {
   agent: string;
   night: string;
   workspace: string;
+  giveBack?: GiveBack[];
 }): PrepareReport {
   const { entriesDir, agent, night, workspace } = opts;
   if (fs.existsSync(workspace) && fs.readdirSync(workspace).length > 0) {
@@ -104,6 +129,7 @@ export function prepareWorkspace(opts: {
 
   // 1. Restore what it left last time.
   let restoredFiles = 0;
+  const restoredPictures: Record<string, string> = {};
   if (latest) {
     const entry = path.join(entriesDir, latest, agent);
     for (const f of walk(path.join(entry, "files"), { skipGenerated: false }).files) {
@@ -116,11 +142,26 @@ export function prepareWorkspace(opts: {
       if (!fs.existsSync(to)) {
         copyPlainFile(f.abs, to);
         restoredFiles++;
+        restoredPictures[`images/${f.rel}`] = sha256(to);
       }
     }
   }
 
-  // 2. Its own journal. Written last, so these are always the real entries.
+  // 2. Put back files the harness lost, once: after a merged night has had
+  //    them, they're the AI's to keep, change or delete. Never replaces a file.
+  const givenBack: GivenBack[] = [];
+  const worked = nights.filter((d) => !neverGotToWork(path.join(entriesDir, d, agent)));
+  for (const { from, paths } of (opts.giveBack ?? []).filter((g) => g.agent === agent && g.from < night)) {
+    for (const rel of paths) {
+      const lost = path.join(entriesDir, from, agent, "files", ...rel.split("/"));
+      const to = path.join(workspace, ...rel.split("/"));
+      if (!isPlainFile(lost) || fs.existsSync(to) || alreadyGivenBack(entriesDir, agent, worked, { path: rel, from })) continue;
+      copyPlainFile(lost, to);
+      givenBack.push({ path: rel, from });
+    }
+  }
+
+  // 3. Its own journal. Written last, so these are always the real entries.
   const manifest: JournalManifest = {};
   const journalDir = path.join(workspace, "journal");
   if (fs.existsSync(journalDir) && !isPlainDir(journalDir)) fs.rmSync(journalDir, { force: true });
@@ -133,5 +174,12 @@ export function prepareWorkspace(opts: {
     manifest[`journal/${d}.md`] = sha256(to);
   }
 
-  return { journalEntries: Object.keys(manifest).length, restoredFrom: latest, restoredFiles, manifest };
+  return {
+    journalEntries: Object.keys(manifest).length,
+    restoredFrom: latest,
+    restoredFiles,
+    manifest,
+    restoredPictures,
+    givenBack,
+  };
 }

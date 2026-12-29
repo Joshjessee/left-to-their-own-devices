@@ -55,6 +55,10 @@ export type Meta = {
   test_run?: boolean;
   skipped_count?: number;
   skipped?: { path: string; reason: string }[];
+  /** Files the harness had lost and put back before this night, and the night each came from. */
+  given_back?: { path: string; from: string }[];
+  /** Files that weren't saved that night, rebuilt later from its session log. */
+  rebuilt_files?: string[];
   log_truncated?: boolean;
   stderr_tail?: string;
   harness_note?: string;
@@ -168,12 +172,23 @@ function findBuild(
   files: FileInfo[],
   images: string[],
   entryText: string,
+  givenBack: NonNullable<Meta["given_back"]>,
 ): Build {
   const isNew = (sub: string, rel: string) =>
     !prevDir || !sameFile(path.join(dir, sub, ...rel.split("/")), path.join(prevDir, sub, ...rel.split("/")));
 
+  // A page the harness put back isn't this night's work unless the AI changed it.
+  const untouched = (rel: string) =>
+    givenBack.some(
+      (g) =>
+        g.path === rel &&
+        isValidDate(g.from) &&
+        sameFile(path.join(dir, "files", ...rel.split("/")), path.join(ENTRIES, g.from, agent, "files", ...rel.split("/"))),
+    );
+
   const pagePaths = files.map((f) => f.path).filter(isWebPage);
-  const pageSplit = splitByNight(pagePaths, new Set(pagePaths.filter((p) => isNew("files", p))), entryText);
+  const newPages = pagePaths.filter((p) => isNew("files", p) && !untouched(p));
+  const pageSplit = splitByNight(pagePaths, new Set(newPages), entryText);
   const imageSplit = splitByNight(images, new Set(images.filter((img) => isNew("images", img))), entryText);
 
   const page = (p: string) => readPage(path.join(dir, "files"), p, agent);
@@ -219,7 +234,17 @@ function loadEntryFromDisk(
 
   // A sample (made-up design test) has nothing real to show.
   const build =
-    meta.sample === true ? NO_BUILD : findBuild(dir, agent, previousEntryDir(date, agent, nights), files, images, entryText ?? "");
+    meta.sample === true
+      ? NO_BUILD
+      : findBuild(
+          dir,
+          agent,
+          previousEntryDir(date, agent, nights),
+          files,
+          images,
+          entryText ?? "",
+          meta.given_back ?? [],
+        );
 
   return {
     date,
