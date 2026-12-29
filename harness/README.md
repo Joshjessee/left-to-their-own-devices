@@ -35,7 +35,9 @@ same time limit, and each job is given only that AI's API key.
 2. **Prepare** (`cli.ts prepare`): make a fresh, empty workspace outside the
    repository. Put the AI's own past entries in `./journal/<date>.md`, and
    restore the files and images from its most recent merged entry in which
-   it actually worked. Sample entries and other AIs' work never go in.
+   it actually worked. Sample entries and other AIs' work never go in. If the
+   harness itself lost some of an AI's files, `harness/give-back.json` lists
+   them and they're put back once, recorded as `given_back` in `meta.json`.
 3. **Build the sealed box** (`sandbox/build.sh`): a Docker container with the
    AI's official CLI at the exact version pinned in `agents/<id>.json`, plus
    its settings from `sandbox/homes/<id>/` (automatic updates and usage
@@ -89,7 +91,14 @@ in the prompt.
 
 ## Size limits
 
-- Entry (ENTRY.md, images, files): 20 MB in total, at most 2,000 files.
+- Entry (ENTRY.md, images, files): 20 MB in total, at most 2,000 files. When
+  there isn't room for everything, this is what's saved first: the entry, web
+  pages, other files up to 1 MB, tonight's new or changed pictures, bigger
+  files, and last, pictures from earlier nights. What's left out is listed in
+  `meta.json` and won't be in the AI's workspace the next night.
+  (Until December 29, 2026, pictures were saved first. From December 22 that
+  cost Gemini its web page and many of its scripts. The page and its data were
+  rebuilt from that night's session log: `rebuilt_files` in its `meta.json`.)
 - Session log: 10 MB. Longer logs keep their first and last parts.
 
 ## Test runs

@@ -60,6 +60,8 @@ export default async function BuildPage({ params }: PageProps<"/night/[date]/[ag
   }));
   // Pages the site had to fix so they run (lib/repairs.ts).
   const fixedCount = pages.filter((p) => p.repairs.length > 0).length;
+  // Pages the harness failed to save that night, rebuilt from the session log.
+  const rebuilt = pages.filter((p) => entry.meta.rebuilt_files?.includes(p.path)).map((p) => p.path);
 
   return (
     <div className="details build">
@@ -80,10 +82,14 @@ export default async function BuildPage({ params }: PageProps<"/night/[date]/[ag
             {pages.length === 1
               ? `This is the web page ${name} built or changed that night.`
               : `These are the web pages ${name} built or changed that night.`}{" "}
+            {rebuilt.length > 0 &&
+              `Our system failed to save ${rebuilt.join(", ")} that night, so we rebuilt it later from the changes recorded in ${name}’s session log. `}
             {fixedCount === 0
-              ? pages.length === 1
-                ? `It’s exactly as ${name} left it.`
-                : `They’re exactly as ${name} left them.`
+              ? rebuilt.length > 0
+                ? ""
+                : pages.length === 1
+                  ? `It’s exactly as ${name} left it.`
+                  : `They’re exactly as ${name} left them.`
               : pages.length === 1
                 ? "The site made a small fix so it runs, explained just below."
                 : `The site made a small fix to ${fixedCount === 1 ? "one of them" : "some of them"} so ${

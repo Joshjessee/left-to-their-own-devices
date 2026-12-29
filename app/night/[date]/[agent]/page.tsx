@@ -205,6 +205,19 @@ export default async function DetailsPage({ params }: PageProps<"/night/[date]/[
         ) : (
           <p className="muted">No files.</p>
         )}
+        {(m.rebuilt_files?.length ?? 0) > 0 && (
+          <p className="small muted">
+            Our system failed to save {m.rebuilt_files?.join(" and ")} that night because of its size limit. We added{" "}
+            {m.rebuilt_files?.length === 1 ? "it" : "them"} later, rebuilt from the changes recorded in the session log.
+          </p>
+        )}
+        {(m.given_back?.length ?? 0) > 0 && (
+          <p className="small muted">
+            {name} started this night with{" "}
+            {m.given_back?.map((g) => `${g.path} (from ${formatDate(g.from)})`).join(" and ")} put back in its workspace.
+            Our system had lost {m.given_back?.length === 1 ? "it" : "them"} to its size limit.
+          </p>
+        )}
         {(m.skipped_count ?? 0) > 0 && (
           <details className="skipped">
             <summary className="small muted">

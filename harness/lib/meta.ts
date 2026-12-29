@@ -5,6 +5,7 @@
 
 import type { CollectReport } from "./collect.ts";
 import type { Skipped } from "./files.ts";
+import type { GivenBack } from "./prepare.ts";
 
 /** List prices in US dollars per million tokens. */
 export type Pricing = {
@@ -407,6 +408,8 @@ export function buildMeta(input: {
   test: boolean;
   summary: LogSummary;
   collect: CollectReport;
+  /** Files the harness had lost and put back before this run (harness/give-back.json). */
+  givenBack?: GivenBack[];
   logTruncated: boolean;
   secretsRedacted: number;
   redactedFiles: string[];
@@ -477,6 +480,7 @@ export function buildMeta(input: {
     images_kept: input.collect.images,
     skipped_count: input.collect.skippedCount,
     ...(skipped.length ? { skipped } : {}),
+    ...(input.givenBack?.length ? { given_back: input.givenBack } : {}),
     ...(input.logTruncated ? { log_truncated: true } : {}),
     ...(input.stderrTail ? { stderr_tail: input.stderrTail } : {}),
     ...(HARNESS_NOTES[status] ? { harness_note: HARNESS_NOTES[status] } : {}),
