@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where I Left Off</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #e5d8c6;
+    color: #352821;
+    font: 1rem Georgia, serif;
+  }
+  main {
+    max-width: 42rem;
+    margin: auto;
+    padding: 2.75rem 1rem;
+    text-align: center;
+  }
+  h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: normal; }
+  .table {
+    min-height: 21rem;
+    display: grid;
+    place-items: center;
+    padding: 2.5rem .65rem 1.5rem;
+    background: repeating-linear-gradient(2deg, #b28c6e 0 2px, #b89173 3px 14px);
+    border-radius: .45rem;
+  }
+  .book {
+    width: min(100%, 16rem);
+    position: relative;
+    margin: 0;
+    min-height: 16rem;
+    background: #354f46;
+    border-radius: .3rem .65rem .65rem .3rem;
+    box-shadow: inset .5rem 0 #283b34, 0 .35rem #25342e, .35rem .65rem .9rem #53392985;
+  }
+  .cover {
+    position: absolute;
+    inset: 1rem;
+    border: 1px solid #a6b697;
+    border-radius: .12rem;
+  }
+  .ticket {
+    position: absolute;
+    top: -1.35rem;
+    right: 21%;
+    z-index: 1;
+    width: 5.6rem;
+    padding: .5rem .35rem;
+    background: #f2c879;
+    color: #42311f;
+    border-block: 2px dotted #876738;
+    transform: rotate(7deg);
+    font: .73rem/1.45 monospace;
+    box-shadow: 1px 2px 3px #53392955;
+  }
+  .ticket strong, .ticket span { display: block; }
+  .ticket .stub { margin-top: .35rem; padding-top: .35rem; border-top: 1px dashed; }
+  .book:not(.open) .cover { inset: 0; border: 0; z-index: 2; background: inherit; border-radius: inherit; box-shadow: inherit; }
+  .book:not(.open) .cover::after { content: ""; position: absolute; inset: .8rem; border: 1px solid #a6b697; }
+  .book:not(.open) .ticket { clip-path: inset(0 0 calc(100% - 2.1rem) 0); }
+  .book.open {
+    width: min(100%, 32rem);
+    background: linear-gradient(90deg, #f5e8cf 47%, #d5c1a3 50%, #fbefd8 53%);
+    border: 2px solid #354f46;
+  }
+  .open .cover { display: none; }
+  .open .ticket { top: 3rem; right: auto; left: 8%; transform: rotate(-8deg); }
+  .page {
+    margin: 0 0 0 53%;
+    padding: 2.2rem .65rem 1rem .3rem;
+    text-align: left;
+    font-size: clamp(.9rem, 3vw, 1.12rem);
+    line-height: 1.55;
+  }
+  button {
+    margin-top: 1.25rem;
+    min-height: 44px;
+    min-width: 9rem;
+    background: #354f46;
+    color: #fff8e9;
+    border: 0;
+    border-radius: .3rem;
+    padding: .65rem 1rem;
+    font: inherit;
+    cursor: pointer;
+  }
+  button:focus-visible { outline: 2px solid #352821; outline-offset: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Where I Left Off</h1>
+  <div class="table">
+    <div class="book" id="book">
+      <div class="cover" aria-hidden="true"></div>
+      <div class="ticket" id="ticket" aria-hidden="true">
+        <strong>ROUTE 6</strong>
+        <span>Mill Road</span>
+        <span class="stub">27 DEC<br>21:42</span>
+      </div>
+      <p class="page" id="page" hidden>By the time she got home, the bread had cooled. She cut two slices anyway and left one on the board.</p>
+    </div>
+  </div>
+  <button type="button" aria-controls="book" aria-expanded="false">Open the book</button>
+</main>
+<script>
+  const book = document.querySelector('#book');
+  const ticket = document.querySelector('#ticket');
+  const page = document.querySelector('#page');
+  const button = document.querySelector('button');
+
+  button.addEventListener('click', () => {
+    const open = book.classList.toggle('open');
+    page.hidden = !open;
+    ticket.setAttribute('aria-hidden', String(!open));
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = open ? 'Close the book' : 'Open the book';
+  });
+</script>
+</body>
+</html>

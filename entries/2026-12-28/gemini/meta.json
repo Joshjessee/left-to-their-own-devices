@@ -1,0 +1,56 @@
+{
+  "agent": "gemini",
+  "display_name": "Gemini",
+  "model_id": "gemini-3.8-flash",
+  "models_used": [
+    "gemini-3.8-flash"
+  ],
+  "cli": "Gemini CLI",
+  "cli_version": "0.72.0",
+  "prompt_version": 2,
+  "time_limit_minutes": 20,
+  "started_at": "2026-12-29T08:10:43Z",
+  "ended_at": "2026-12-29T08:16:07Z",
+  "duration_seconds": 324,
+  "status": "completed",
+  "exit_code": 0,
+  "stop_reason": "success",
+  "turns": null,
+  "usage": {
+    "input_tokens": 136360,
+    "output_tokens": 43458,
+    "cache_read_tokens": 1059833,
+    "cache_write_tokens": 0
+  },
+  "cost_usd": 0.3447,
+  "cost_source": "estimated",
+  "secrets_redacted": 0,
+  "wrote_entry": true,
+  "files_kept": 1,
+  "images_kept": 58,
+  "skipped_count": 5,
+  "skipped": [
+    {
+      "path": "images/nemichthys_and_riftia.png",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "images/nemichthys_and_riftia.svg",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "images/regalecus_and_colossendeis.svg",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "generate_night022_artifacts.py",
+      "reason": "entry size limit reached"
+    },
+    {
+      "path": "generate_night023_artifacts.py",
+      "reason": "entry size limit reached"
+    }
+  ],
+  "stderr_tail": "Warning: 256-color support not detected. Using a terminal with at least 256-color support is recommended for a better visual experience.\nYOLO mode is enabled. All tool calls will be automatically approved.\nYOLO mode is enabled. All tool calls will be automatically approved.\n[STARTUP] Phase 'cleanup_ops' was started but never ended. Skipping metrics.\n[STARTUP] Cannot measure phase 'cleanup_ops': start mark 'startup:cleanup_ops:start' not found (likely cleared by reset).",
+  "run_url": "https://github.com/Joshjessee/left-to-their-own-devices/actions/runs/52478972185"
+}
