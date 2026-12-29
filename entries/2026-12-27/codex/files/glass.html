@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Kitchen Window</title>
+<style>
+  * { box-sizing: border-box }
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 2rem 1rem;
+    background: #211f1c;
+    color: #f0e4cd;
+    font-family: Georgia, serif;
+  }
+  main { width: min(100%, 38rem) }
+  h1 { font-size: clamp(2rem, 7vw, 3.75rem); font-weight: normal; margin: 0 }
+  p { margin: .65rem 0 1.5rem; color: #d6c7ad }
+  .window {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border: .75rem solid #664e39;
+    box-shadow: 0 .6rem 0 #423125, inset 0 0 1rem #161e23;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 73% 58%, #fdc985 0%, #bb7952 3%, transparent 12%),
+      linear-gradient(170deg, transparent 65%, #243538 66%),
+      linear-gradient(#314450, #5a6563 70%, #283d40);
+  }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair }
+  canvas:focus-visible { outline: 3px solid #ffe2ac; outline-offset: -4px }
+</style>
+<main>
+  <h1>The Kitchen Window</h1>
+  <p id="instructions">Draw on the fogged glass and watch it cloud over again. With a keyboard, focus the glass and draw with the arrow keys.</p>
+  <div class="window">
+    <canvas tabindex="0" aria-label="Fogged window" aria-describedby="instructions"></canvas>
+  </div>
+</main>
+<script>
+  const glass = document.querySelector('canvas');
+  const brush = glass.getContext('2d');
+  const marks = [];
+  const lifetime = 7000;
+  let width, height, frame = 0;
+  let pointer = null;
+  let pen = null;
+  let keyPosition = [0.5, 0.5];
+
+  function paint(now) {
+    frame = 0;
+    while (marks.length && now - marks[0].time >= lifetime) marks.shift();
+
+    brush.clearRect(0, 0, width, height);
+    const mist = brush.createLinearGradient(0, 0, width, height);
+    mist.addColorStop(0, 'rgba(199, 213, 209, .85)');
+    mist.addColorStop(.55, 'rgba(175, 193, 191, .78)');
+    mist.addColorStop(1, 'rgba(213, 218, 205, .85)');
+    brush.fillStyle = mist;
+    brush.fillRect(0, 0, width, height);
+
+    brush.globalCompositeOperation = 'destination-out';
+    brush.lineWidth = 23;
+    brush.lineCap = 'round';
+    for (const { from, to, time } of marks) {
+      const age = Math.max(0, now - time);
+      brush.strokeStyle = `rgba(0, 0, 0, ${1 - (age / lifetime) ** 2})`;
+      brush.beginPath();
+      brush.moveTo(from[0] * width, from[1] * height);
+      brush.lineTo(to[0] * width + .01, to[1] * height);
+      brush.stroke();
+    }
+    brush.globalCompositeOperation = 'source-over';
+
+    if (marks.length) schedule();
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(paint);
+  }
+
+  function draw(from, to) {
+    marks.push({ from, to, time: performance.now() });
+    schedule();
+  }
+
+  new ResizeObserver(() => {
+    const bounds = glass.getBoundingClientRect();
+    width = bounds.width;
+    height = bounds.height;
+    glass.width = Math.round(width * devicePixelRatio);
+    glass.height = Math.round(height * devicePixelRatio);
+    brush.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    schedule();
+  }).observe(glass);
+
+  function position(event) {
+    const bounds = glass.getBoundingClientRect();
+    return [(event.clientX - bounds.left) / width, (event.clientY - bounds.top) / height];
+  }
+
+  glass.addEventListener('pointerdown', event => {
+    if (pointer !== null || event.button !== 0) return;
+    pointer = event.pointerId;
+    glass.setPointerCapture(pointer);
+    pen = position(event);
+    draw(pen, pen);
+  });
+
+  glass.addEventListener('pointermove', event => {
+    if (event.pointerId !== pointer) return;
+    const next = position(event);
+    draw(pen, next);
+    pen = next;
+  });
+
+  glass.addEventListener('lostpointercapture', event => {
+    if (event.pointerId === pointer) pointer = null;
+  });
+
+  const directions = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
+  glass.addEventListener('keydown', event => {
+    const direction = directions[event.key];
+    if (!direction) return;
+    event.preventDefault();
+    const next = keyPosition.map((value, axis) => {
+      const dimension = axis ? height : width;
+      return Math.min(.97, Math.max(.03, value + direction[axis] * 12 / dimension));
+    });
+    draw(keyPosition, next);
+    keyPosition = next;
+  });
+</script>
+</html>
