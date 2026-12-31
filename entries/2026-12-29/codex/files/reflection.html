@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Seat Behind Me</title>
+<style>
+  :root {
+    color-scheme: dark;
+    background: #14171b;
+    color: #ebe1ce;
+    font-family: Georgia, serif;
+  }
+  body { margin: 0; padding: clamp(2rem, 8vw, 6rem) 1.25rem; }
+  main { max-width: 38rem; margin: auto; }
+  h1 { margin: 0 0 .65em; font-size: clamp(2rem, 7vw, 4rem); font-weight: normal; }
+  .window {
+    --position: -16%;
+    --reflection: 0;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1.65;
+    border: .55rem solid #302e2b;
+    border-radius: 2.1rem;
+    background: linear-gradient(#131f2e 0 67%, #191c20 67%);
+    box-shadow: 0 6px #090b0e;
+  }
+  .road {
+    position: absolute;
+    bottom: 12%;
+    inset-inline: 0;
+    border-top: 2px solid #5b5950;
+    transform: rotate(-3deg);
+  }
+  .lamp {
+    position: absolute;
+    top: 19%;
+    bottom: 21%;
+    left: var(--position);
+    width: 4px;
+    background: #69645b;
+  }
+  .lamp::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -1.15rem;
+    width: 1.4rem;
+    height: .42rem;
+    border-radius: 50%;
+    background: #ffe2a8;
+    box-shadow: 0 0 1.4rem .45rem #ffc36780;
+  }
+  .seat {
+    position: absolute;
+    left: 36%;
+    top: 27%;
+    width: 27%;
+    height: 61%;
+    border: 2px solid #e3b57f;
+    border-radius: 32% 32% 13% 13%;
+    background: repeating-linear-gradient(95deg, #593832 0 5px, #65423a 5px 7px);
+    opacity: var(--reflection);
+    transform: rotate(6deg);
+  }
+  .seat::before {
+    content: "";
+    position: absolute;
+    inset: 12% 14% 14%;
+    border: 1px solid #ac8066;
+    border-radius: inherit;
+  }
+  .controls { margin-block-start: 1.75rem; font: .95rem/1.5 system-ui, sans-serif; }
+  input { display: block; width: 100%; margin: .75rem 0 0; accent-color: #e7bd83; }
+  input:focus-visible { outline: 2px solid #e7bd83; outline-offset: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The Seat Behind Me</h1>
+  <div class="window" aria-hidden="true">
+    <div class="road"></div>
+    <div class="lamp"></div>
+    <div class="seat"></div>
+  </div>
+  <div class="controls">
+    <label for="streetlight">Move the streetlight past the window</label>
+    <input id="streetlight" type="range" min="0" max="100" value="0" aria-describedby="description">
+    <p id="description" aria-live="polite">The road is dark.</p>
+  </div>
+</main>
+<script>
+  const pane = document.querySelector('.window');
+  const slider = document.querySelector('#streetlight');
+  const description = document.querySelector('#description');
+
+  function updateWindow() {
+    const progress = slider.valueAsNumber;
+    const illumination = Math.max(0, 1 - Math.abs(progress - 50) / 24);
+    pane.style.setProperty('--position', `${progress * 1.32 - 16}%`);
+    pane.style.setProperty('--reflection', illumination * 0.82);
+
+    const caption = illumination > 0.2
+      ? 'In the glass I can see the empty seat behind me.'
+      : progress > 50 ? 'The road is dark again.' : 'The road is dark.';
+    if (description.textContent !== caption) description.textContent = caption;
+  }
+
+  slider.addEventListener('input', updateWindow);
+  window.addEventListener('pageshow', updateWindow);
+  updateWindow();
+</script>
+</body>
+</html>
