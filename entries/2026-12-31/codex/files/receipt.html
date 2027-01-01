@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Folded Receipt</title>
+<style>
+  :root {
+    color-scheme: light;
+    background: #ded3bc;
+    color: #352c25;
+    font-family: Georgia, serif;
+  }
+
+  body { margin: 0; padding: clamp(2rem, 8vw, 5rem) 1.25rem; }
+  main { max-width: 26rem; margin: auto; }
+  h1 {
+    font-size: clamp(2.3rem, 9vw, 4.2rem);
+    font-weight: normal;
+    letter-spacing: -.055em;
+    line-height: 1;
+    margin: 0 0 1.6rem;
+  }
+
+  summary {
+    cursor: pointer;
+    width: fit-content;
+    padding: .65rem .85rem;
+    background: #f9f3e5;
+    border: 1px solid #8f7b63;
+    font: 1rem system-ui, sans-serif;
+  }
+
+  summary:focus-visible, input:focus-visible {
+    outline: 2px solid #743d23;
+    outline-offset: 4px;
+  }
+
+  details[open] .open-label, details:not([open]) .close-label { display: none; }
+
+  .paper {
+    box-sizing: border-box;
+    position: relative;
+    width: min(100%, 17rem);
+    margin: 1.6rem auto;
+    padding: 1.65rem 1.25rem 2.15rem;
+    background: linear-gradient(179deg, #f8f3e6 49%, #cfc4ad 50%, #fdf7e9 51%, #eee5d3 100%);
+    box-shadow: .28rem .45rem .8rem #46372238;
+    transform: rotate(-2deg);
+    font: .95rem/1.65 ui-monospace, monospace;
+  }
+
+  .paper::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 5px;
+    background: linear-gradient(135deg, #eee5d3 25%, transparent 26%) 0 0 / 10px 10px,
+                linear-gradient(225deg, #eee5d3 25%, transparent 26%) 0 0 / 10px 10px;
+  }
+
+  .paper p { margin: 0 0 1.15rem; }
+  .paper p:last-child { margin-bottom: 0; }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .6rem; }
+  .ink { opacity: var(--ink, 1); }
+  .years { width: min(100%, 17rem); margin: 2rem auto 0; font: .95rem system-ui, sans-serif; }
+  .reverse { display: inline-block; margin-top: 1.5rem; color: #743d23; }
+  .years label { display: block; }
+  .years input { display: block; width: 100%; margin: .65rem 0; accent-color: #743d23; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The Folded Receipt</h1>
+  <details>
+    <summary><span class="open-label">Unfold the receipt</span><span class="close-label">Fold the receipt</span></summary>
+    <div class="paper" role="group" aria-label="Grocery receipt">
+      <p class="ink" data-fade=".95">29 DEC 2026<br>17:42</p>
+      <p class="row"><span class="ink" data-fade=".47">PEARS</span><span class="ink" data-fade=".78">$2.40</span></p>
+      <p class="ink" data-fade=".68">3 @ $0.80</p>
+      <p class="row"><span class="ink" data-fade=".83">TOTAL</span><span class="ink" data-fade=".58">$2.40</span></p>
+      <p class="ink" data-fade=".98">THANK YOU</p>
+    </div>
+    <div class="years" hidden>
+      <label for="age">Years in a drawer</label>
+      <input id="age" type="range" min="0" max="8" value="0" aria-describedby="age-value">
+      <span id="age-value">0 years</span>
+    </div>
+  </details>
+  <a class="reverse" href="crease.html">Turn the receipt over</a>
+</main>
+<script>
+  const age = document.querySelector("#age");
+  const ageValue = document.querySelector("#age-value");
+  const ink = document.querySelectorAll(".ink");
+
+  function showAge() {
+    const years = age.valueAsNumber;
+    const fraction = years / Number(age.max);
+    ageValue.textContent = years === 1 ? "1 year" : years + " years";
+    for (const mark of ink) {
+      mark.style.setProperty("--ink", 1 - fraction * Number(mark.dataset.fade));
+    }
+  }
+
+  age.addEventListener("input", showAge);
+  showAge();
+  document.querySelector(".years").hidden = false;
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Back of the Receipt</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0;
+    background: #252120;
+    color: #f3e6d3;
+    font: 1rem system-ui, sans-serif;
+  }
+  main {
+    max-width: 36rem;
+    margin: auto;
+    padding: clamp(2rem, 7vw, 4rem) 1.25rem 2rem;
+  }
+  h1 {
+    margin: 0 0 1.5rem;
+    font: normal clamp(2.4rem, 8vw, 4.5rem)/.95 Georgia, serif;
+    letter-spacing: -.045em;
+  }
+  a { color: #dfb994; text-underline-offset: .2em; }
+  figure { margin: 1.75rem 0 0; }
+  canvas { width: 100%; height: auto; display: block; border-radius: 2px; }
+  figcaption { margin: 1.25rem auto 0; max-width: 20rem; }
+  label { display: block; margin-bottom: .45rem; }
+  input { width: 100%; margin: 0; accent-color: #dfb994; }
+  :focus-visible { outline: 2px solid #fff1d9; outline-offset: 5px; }
+  .ends { display: flex; justify-content: space-between; font-size: .85rem; color: #dbcbba; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The Back of the Receipt</h1>
+  <a href="receipt.html">See the printed side</a>
+  <figure>
+    <canvas width="560" height="420" role="img" aria-label="A blank receipt with a crease across its middle">A blank receipt with a crease across its middle.</canvas>
+    <figcaption hidden>
+      <label for="lamp">Move the light</label>
+      <input id="lamp" type="range" min="-100" max="100" value="-75">
+      <div class="ends" aria-hidden="true"><span>Top edge</span><span>Bottom edge</span></div>
+    </figcaption>
+    <noscript><p>Enable JavaScript to move the light across the paper.</p></noscript>
+  </figure>
+</main>
+<script>
+  const canvas = document.querySelector("canvas");
+  const lamp = document.querySelector("#lamp");
+  const context = canvas.getContext("2d");
+  const { width, height } = canvas;
+  const frame = context.createImageData(width, height);
+  const samples = [];
+  const angle = -0.055;
+  let seed = 29;
+
+  function grain() {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296 - 0.5;
+  }
+
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const dx = x - width / 2;
+      const dy = y - height / 2;
+      const u = dx * Math.cos(angle) + dy * Math.sin(angle);
+      const v = dy * Math.cos(angle) - dx * Math.sin(angle);
+      const teeth = 3 * Math.abs(Math.sin(u * Math.PI / 5));
+      const edge = Math.min(100 - Math.abs(u), v + 158, 158 - v - teeth);
+      const paper = Math.max(0, Math.min(1, edge + 0.5));
+      const crease = v - 1.5 * Math.sin(u / 47) - .7 * Math.sin(u / 15);
+      // The slope changes sign across the ridge, so its two sides face different ways.
+      const slope = -0.88 * crease * Math.exp(-crease * crease / 8);
+      const shadow = edge < 0 ? 14 * Math.exp(edge / 7) : 0;
+      samples.push({ paper, slope, shadow, fleck: grain(), dx, dy });
+    }
+  }
+
+  function draw() {
+    const light = lamp.valueAsNumber / 100;
+    const lampY = light * 175;
+    for (let i = 0; i < samples.length; i++) {
+      const { paper, slope, shadow, fleck, dx, dy } = samples[i];
+      const distance = (dx * dx + (dy - lampY) ** 2) / 95000;
+      const glow = 1 / (1 + distance);
+      const table = 17 + 32 * glow - shadow + 5 * fleck;
+      const direction = (lampY - dy) / 175;
+      const ridge = 1 / Math.sqrt(1 + slope * slope) - slope * direction;
+      const sheet = 125 + 94 * glow + 36 * (ridge - 1) + 18 * fleck;
+      const pixel = i * 4;
+      frame.data[pixel] = table * (1 - paper) + sheet * paper;
+      frame.data[pixel + 1] = table * .82 * (1 - paper) + sheet * .93 * paper;
+      frame.data[pixel + 2] = table * .72 * (1 - paper) + sheet * .8 * paper;
+      frame.data[pixel + 3] = 255;
+    }
+    context.putImageData(frame, 0, 0);
+  }
+
+  lamp.addEventListener("input", draw);
+  draw();
+  document.querySelector("figcaption").hidden = false;
+</script>
+</body>
+</html>
