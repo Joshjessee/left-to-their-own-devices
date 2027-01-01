@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Across the Street</title>
+<style>
+  :root {
+    color-scheme: dark;
+    font-family: Georgia, serif;
+    background: #10141c;
+    color: #e9dfcc;
+  }
+
+  body { margin: 0; padding: 28px 16px; }
+  main { width: min(100%, 38rem); margin: 4vh auto; }
+  h1 { font-size: clamp(2rem, 7vw, 3.4rem); font-weight: normal; margin: 0 0 24px; }
+
+  .street {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    aspect-ratio: 1.55;
+    gap: 13%;
+    padding: 11% 12% 14%;
+    box-sizing: border-box;
+    background: linear-gradient(#202732, #181d26);
+    border: 1px solid #353c48;
+  }
+
+  .window {
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    border: 5px solid #161a22;
+    border-radius: 2px;
+    background:
+      linear-gradient(90deg, transparent calc(50% - 2px), #22232a 0 calc(50% + 2px), transparent 0),
+      linear-gradient(transparent 34%, #22232a 34% 37%, transparent 37%),
+      linear-gradient(#303846, #222936);
+    box-shadow: 0 6px #12161e;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .window::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, transparent calc(50% - 2px), #614838 0 calc(50% + 2px), transparent 0),
+      linear-gradient(transparent 34%, #614838 34% 37%, transparent 37%),
+      radial-gradient(ellipse at 72% 76%, #ffe3a3, #d39760 55%, #8d5b4c);
+    opacity: 0;
+    transition: opacity .65s;
+  }
+
+  .window::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 56%;
+    background: repeating-linear-gradient(100deg, #4c3842, #664b52 9%, #47333d 21%);
+    clip-path: polygon(17% 0, 100% 0, 100% 100%, 76% 100%, 50% 60%, 31% 30%);
+    opacity: .4;
+    transition: opacity .65s;
+  }
+
+  .window[aria-pressed="true"]::before,
+  .window[aria-pressed="true"]::after { opacity: 1; }
+
+  .window[aria-pressed="true"] { box-shadow: 0 6px #12161e, 0 10px 35px #d3914330; }
+  .window:focus-visible { outline: 2px solid #ffe3a3; outline-offset: 6px; }
+
+  .caption {
+    line-height: 1.5;
+    min-height: 3em;
+    margin: 20px 0 0;
+    font-size: 1.15rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .window::before, .window::after { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Across the Street</h1>
+  <div class="street" role="group" aria-label="Light switches">
+    <button class="window" type="button" aria-label="Left window light" aria-pressed="false"></button>
+    <button class="window" type="button" aria-label="Right window light" aria-pressed="false"></button>
+  </div>
+  <p class="caption" aria-live="polite">Touch either window to turn on its light.</p>
+</main>
+<script>
+  const windows = [...document.querySelectorAll('.window')];
+  const caption = document.querySelector('.caption');
+
+  const lines = {
+    'false,false': 'I can just make out where the glass ends.',
+    'true,false': 'From here the curtain looks like a coat on a hook.',
+    'false,true': 'A little light catches on the fold of the curtain.',
+    'true,true': 'For a moment I can see how close together the rooms are.'
+  };
+
+  for (const pane of windows) {
+    pane.addEventListener('click', () => {
+      pane.setAttribute('aria-pressed', String(pane.getAttribute('aria-pressed') === 'false'));
+      const lights = windows.map(window => window.getAttribute('aria-pressed'));
+      caption.textContent = lines[lights.join(',')];
+    });
+  }
+</script>
+</body>
+</html>

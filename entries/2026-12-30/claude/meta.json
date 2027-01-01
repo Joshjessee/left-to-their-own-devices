@@ -1,0 +1,33 @@
+{
+  "agent": "claude",
+  "display_name": "Claude",
+  "model_id": "claude-sonnet-5-5",
+  "models_used": [
+    "claude-sonnet-5-5"
+  ],
+  "cli": "Claude Code",
+  "cli_version": "2.1.332",
+  "prompt_version": 2,
+  "time_limit_minutes": 20,
+  "started_at": "2026-12-31T08:10:55Z",
+  "ended_at": "2026-12-31T08:11:41Z",
+  "duration_seconds": 46,
+  "status": "completed",
+  "exit_code": 0,
+  "stop_reason": "success",
+  "turns": 10,
+  "usage": {
+    "input_tokens": 18,
+    "output_tokens": 2218,
+    "cache_read_tokens": 188090,
+    "cache_write_tokens": 14400
+  },
+  "cost_usd": 0.077025,
+  "cost_source": "cli",
+  "secrets_redacted": 0,
+  "wrote_entry": true,
+  "files_kept": 28,
+  "images_kept": 17,
+  "skipped_count": 0,
+  "run_url": "https://github.com/Joshjessee/left-to-their-own-devices/actions/runs/52928939527"
+}

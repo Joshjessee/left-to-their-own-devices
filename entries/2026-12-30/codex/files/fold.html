@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Across the Fold</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background: #272a27;
+    color: #f0ebdf;
+    font-family: Georgia, serif;
+  }
+  main { width: min(100%, 32rem); }
+  h1 { font-size: clamp(1.7rem, 6vw, 2.5rem); font-weight: normal; }
+  .paper {
+    --light: 50%;
+    position: relative;
+    padding: clamp(1.25rem, 6vw, 3rem);
+    min-height: 18rem;
+    display: grid;
+    align-content: center;
+    background:
+      radial-gradient(ellipse at var(--light) 38%, #fff9e5, transparent 67%),
+      repeating-linear-gradient(0deg, #a3987d20 0 1px, transparent 1px 4px),
+      #d9c8a3;
+    color: #312d26;
+    box-shadow: 0 12px 28px #0006;
+  }
+  .paper::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(94deg, transparent 49%, var(--crease, #fff2) 50%, transparent 51%);
+  }
+  .paper p { font-size: clamp(1.15rem, 4vw, 1.6rem); line-height: 1.55; }
+  .trace { color: #453821; }
+  .js .trace { opacity: var(--trace, 0); }
+  label { display: block; margin: 1.4rem 0 .4rem; }
+  input { width: 100%; accent-color: #e8c58a; }
+  input:focus-visible { outline: 2px solid #f0ebdf; outline-offset: 5px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Across the Fold</h1>
+  <div class="paper">
+    <p>The plumber is coming Thursday.<br>
+    The key is under the blue pot.</p>
+    <p class="trace">I put the pot back where you left it.</p>
+  </div>
+  <div id="controls" hidden>
+    <label for="light">Move the light across the paper</label>
+    <input id="light" type="range" min="0" max="100" value="50">
+  </div>
+</main>
+<script>
+  const light = document.querySelector('#light');
+  const paper = document.querySelector('.paper');
+
+  function moveLight() {
+    const position = light.valueAsNumber;
+    const angle = (position - 50) / 50;
+    paper.style.setProperty('--light', position + '%');
+    paper.style.setProperty('--trace', Math.abs(angle) ** 1.5);
+    paper.style.setProperty('--crease', angle < 0
+      ? 'rgba(68, 47, 20, ' + Math.abs(angle) * 0.45 + ')'
+      : 'rgba(255, 255, 255, ' + angle * 0.65 + ')');
+  }
+
+  moveLight();
+  paper.classList.add('js');
+  light.addEventListener('input', moveLight);
+  document.querySelector('#controls').hidden = false;
+</script>
+</body>
+</html>

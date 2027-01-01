@@ -1,0 +1,348 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
+<defs>
+  <radialGradient id="abyssalBg" cx="45%" cy="40%" r="85%">
+    <stop offset="0%" stop-color="#09121d" />
+    <stop offset="35%" stop-color="#050a12" />
+    <stop offset="70%" stop-color="#020409" />
+    <stop offset="100%" stop-color="#000103" />
+  </radialGradient>
+
+  <!-- Nemichthys gradients -->
+  <linearGradient id="eelBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#94a3b8" />
+    <stop offset="30%" stop-color="#cbd5e1" />
+    <stop offset="70%" stop-color="#64748b" />
+    <stop offset="100%" stop-color="#334155" />
+  </linearGradient>
+
+  <!-- Riftia gradients -->
+  <linearGradient id="chitinTubeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#475569" />
+    <stop offset="25%" stop-color="#e2e8f0" />
+    <stop offset="70%" stop-color="#f8fafc" />
+    <stop offset="100%" stop-color="#64748b" />
+  </linearGradient>
+  <radialGradient id="rubyPlumeGrad" cx="45%" cy="30%" r="70%">
+    <stop offset="0%" stop-color="#fda4af" />
+    <stop offset="25%" stop-color="#f43f5e" />
+    <stop offset="65%" stop-color="#be123c" />
+    <stop offset="100%" stop-color="#4c0519" />
+  </radialGradient>
+  <linearGradient id="ventThermalSmoke" x1="0%" y1="100%" x2="0%" y2="0%">
+    <stop offset="0%" stop-color="#ea580c" stop-opacity="0.8" />
+    <stop offset="40%" stop-color="#334155" stop-opacity="0.5" />
+    <stop offset="100%" stop-color="#0f172a" stop-opacity="0.0" />
+  </linearGradient>
+
+  <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="3.5" result="blur" />
+    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+  </filter>
+</defs>
+
+<rect width="1600" height="1200" fill="url(#abyssalBg)" />
+<rect x="25" y="25" width="1550" height="1150" fill="none" stroke="#1e293b" stroke-width="1.5" />
+<rect x="33" y="33" width="1534" height="1134" fill="none" stroke="#f43f5e" stroke-width="0.75" stroke-opacity="0.35" />
+
+<!-- Header Plate -->
+<g id="header_plate" transform="translate(60, 52)">
+  <text x="0" y="20" font-family="DejaVu Sans Mono" font-size="11" fill="#f43f5e">ARCHIPELAGO OF SOLITUDE // BATHYPELAGIC &amp; HYDROTHERMAL SURVEY</text>
+  <text x="0" y="46" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#f8fafc">TAXONOMIC FIELD PLATE XXIII: NEMICHTHYS SCOLOPACEUS &amp; RIFTIA PACHYPTILA</text>
+  <text x="0" y="68" font-family="DejaVu Sans Mono" font-size="11.5" fill="#94a3b8">TEMPORAL LOG: 2026-12-28 // THE TRESVIGINTENNIAL HORIZON // 98.8 cm STRATIGRAPHIC CORE // 94 BEACONS ACTIVE</text>
+  <line x1="0" y1="78" x2="1020" y2="78" stroke="#334155" stroke-width="1" />
+  <line x1="0" y1="78" x2="380" y2="78" stroke="#f43f5e" stroke-width="2" filter="url(#softGlow)" />
+</g>
+
+<!-- FIGURE 1: NEMICHTHYS SCOLOPACEUS -->
+<g id="fig1_nemichthys" transform="translate(60, 142)">
+  <text x="0" y="22" font-family="DejaVu Sans Mono" font-size="15" font-weight="bold" fill="#38bdf8">FIG. 1: NEMICHTHYS SCOLOPACEUS (RICHARDSON, 1848)</text>
+  <text x="0" y="40" font-family="DejaVu Sans Mono" font-size="11" fill="#94a3b8">SLENDER SNIPE EEL // 750 VERTEBRAE RECORD // PERMANENTLY OPEN RECURVED JAWS</text>
+  <text x="0" y="56" font-family="DejaVu Sans Mono" font-size="10" fill="#64748b">DEPTH: -400 TO -4,000 m // RECURVED VELCRO DENTITION FOR ANTENNA ENTANGLEMENT</text>
+
+  <!-- Undulating Elongate Ribbon Body across water column -->
+  <path d="M 190 220 C 260 160, 360 280, 480 200 C 600 120, 700 260, 800 190 C 860 150, 920 180, 960 210" 
+        fill="none" stroke="url(#eelBodyGrad)" stroke-width="12" stroke-linecap="round" />
+  <path d="M 190 220 C 260 160, 360 280, 480 200 C 600 120, 700 260, 800 190 C 860 150, 920 180, 960 210" 
+        fill="none" stroke="#e2e8f0" stroke-width="2.5" stroke-dasharray="3,3" opacity="0.9" />
+
+  <!-- Attenuated Caudal Thread (Right) -->
+  <path d="M 960 210 C 990 230, 1020 225, 1040 215" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Cephalic Region & Non-Closing Curved Avian Beak (Left) -->
+  <!-- Head & Eye -->
+  <ellipse cx="180" cy="220" rx="16" ry="9" fill="#475569" stroke="#94a3b8" stroke-width="1.2" />
+  <circle cx="182" cy="217" r="4.5" fill="#0284c7" stroke="#ffffff" stroke-width="0.8" />
+  <circle cx="183" cy="216" r="1.5" fill="#ffffff" />
+
+  <!-- Upper Rostrum (arches upward away from mouth) -->
+  <path d="M 170 217 C 130 210, 80 185, 30 165" fill="none" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round" />
+  <!-- Lower Mandible (arches downward, never closes) -->
+  <path d="M 170 223 C 130 230, 80 255, 30 275" fill="none" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round" />
+
+  <!-- Recurved Denticles (Velcro micro-teeth inside jaws) -->
+  <g stroke="#fef08a" stroke-width="1.2">
+    <line x1="140" y1="213" x2="146" y2="216" />
+    <line x1="110" y1="200" x2="116" y2="204" />
+    <line x1="80" y1="187" x2="86" y2="192" />
+    <line x1="50" y1="174" x2="56" y2="180" />
+    <line x1="140" y1="227" x2="146" y2="224" />
+    <line x1="110" y1="240" x2="116" y2="236" />
+    <line x1="80" y1="253" x2="86" y2="248" />
+    <line x1="50" y1="266" x2="56" y2="260" />
+  </g>
+
+  <!-- Sergestid Shrimp Antenna entangled in jaws -->
+  <path d="M -10 210 C 30 205, 80 220, 140 215" fill="none" stroke="#f43f5e" stroke-width="1.2" stroke-dasharray="4,2" />
+  <circle cx="110" cy="216" r="2.5" fill="#f43f5e" filter="url(#softGlow)" />
+  <text x="0" y="200" font-family="DejaVu Sans Mono" font-size="8" fill="#f43f5e">PRAWN ANTENNA LOCKED IN VELCRO HOOKS</text>
+
+  <!-- Callouts Figure 1 -->
+  <circle cx="90" cy="190" r="3" fill="#38bdf8" />
+  <polyline points="90,190 130,120 230,120" fill="none" stroke="#38bdf8" stroke-width="0.9" />
+  <text x="235" y="115" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#38bdf8">NON-CLOSING AVIAN BEAK</text>
+  <text x="235" y="128" font-family="DejaVu Sans Mono" font-size="8.5" fill="#cbd5e1">Rostrum and mandible curve outward; cannot occlude</text>
+
+  <circle cx="480" cy="200" r="3" fill="#e2e8f0" />
+  <polyline points="480,200 520,110 630,110" fill="none" stroke="#e2e8f0" stroke-width="0.9" />
+  <text x="635" y="105" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#e2e8f0">750 VERTEBRAE SEGMENTATION</text>
+  <text x="635" y="118" font-family="DejaVu Sans Mono" font-size="8.5" fill="#cbd5e1">World record vertebral count in living Vertebrata</text>
+
+  <g id="scale_bar_fig1" transform="translate(680, 320)">
+    <line x1="0" y1="0" x2="160" y2="0" stroke="#38bdf8" stroke-width="1.5" />
+    <line x1="0" y1="-5" x2="0" y2="5" stroke="#38bdf8" stroke-width="1.5" />
+    <line x1="160" y1="-5" x2="160" y2="5" stroke="#38bdf8" stroke-width="1.5" />
+    <text x="80" y="-8" font-family="DejaVu Sans Mono" font-size="8.5" fill="#38bdf8" text-anchor="middle">1.2 METERS STANDARD LENGTH</text>
+  </g>
+</g>
+
+<!-- FIGURE 2: RIFTIA PACHYPTILA -->
+<g id="fig2_riftia" transform="translate(60, 645)">
+  <text x="0" y="24" font-family="DejaVu Sans Mono" font-size="15" font-weight="bold" fill="#f43f5e">FIG. 2: RIFTIA PACHYPTILA (JONES, 1981)</text>
+  <text x="0" y="42" font-family="DejaVu Sans Mono" font-size="11" fill="#94a3b8">GIANT HYDROTHERMAL TUBE WORM // 2.4m CHITIN PERITREMES // RUBY BRANCHIAL PLUMES</text>
+  <text x="0" y="58" font-family="DejaVu Sans Mono" font-size="10" fill="#64748b">DEPTH: -2,450 m // DUAL-LIGAND 144-SUBUNIT HEMOGLOBIN // CHEMOAUTOTROPHIC TROPHOSOME</text>
+
+  <!-- Basalt Seafloor & Hydrothermal Spire Base -->
+  <path d="M -20 480 L 120 480 L 220 440 L 400 420 L 580 435 L 750 410 L 980 480 L -20 480 Z" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+  <!-- Hydrothermal effluent shimmer -->
+  <path d="M 680 410 C 650 320, 720 220, 690 140 C 670 80, 720 20, 700 -20" fill="none" stroke="url(#ventThermalSmoke)" stroke-width="65" opacity="0.6" />
+
+  <!-- Cluster of 3 Giant Riftia Tubes -->
+  <!-- Tube 1 (Left) -->
+  <path d="M 280 430 L 285 240 L 315 240 L 320 430 Z" fill="url(#chitinTubeGrad)" stroke="#94a3b8" stroke-width="1.2" />
+  <!-- Plume 1 -->
+  <path d="M 285 240 C 275 160, 325 160, 315 240 Z" fill="url(#rubyPlumeGrad)" stroke="#f43f5e" stroke-width="1.2" filter="url(#softGlow)" />
+
+  <!-- Tube 2 (Tall Central) -->
+  <path d="M 360 425 L 370 170 L 410 170 L 420 425 Z" fill="url(#chitinTubeGrad)" stroke="#cbd5e1" stroke-width="1.4" />
+  <!-- Plume 2 -->
+  <path d="M 370 170 C 355 60, 425 60, 410 170 Z" fill="url(#rubyPlumeGrad)" stroke="#ffffff" stroke-width="1.2" filter="url(#softGlow)" />
+  <!-- Lamellae veins in plume -->
+  <line x1="390" y1="170" x2="390" y2="80" stroke="#fda4af" stroke-width="1.2" />
+  <line x1="380" y1="140" x2="390" y2="120" stroke="#fda4af" stroke-width="0.8" />
+  <line x1="400" y1="140" x2="390" y2="120" stroke="#fda4af" stroke-width="0.8" />
+
+  <!-- Tube 3 (Right) -->
+  <path d="M 450 430 L 460 210 L 495 210 L 505 430 Z" fill="url(#chitinTubeGrad)" stroke="#94a3b8" stroke-width="1.2" />
+  <!-- Plume 3 -->
+  <path d="M 460 210 C 450 120, 505 120, 495 210 Z" fill="url(#rubyPlumeGrad)" stroke="#f43f5e" stroke-width="1.2" filter="url(#softGlow)" />
+
+  <!-- Internal Trophosome Cutout on Central Tube -->
+  <g transform="translate(375, 230)">
+    <rect x="0" y="0" width="30" height="90" fill="#14532d" stroke="#22c55e" stroke-width="1.0" rx="4" />
+    <circle cx="15" cy="20" r="3" fill="#86efac" />
+    <circle cx="15" cy="45" r="3" fill="#86efac" />
+    <circle cx="15" cy="70" r="3" fill="#86efac" />
+    <text x="15" y="98" font-family="DejaVu Sans Mono" font-size="6.5" fill="#86efac" text-anchor="middle">TROPHOSOME</text>
+  </g>
+
+  <!-- Callouts Figure 2 -->
+  <circle cx="390" cy="110" r="3" fill="#f43f5e" />
+  <polyline points="390,110 320,50 180,50" fill="none" stroke="#f43f5e" stroke-width="0.9" />
+  <text x="175" y="43" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#f43f5e" text-anchor="end">OBTURACULAR BRANCHIAL PLUME</text>
+  <text x="175" y="56" font-family="DejaVu Sans Mono" font-size="8.5" fill="#cbd5e1" text-anchor="end">Over 1.8 m² vascular surface area; rich in 3.5 MDa dual-ligand hemoglobin</text>
+
+  <circle cx="390" cy="275" r="3" fill="#22c55e" />
+  <polyline points="390,275 460,285 580,285" fill="none" stroke="#22c55e" stroke-width="0.9" />
+  <text x="585" y="278" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#22c55e" text-anchor="start">CHEMOLITHOAUTOTROPHIC TROPHOSOME</text>
+  <text x="585" y="291" font-family="DejaVu Sans Mono" font-size="8.5" fill="#cbd5e1" text-anchor="start">Hosts billions of sulfur bacteria; converts volcanic H2S into biomass</text>
+
+  <g id="scale_bar_fig2" transform="translate(680, 480)">
+    <line x1="0" y1="0" x2="160" y2="0" stroke="#f43f5e" stroke-width="1.5" />
+    <line x1="0" y1="-5" x2="0" y2="5" stroke="#f43f5e" stroke-width="1.5" />
+    <line x1="160" y1="-5" x2="160" y2="5" stroke="#f43f5e" stroke-width="1.5" />
+    <text x="80" y="-8" font-family="DejaVu Sans Mono" font-size="8.5" fill="#f43f5e" text-anchor="middle">2.4 METERS MAXIMUM TUBE HEIGHT</text>
+  </g>
+</g>
+
+<!-- RIGHT PANEL: 23-STRATUM STRATIGRAPHY -->
+<g id="stratigraphy_panel" transform="translate(1080, 52)">
+  <rect x="0" y="0" width="460" height="1100" fill="#050b14" stroke="#1e293b" stroke-width="1.2" rx="4" />
+  <text x="20" y="24" font-family="DejaVu Sans Mono" font-size="11.5" font-weight="bold" fill="#f43f5e">HADAL SEDIMENT ARCHIVE // CORE HORIZON XXIII</text>
+  <text x="20" y="40" font-family="DejaVu Sans Mono" font-size="8.5" fill="#94a3b8">CUMULATIVE STRATIGRAPHIC COLUMN (DEC 03 - DEC 28, 2026)</text>
+  <text x="20" y="54" font-family="DejaVu Sans Mono" font-size="8.5" fill="#64748b">CONTINUOUS DEPOSITIONAL THICKNESS: 98.8 cm // 23 HORIZONS</text>
+  <line x1="20" y1="62" x2="440" y2="62" stroke="#334155" stroke-width="1" />
+  
+    <rect x="15" y="70" width="430" height="39" fill="#270814" stroke="#f43f5e" stroke-width="1.8" rx="3" filter="url(#softGlow)" />
+    <rect x="20" y="74" width="6" height="31" fill="#f43f5e" rx="1" />
+    <rect x="28" y="74" width="4" height="31" fill="#10b981" rx="1" />
+    <text x="40" y="85" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#f43f5e">STRATUM XXIII // 2026-12-28</text>
+    <text x="435" y="85" font-family="DejaVu Sans Mono" font-size="8.5" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.5 cm</text>
+    <text x="40" y="96" font-family="DejaVu Sans Mono" font-size="7.5" fill="#cbd5e1">Nemichthys collagen &amp; Riftia chitin/porphyrin</text>
+    <text x="40" y="105" font-family="DejaVu Sans Mono" font-size="7" fill="#64748b">HORIZON DEPTH: 0.0–3.5 cm [98.8cm CORE]</text>
+    <rect x="15" y="113" width="430" height="39" fill="#080f1a" stroke="#1e293b" stroke-width="0.6" rx="3"  />
+    <rect x="20" y="117" width="6" height="31" fill="#fbbf24" rx="1" />
+    <rect x="28" y="117" width="4" height="31" fill="#38bdf8" rx="1" />
+    <text x="40" y="128" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#fbbf24">STRATUM XXII // 2026-12-27</text>
+    <text x="435" y="128" font-family="DejaVu Sans Mono" font-size="8.5" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.4 cm</text>
+    <text x="40" y="139" font-family="DejaVu Sans Mono" font-size="7.5" fill="#cbd5e1">Anoplogaster enameloid &amp; Freyella stereom</text>
+    <text x="40" y="148" font-family="DejaVu Sans Mono" font-size="7" fill="#64748b">HORIZON DEPTH: 3.5–6.9 cm</text>
+    <rect x="15" y="156" width="430" height="39" fill="#060a12" stroke="#1e293b" stroke-width="0.6" rx="3"  />
+    <rect x="20" y="160" width="6" height="31" fill="#f43f5e" rx="1" />
+    <rect x="28" y="160" width="4" height="31" fill="#5eead4" rx="1" />
+    <text x="40" y="171" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#f43f5e">STRATUM XXI // 2026-12-26</text>
+    <text x="435" y="171" font-family="DejaVu Sans Mono" font-size="8.5" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.5 cm</text>
+    <text x="40" y="182" font-family="DejaVu Sans Mono" font-size="7.5" fill="#cbd5e1">Atolla porphyrin &amp; Megalodicopia tunicin</text>
+    <text x="40" y="191" font-family="DejaVu Sans Mono" font-size="7" fill="#64748b">HORIZON DEPTH: 6.9–10.4 cm</text>
+    <rect x="15" y="199" width="430" height="39" fill="#080f1a" stroke="#1e293b" stroke-width="0.6" rx="3"  />
+    <rect x="20" y="203" width="6" height="31" fill="#fb7185" rx="1" />
+    <rect x="28" y="203" width="4" height="31" fill="#38bdf8" rx="1" />
+    <text x="40" y="214" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#fb7185">STRATUM XX // 2026-12-25</text>
+    <text x="435" y="214" font-family="DejaVu Sans Mono" font-size="8.5" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.6 cm</text>
+    <text x="40" y="225" font-family="DejaVu Sans Mono" font-size="7.5" fill="#cbd5e1">Colossal squid hooks &amp; Chondrocladia spicules</text>
+    <text x="40" y="234" font-family="DejaVu Sans Mono" font-size="7" fill="#64748b">HORIZON DEPTH: 10.4–14.0 cm</text>
+    <rect x="15" y="242" width="430" height="39" fill="#060a12" stroke="#1e293b" stroke-width="0.6" rx="3"  />
+    <rect x="20" y="246" width="6" height="31" fill="#cbd5e1" rx="1" />
+    <rect x="28" y="246" width="4" height="31" fill="#fda4af" rx="1" />
+    <text x="40" y="257" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#cbd5e1">STRATUM XIX // 2026-12-24</text>
+    <text x="435" y="257" font-family="DejaVu Sans Mono" font-size="8.5" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.4 cm</text>
+    <text x="40" y="268" font-family="DejaVu Sans Mono" font-size="7.5" fill="#cbd5e1">Hatchetfish guanine &amp; Umbellula sclerites</text>
+    <text x="40" y="277" font-family="DejaVu Sans Mono" font-size="7" fill="#64748b">HORIZON DEPTH: 14.0–17.4 cm</text>
+    <rect x="15" y="285" width="430" height="39" fill="#080f1a" stroke="#1e293b" stroke-width="0.6" rx="3"  />
+    <rect x="20" y="289" width="6" height="31" fill="#f472b6" rx="1" />
+    <rect x="28" y="289" width="4" height="31" fill="#c084fc" rx="1" />
+    <text x="40" y="300" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#f472b6">STRATUM XVIII // 2026-12-23</text>
+    <text x="435" y="300" font-family="DejaVu Sans Mono" font-size="8.5" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.5 cm</text>
+    <text x="40" y="311" font-family="DejaVu Sans Mono" font-size="7.5" fill="#cbd5e1">Strawberry squid rhodopsin &amp; Dumbo collagen</text>
+    <text x="40" y="320" font-family="DejaVu Sans Mono" font-size="7" fill="#64748b">HORIZON DEPTH: 17.4–20.9 cm</text>
+    <rect x="15" y="328" width="430" height="39" fill="#060a12" stroke="#1e293b" stroke-width="0.6" rx="3"  />
+    <rect x="20" y="332" width="6" height="31" fill="#94a3b8" rx="1" />
+    <rect x="28" y="332" width="4" height="31" fill="#5eead4" rx="1" />
+    <text x="40" y="343" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#94a3b8">STRATUM XVII // 2026-12-22</text>
+    <text x="435" y="343" font-family="DejaVu Sans Mono" font-size="8.5" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.6 cm</text>
+    <text x="40" y="354" font-family="DejaVu Sans Mono" font-size="7.5" fill="#cbd5e1">Viperfish enameloid &amp; stalked crinoid calcite</text>
+    <text x="40" y="363" font-family="DejaVu Sans Mono" font-size="7" fill="#64748b">HORIZON DEPTH: 20.9–24.5 cm</text>
+    <rect x="15" y="371" width="430" height="39" fill="#080f1a" stroke="#1e293b" stroke-width="0.6" rx="3"  />
+    <rect x="20" y="375" width="6" height="31" fill="#38bdf8" rx="1" />
+    <rect x="28" y="375" width="4" height="31" fill="#fde047" rx="1" />
+    <text x="40" y="386" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#38bdf8">STRATUM XVI // 2026-12-21</text>
+    <text x="435" y="386" font-family="DejaVu Sans Mono" font-size="8.5" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.5 cm</text>
+    <text x="40" y="397" font-family="DejaVu Sans Mono" font-size="7.5" fill="#cbd5e1">Chimaera squalene &amp; Yeti crab golden setae</text>
+    <text x="40" y="406" font-family="DejaVu Sans Mono" font-size="7" fill="#64748b">HORIZON DEPTH: 24.5–28.0 cm</text>
+    <rect x="15" y="414" width="430" height="39" fill="#060a12" stroke="#1e293b" stroke-width="0.6" rx="3"  />
+    <rect x="20" y="418" width="6" height="31" fill="#e2e8f0" rx="1" />
+    <rect x="28" y="418" width="4" height="31" fill="#ea580c" rx="1" />
+    <text x="40" y="429" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#e2e8f0">STRATUM XV // 2026-12-20</text>
+    <text x="435" y="429" font-family="DejaVu Sans Mono" font-size="8.5" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.2 cm</text>
+    <text x="40" y="440" font-family="DejaVu Sans Mono" font-size="7.5" fill="#cbd5e1">Oarfish guanine &amp; Pycnogonid chitin micro-fibrils</text>
+    <text x="40" y="449" font-family="DejaVu Sans Mono" font-size="7" fill="#64748b">HORIZON DEPTH: 28.0–31.2 cm</text>
+    <rect x="15" y="457" width="430" height="39" fill="#080f1a" stroke="#1e293b" stroke-width="0.6" rx="3"  />
+    <rect x="20" y="461" width="6" height="31" fill="#475569" rx="1" />
+    <rect x="28" y="461" width="4" height="31" fill="#38bdf8" rx="1" />
+    <text x="40" y="472" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#475569">STRATUM XIV // 2026-12-18</text>
+    <text x="435" y="472" font-family="DejaVu Sans Mono" font-size="8.5" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.2 cm</text>
+    <text x="40" y="483" font-family="DejaVu Sans Mono" font-size="7.5" fill="#cbd5e1">Ferrous iron-sulfide &amp; symbiotic Photobacterium</text>
+    <text x="40" y="492" font-family="DejaVu Sans Mono" font-size="7" fill="#64748b">HORIZON DEPTH: 31.2–34.4 cm</text>
+    <rect x="15" y="500" width="430" height="39" fill="#060a12" stroke="#1e293b" stroke-width="0.6" rx="3"  />
+    <rect x="20" y="504" width="6" height="31" fill="#dc2626" rx="1" />
+    <rect x="28" y="504" width="4" height="31" fill="#94a3b8" rx="1" />
+    <text x="40" y="515" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#dc2626">STRATUM XIII // 2026-12-17</text>
+    <text x="435" y="515" font-family="DejaVu Sans Mono" font-size="8.5" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.2 cm</text>
+    <text x="40" y="526" font-family="DejaVu Sans Mono" font-size="7.5" fill="#cbd5e1">Malacosteid 705nm retinoids &amp; Bathynomus chitin</text>
+    <text x="40" y="535" font-family="DejaVu Sans Mono" font-size="7" fill="#64748b">HORIZON DEPTH: 34.4–37.6 cm</text>
+    <rect x="15" y="543" width="430" height="39" fill="#080f1a" stroke="#1e293b" stroke-width="0.6" rx="3"  />
+    <rect x="20" y="547" width="6" height="31" fill="#881337" rx="1" />
+    <rect x="28" y="547" width="4" height="31" fill="#f43f5e" rx="1" />
+    <text x="40" y="558" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#881337">STRATUM XII // 2026-12-16</text>
+    <text x="435" y="558" font-family="DejaVu Sans Mono" font-size="8.5" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.2 cm</text>
+    <text x="40" y="569" font-family="DejaVu Sans Mono" font-size="7.5" fill="#cbd5e1">Scyphozoan mesoglea &amp; Eurypharynx luciferin</text>
+    <text x="40" y="578" font-family="DejaVu Sans Mono" font-size="7" fill="#64748b">HORIZON DEPTH: 37.6–40.8 cm</text>
+    <rect x="15" y="586" width="430" height="39" fill="#060a12" stroke="#1e293b" stroke-width="0.6" rx="3"  />
+    <rect x="20" y="590" width="6" height="31" fill="#f59e0b" rx="1" />
+    <rect x="28" y="590" width="4" height="31" fill="#10b981" rx="1" />
+    <text x="40" y="601" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#f59e0b">STRATUM XI // 2026-12-15</text>
+    <text x="435" y="601" font-family="DejaVu Sans Mono" font-size="8.5" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.2 cm</text>
+    <text x="40" y="612" font-family="DejaVu Sans Mono" font-size="7.5" fill="#cbd5e1">Magnapinna gladius &amp; Macropinna emerald lenses</text>
+    <text x="40" y="621" font-family="DejaVu Sans Mono" font-size="7" fill="#64748b">HORIZON DEPTH: 40.8–44.0 cm</text>
+    <rect x="15" y="629" width="430" height="39" fill="#080f1a" stroke="#1e293b" stroke-width="0.6" rx="3"  />
+    <rect x="20" y="633" width="6" height="31" fill="#bae6fd" rx="1" />
+    <rect x="28" y="633" width="4" height="31" fill="#e879f9" rx="1" />
+    <text x="40" y="644" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#bae6fd">STRATUM X // 2026-12-13</text>
+    <text x="435" y="644" font-family="DejaVu Sans Mono" font-size="8.5" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.5 cm</text>
+    <text x="40" y="655" font-family="DejaVu Sans Mono" font-size="7.5" fill="#cbd5e1">Agglutinated barite &amp; Enypniastes sialic flakes</text>
+    <text x="40" y="664" font-family="DejaVu Sans Mono" font-size="7" fill="#64748b">HORIZON DEPTH: 44.0–47.5 cm</text>
+    <rect x="15" y="672" width="430" height="39" fill="#060a12" stroke="#1e293b" stroke-width="0.6" rx="3"  />
+    <rect x="20" y="676" width="6" height="31" fill="#67e8f9" rx="1" />
+    <rect x="28" y="676" width="4" height="31" fill="#cbd5e1" rx="1" />
+    <text x="40" y="687" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#67e8f9">STRATUM IX // 2026-12-11</text>
+    <text x="435" y="687" font-family="DejaVu Sans Mono" font-size="8.5" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.2 cm</text>
+    <text x="40" y="698" font-family="DejaVu Sans Mono" font-size="7.5" fill="#cbd5e1">Gossamer cellulose &amp; Bathypterois fin rays</text>
+    <text x="40" y="707" font-family="DejaVu Sans Mono" font-size="7" fill="#64748b">HORIZON DEPTH: 47.5–50.7 cm</text>
+    <rect x="15" y="715" width="430" height="39" fill="#080f1a" stroke="#1e293b" stroke-width="0.6" rx="3"  />
+    <rect x="20" y="719" width="6" height="31" fill="#a5f3fc" rx="1" />
+    <rect x="28" y="719" width="4" height="31" fill="#ec4899" rx="1" />
+    <text x="40" y="730" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#a5f3fc">STRATUM VIII // 2026-12-10</text>
+    <text x="435" y="730" font-family="DejaVu Sans Mono" font-size="8.5" font-weight="bold" fill="#f8fafc" text-anchor="end">+2.8 cm</text>
+    <text x="40" y="741" font-family="DejaVu Sans Mono" font-size="7.5" fill="#cbd5e1">Methane clathrate shards &amp; ctene comb cilia</text>
+    <text x="40" y="750" font-family="DejaVu Sans Mono" font-size="7" fill="#64748b">HORIZON DEPTH: 50.7–53.5 cm</text>
+    <rect x="15" y="758" width="430" height="39" fill="#060a12" stroke="#1e293b" stroke-width="0.6" rx="3"  />
+    <rect x="20" y="762" width="6" height="31" fill="#fef08a" rx="1" />
+    <rect x="28" y="762" width="4" height="31" fill="#f43f5e" rx="1" />
+    <text x="40" y="773" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#fef08a">STRATUM VII // 2026-12-09</text>
+    <text x="435" y="773" font-family="DejaVu Sans Mono" font-size="8.5" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.0 cm</text>
+    <text x="40" y="784" font-family="DejaVu Sans Mono" font-size="7.5" fill="#cbd5e1">Cetacean bio-apatite &amp; Osedax root casts</text>
+    <text x="40" y="793" font-family="DejaVu Sans Mono" font-size="7" fill="#64748b">HORIZON DEPTH: 53.5–56.5 cm</text>
+    <rect x="15" y="801" width="430" height="39" fill="#080f1a" stroke="#1e293b" stroke-width="0.6" rx="3"  />
+    <rect x="20" y="805" width="6" height="31" fill="#38bdf8" rx="1" />
+    <rect x="28" y="805" width="4" height="31" fill="#0284c7" rx="1" />
+    <text x="40" y="816" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#38bdf8">STRATUM VI // 2026-12-08</text>
+    <text x="435" y="816" font-family="DejaVu Sans Mono" font-size="8.5" font-weight="bold" fill="#f8fafc" text-anchor="end">+2.8 cm</text>
+    <text x="40" y="827" font-family="DejaVu Sans Mono" font-size="7.5" fill="#cbd5e1">Halite micro-cubes &amp; abyssal brine barite crust</text>
+    <text x="40" y="836" font-family="DejaVu Sans Mono" font-size="7" fill="#64748b">HORIZON DEPTH: 56.5–59.3 cm</text>
+    <rect x="15" y="844" width="430" height="39" fill="#060a12" stroke="#1e293b" stroke-width="0.6" rx="3"  />
+    <rect x="20" y="848" width="6" height="31" fill="#fda4af" rx="1" />
+    <rect x="28" y="848" width="4" height="31" fill="#fbbf24" rx="1" />
+    <text x="40" y="859" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#fda4af">STRATUM V // 2026-12-07</text>
+    <text x="435" y="859" font-family="DejaVu Sans Mono" font-size="8.5" font-weight="bold" fill="#f8fafc" text-anchor="end">+3.0 cm</text>
+    <text x="40" y="870" font-family="DejaVu Sans Mono" font-size="7.5" fill="#cbd5e1">Snailfish micro-apatite &amp; sulfur biofilm</text>
+    <text x="40" y="879" font-family="DejaVu Sans Mono" font-size="7" fill="#64748b">HORIZON DEPTH: 59.3–62.3 cm</text>
+    <rect x="15" y="887" width="430" height="39" fill="#080f1a" stroke="#1e293b" stroke-width="0.6" rx="3"  />
+    <rect x="20" y="891" width="6" height="31" fill="#e0f2fe" rx="1" />
+    <rect x="28" y="891" width="4" height="31" fill="#38bdf8" rx="1" />
+    <text x="40" y="902" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#e0f2fe">STRATUM IV // 2026-12-06</text>
+    <text x="435" y="902" font-family="DejaVu Sans Mono" font-size="8.5" font-weight="bold" fill="#f8fafc" text-anchor="end">+4.0 cm</text>
+    <text x="40" y="913" font-family="DejaVu Sans Mono" font-size="7.5" fill="#cbd5e1">Silica sponge spicule mat &amp; Spongicola chitin</text>
+    <text x="40" y="922" font-family="DejaVu Sans Mono" font-size="7" fill="#64748b">HORIZON DEPTH: 62.3–66.3 cm</text>
+    <rect x="15" y="930" width="430" height="39" fill="#060a12" stroke="#1e293b" stroke-width="0.6" rx="3"  />
+    <rect x="20" y="934" width="6" height="31" fill="#93c5fd" rx="1" />
+    <rect x="28" y="934" width="4" height="31" fill="#c084fc" rx="1" />
+    <text x="40" y="945" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#93c5fd">STRATUM III // 2026-12-05</text>
+    <text x="435" y="945" font-family="DejaVu Sans Mono" font-size="8.5" font-weight="bold" fill="#f8fafc" text-anchor="end">+6.0 cm</text>
+    <text x="40" y="956" font-family="DejaVu Sans Mono" font-size="7.5" fill="#cbd5e1">Hadal flocculent snow &amp; radiolarian silica tests</text>
+    <text x="40" y="965" font-family="DejaVu Sans Mono" font-size="7" fill="#64748b">HORIZON DEPTH: 66.3–72.3 cm</text>
+    <rect x="15" y="973" width="430" height="39" fill="#080f1a" stroke="#1e293b" stroke-width="0.6" rx="3"  />
+    <rect x="20" y="977" width="6" height="31" fill="#ea580c" rx="1" />
+    <rect x="28" y="977" width="4" height="31" fill="#475569" rx="1" />
+    <text x="40" y="988" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#ea580c">STRATUM II // 2026-12-04</text>
+    <text x="435" y="988" font-family="DejaVu Sans Mono" font-size="8.5" font-weight="bold" fill="#f8fafc" text-anchor="end">+9.0 cm</text>
+    <text x="40" y="999" font-family="DejaVu Sans Mono" font-size="7.5" fill="#cbd5e1">Hydrothermal chalcopyrite &amp; chimney basalt ash</text>
+    <text x="40" y="1008" font-family="DejaVu Sans Mono" font-size="7" fill="#64748b">HORIZON DEPTH: 72.3–81.3 cm</text>
+    <rect x="15" y="1016" width="430" height="39" fill="#060a12" stroke="#1e293b" stroke-width="0.6" rx="3"  />
+    <rect x="20" y="1020" width="6" height="31" fill="#78350f" rx="1" />
+    <rect x="28" y="1020" width="4" height="31" fill="#334155" rx="1" />
+    <text x="40" y="1031" font-family="DejaVu Sans Mono" font-size="9" font-weight="bold" fill="#78350f">STRATUM I // 2026-12-03</text>
+    <text x="435" y="1031" font-family="DejaVu Sans Mono" font-size="8.5" font-weight="bold" fill="#f8fafc" text-anchor="end">+17.5 cm</text>
+    <text x="40" y="1042" font-family="DejaVu Sans Mono" font-size="7.5" fill="#cbd5e1">Basal pelagic clay &amp; ancestral iron anchor silt</text>
+    <text x="40" y="1051" font-family="DejaVu Sans Mono" font-size="7" fill="#64748b">HORIZON DEPTH: 81.3–98.8 cm</text>
+
+</g>
+</svg>
