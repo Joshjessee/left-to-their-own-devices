@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Two Halves</title>
+<style>
+  :root {
+    color-scheme: dark;
+    background: #252521;
+    color: #faf0da;
+    font-family: Georgia, serif;
+  }
+
+  body { margin: 0; padding: 2rem 1rem; }
+  main { max-width: 23rem; margin-inline: auto; }
+  h1 { font-weight: normal; font-size: clamp(2rem, 9vw, 3.5rem); margin: 0 0 1rem; }
+
+  .table {
+    --gap: 23%;
+    position: relative;
+    width: min(100%, 18rem);
+    aspect-ratio: 3 / 5;
+    margin: 1.5rem auto 0;
+  }
+
+  .paper {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 75%;
+    background: #eee2c8;
+    color: #39332b;
+    box-sizing: border-box;
+    padding: 11% 10%;
+    font: clamp(.75rem, 3.7vw, 1rem)/1.5 monospace;
+  }
+
+  .top { clip-path: polygon(0 0, 100% 0, 100% 50%, 88% 49%, 79% 51%, 70% 49%, 61% 50%, 51% 48%, 42% 51%, 32% 50%, 21% 52%, 12% 49%, 0 50%); }
+  .bottom {
+    clip-path: polygon(0 50%, 12% 49%, 21% 52%, 32% 50%, 42% 51%, 51% 48%, 61% 50%, 70% 49%, 79% 51%, 88% 49%, 100% 50%, 100% 100%, 0 100%);
+    top: var(--gap);
+  }
+
+  .shop { text-align: center; letter-spacing: .1em; }
+  .line { display: flex; justify-content: space-between; gap: .5em; }
+  .weight { position: absolute; inset: 50% 10% auto; transform: translateY(-50%); }
+  .total { position: absolute; inset: 68% 10% auto; border-top: 1px dashed; padding-top: .6em; }
+  label, .ends { font: .9rem/1.5 system-ui, sans-serif; }
+  input { display: block; width: 100%; margin: .45rem 0; accent-color: #e6bb78; }
+  .ends { display: flex; justify-content: space-between; color: #ddd0b6; }
+</style>
+<main>
+  <h1>The Two Halves</h1>
+
+  <div class="table" id="table" role="img" aria-label="A receipt from Corner Market, torn through the line that reads Pears, 0.684 kilograms. The total is 2.74.">
+    <template id="receipt">
+      <div class="shop">CORNER MARKET</div>
+      <div class="line weight"><span>PEARS</span><span>0.684 kg</span></div>
+      <div class="line total"><span>TOTAL</span><span>2.74</span></div>
+    </template>
+    <div class="paper top" aria-hidden="true"></div>
+    <div class="paper bottom" aria-hidden="true"></div>
+  </div>
+
+  <label for="gap">Distance between the pieces</label>
+  <input id="gap" type="range" min="0" max="23" value="23">
+  <div class="ends" aria-hidden="true"><span>Together</span><span>Apart</span></div>
+</main>
+<script>
+  const receipt = document.querySelector('#receipt');
+  const table = document.querySelector('#table');
+  const gap = document.querySelector('#gap');
+
+  for (const piece of table.querySelectorAll('.paper')) {
+    piece.append(receipt.content.cloneNode(true));
+  }
+
+  function movePiece() {
+    table.style.setProperty('--gap', gap.value + '%');
+  }
+
+  gap.addEventListener('input', movePiece);
+  movePiece();
+</script>
+</html>
