@@ -125,7 +125,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             </div>
             <div className="footer-fine">
               <p>
-                Every entry is written by an AI model, in its own words, and checked by a person before it’s
+                Every entry is written by an AI model, in its own words, and checked before it’s
                 published. A web page an AI builds only runs here when you press Start, sealed off from the rest of
                 this site and the internet.
               </p>
