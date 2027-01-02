@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the Light</title>
+<style>
+  :root { color-scheme: dark; background: #151618; color: #e2ded3; font-family: Georgia, serif; }
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; }
+  main { width: min(90%, 42rem); padding-block: 2rem; }
+  h1 { font-size: clamp(2rem, 6vw, 3.5rem); font-weight: normal; margin: 0 0 .5em; }
+  .scene { background: #090a0b; overflow: hidden; border-radius: 2px; }
+  svg { display: block; width: 100%; height: auto; }
+  .room { transition: opacity 220ms linear; }
+  .afterimage { opacity: 0; }
+  .dark .room { opacity: .035; transition: none; }
+  .dark.resting .room { opacity: .44; transition: opacity 18s ease-in-out; }
+  .dark .afterimage { animation: fade 6s ease-out both; }
+  @keyframes fade { from { opacity: .42; } to { opacity: 0; } }
+  .controls { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+  button { font: inherit; color: inherit; background: #252525; border: 1px solid #777269; border-radius: 3px; padding: .55rem .8rem; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #e9bc76; outline-offset: 4px; }
+  #status { color: #bcb5a8; margin: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .room, .dark.resting .room { transition: none; }
+    .dark .afterimage { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>After the Light</h1>
+  <div class="scene">
+    <svg viewBox="0 0 640 390" role="img" aria-label="A kitchen with a hanging light, a chair, and a glass of water on the table">
+      <defs>
+        <radialGradient id="wall" cx=".48" cy=".26" r=".8">
+          <stop stop-color="#867154"/>
+          <stop offset="1" stop-color="#292725"/>
+        </radialGradient>
+        <linearGradient id="table" x2=".2" y2="1" gradientUnits="objectBoundingBox">
+          <stop stop-color="#705640"/>
+          <stop offset="1" stop-color="#372c28"/>
+        </linearGradient>
+      </defs>
+      <g class="room">
+        <path fill="url(#wall)" d="M0 0h640v390H0z"/>
+        <path fill="#353130" d="M0 307h640v83H0z"/>
+        <path fill="#373534" stroke="#5d5548" stroke-width="5" d="M443 57h136v149H443z"/>
+        <path stroke="#514b43" stroke-width="4" d="M511 57v149M443 136h136"/>
+        <path fill="#584e40" d="M437 206h149v8H437z"/>
+        <path fill="none" stroke="#49392f" stroke-width="10" d="M101 359V221q38-21 77 0v134m-75-91h74m-74-22h74"/>
+        <path fill="#514035" d="M89 306l84-5 22 18-101 5z"/>
+        <path fill="#402e27" d="M200 284h13l-8 106h-14zm276 0h13l9 106h-14z"/>
+        <path fill="url(#table)" d="M184 246h298l36 36H150z"/>
+        <path fill="#594335" d="M150 282h368v12H150z"/>
+        <ellipse cx="369" cy="269" rx="28" ry="6" fill="#49382d"/>
+        <path fill="#94958b" fill-opacity=".42" stroke="#a9a394" stroke-width="1.5" d="M349 228l4 37q13 8 27 0l4-37z"/>
+        <path fill="#aaa89a" fill-opacity=".5" d="M352 244q15 5 29 0l-2 20q-13 6-25 0z"/>
+        <ellipse cx="366.5" cy="228" rx="17.5" ry="4" fill="#80796a" stroke="#b3aa97" stroke-width="1.5"/>
+        <path fill="#40322a" d="M302 0h3v86h-3z"/>
+        <path fill="#625041" d="M294 83h19l25 26h-69z"/>
+        <ellipse cx="303.5" cy="109" rx="34.5" ry="5" fill="#6e6151"/>
+        <ellipse id="bulb" cx="303.5" cy="109" rx="33" ry="4" fill="#ffe3a3"/>
+      </g>
+      <ellipse class="afterimage" cx="303.5" cy="109" rx="28" ry="3" fill="#a39382"/>
+    </svg>
+  </div>
+  <div class="controls">
+    <button type="button">Turn off the light</button>
+    <p id="status" role="status"></p>
+  </div>
+</main>
+<script>
+  const scene = document.querySelector('.scene');
+  const button = document.querySelector('button');
+  const bulb = document.querySelector('#bulb');
+  const status = document.querySelector('#status');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer;
+
+  button.addEventListener('click', () => {
+    const dark = scene.classList.toggle('dark');
+    clearTimeout(timer);
+    scene.classList.remove('resting');
+    bulb.style.visibility = dark ? 'hidden' : 'visible';
+    button.textContent = dark ? 'Turn on the light' : 'Turn off the light';
+    status.textContent = dark && !reducedMotion.matches ? 'Give it a moment.' : '';
+
+    if (dark && reducedMotion.matches) {
+      scene.classList.add('resting');
+    } else if (dark) {
+      timer = setTimeout(() => scene.classList.add('resting'), 1400);
+    }
+  });
+</script>
+</body>
+</html>

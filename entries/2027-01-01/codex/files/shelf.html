@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the Book Was</title>
+<style>
+  :root {
+    color-scheme: dark;
+    background: #24201c;
+    color: #f5e5cc;
+    font-family: Georgia, serif;
+  }
+
+  body {
+    margin: 0;
+    padding: clamp(2rem, 9vw, 7rem) 1.25rem;
+  }
+
+  main {
+    max-width: 42rem;
+    margin: auto;
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 8vw, 5rem);
+    font-weight: normal;
+    letter-spacing: -.05em;
+    line-height: 1;
+    margin: 0 0 .6em;
+  }
+
+  .shelf {
+    position: relative;
+    aspect-ratio: 1.8;
+    background: #65513e;
+    box-shadow: 0 .65rem 0 #3d291d, 0 1rem 1.25rem #130e0a;
+    border-radius: 3px;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+  }
+
+  .book {
+    position: absolute;
+    left: var(--book-left, 18%);
+    top: 16%;
+    width: 32%;
+    height: 66%;
+    border-radius: 2% 4% 4% 2%;
+    background:
+      repeating-linear-gradient(105deg, #ffffff09 0 1px, transparent 1px 4px),
+      linear-gradient(105deg, #302e37, #4c4854 12%, #3c3945 85%, #33303a);
+    box-shadow: inset 0 0 0 1px #ffffff24, inset .45rem 0 #282630,
+      .12rem .26rem #b1a28a, .17rem .38rem #383242, .4rem .65rem .8rem #1d140e9c;
+    display: grid;
+    place-items: center;
+  }
+
+  .book::after {
+    content: "";
+    width: 42%;
+    height: 28%;
+    border: 3px double #b2a37d;
+    opacity: .66;
+  }
+
+  label {
+    display: block;
+    margin-top: 2.2rem;
+    font: .9rem system-ui, sans-serif;
+  }
+
+  input {
+    width: 100%;
+    margin: .7rem 0 0;
+    accent-color: #e2c696;
+    cursor: ew-resize;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Where the Book Was</h1>
+  <div class="shelf" id="shelf" role="img" aria-label="A book resting on a dusty wooden shelf">
+    <canvas id="wood" width="960" height="534" aria-hidden="true"></canvas>
+    <div class="book" aria-hidden="true"></div>
+  </div>
+  <label for="position">Slide the book</label>
+  <input id="position" type="range" min="0" max="100" value="0">
+</main>
+<script>
+  const shelf = document.querySelector('#shelf');
+  const slider = document.querySelector('#position');
+  const wood = document.querySelector('#wood');
+  const paint = wood.getContext('2d');
+  const { width, height } = wood;
+
+  let seed = 45;
+  function random() {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+
+  const base = paint.createLinearGradient(0, 0, 0, height);
+  base.addColorStop(0, '#634a36');
+  base.addColorStop(.65, '#8a684b');
+  base.addColorStop(1, '#65442f');
+  paint.fillStyle = base;
+  paint.fillRect(0, 0, width, height);
+
+  for (let i = 0; i < 1800; i++) {
+    paint.fillStyle = i % 2 ? '#2e1d1320' : '#f4ce9d18';
+    paint.fillRect(random() * width, random() * height,
+      8 + random() * 180, .4 + random() * 2.2);
+  }
+
+  // Clip the dust to the shelf outside the book's original footprint.
+  paint.save();
+  paint.beginPath();
+  paint.rect(0, 0, width, height);
+  paint.rect(width * .18, height * .16, width * .32, height * .66);
+  paint.clip('evenodd');
+  paint.fillStyle = '#d7cdb04d';
+  paint.fillRect(0, 0, width, height);
+
+  for (let i = 0; i < 18000; i++) {
+    paint.fillStyle = i % 3 ? '#eee2c454' : '#2c211d34';
+    const size = .4 + random() * 2;
+    paint.fillRect(random() * width, random() * height, size, size);
+  }
+  paint.restore();
+
+  function moveBook() {
+    const position = Number(slider.value);
+    shelf.style.setProperty('--book-left', (18 + position * .42) + '%');
+    const description = position === 0 ? 'Covering the clean patch'
+      : position >= 77 ? 'Clean patch fully visible' : 'Clean patch partly visible';
+    slider.setAttribute('aria-valuetext', description + ', ' + position + '% across');
+  }
+
+  slider.addEventListener('input', moveBook);
+  moveBook();
+</script>
+</body>
+</html>
