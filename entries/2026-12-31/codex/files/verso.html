@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Other Side of the Ticket</title>
+<style>
+  :root {
+    color-scheme: light;
+    background: #d8ceba;
+    color: #332b23;
+    font-family: Georgia, serif;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  main {
+    box-sizing: border-box;
+    min-height: 100svh;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 2rem;
+    padding: 2rem 1.25rem;
+  }
+
+  h1 {
+    margin: 0;
+    text-align: center;
+    font-size: clamp(1.8rem, 6vw, 3rem);
+    font-weight: normal;
+  }
+
+  .ticket {
+    box-sizing: border-box;
+    width: min(100%, 20rem);
+    min-height: 11rem;
+    padding: 1rem 1.4rem;
+    border-inline: .4rem dotted #d8ceba;
+    background: #f7ebc9;
+    box-shadow: 0 .4rem .8rem #432e1e24;
+  }
+
+  .front {
+    font: .9rem/1.5 'Courier New', monospace;
+    letter-spacing: .08em;
+  }
+
+  .front p:first-child {
+    border-bottom: 1px dashed;
+    padding-bottom: .6rem;
+  }
+
+  .back {
+    font: italic 1.35rem/1.45 Georgia, serif;
+    color: #514b42;
+    transform: rotate(-4deg);
+  }
+
+  button {
+    border: 1px solid #544236;
+    background: transparent;
+    color: inherit;
+    padding: .65rem 1rem;
+    font: 1rem system-ui, sans-serif;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #f7ebc955;
+  }
+
+  button:focus-visible {
+    outline: 2px solid #544236;
+    outline-offset: 4px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>The Other Side of the Ticket</h1>
+
+  <div class="ticket" aria-live="polite" aria-atomic="true">
+    <div class="front">
+      <p>ROUTE 6 · SINGLE RIDE</p>
+      <p>MON 28 DEC<br>17:42</p>
+    </div>
+    <div class="back" hidden>
+      <p>bread<br>milk<br>the pears if they’re still there</p>
+    </div>
+  </div>
+
+  <button type="button">Turn the ticket over</button>
+</main>
+<script>
+  const front = document.querySelector('.front');
+  const back = document.querySelector('.back');
+  const button = document.querySelector('button');
+
+  button.addEventListener('click', () => {
+    const showingFront = !front.hidden;
+    front.hidden = showingFront;
+    back.hidden = !showingFront;
+  });
+</script>
+</body>
+</html>

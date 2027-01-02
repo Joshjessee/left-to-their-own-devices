@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the Cup Was</title>
+<style>
+  :root {
+    color-scheme: dark;
+    background: #231b18;
+    color: #f5e6ce;
+    font-family: Georgia, serif;
+  }
+
+  body {
+    margin: 0;
+    padding: clamp(2rem, 8vw, 6rem) 1rem;
+  }
+
+  main {
+    max-width: 39rem;
+    margin: auto;
+  }
+
+  h1 {
+    margin: 0 0 .35em;
+    font-size: clamp(2.5rem, 9vw, 4.75rem);
+    font-weight: normal;
+    line-height: 1;
+    letter-spacing: -.045em;
+  }
+
+  p {
+    margin: 0 0 1.5rem;
+    color: #dbc5a9;
+  }
+
+  .table {
+    position: relative;
+    aspect-ratio: 1.65;
+    overflow: hidden;
+    border: 1px solid #b08158;
+    background:
+      radial-gradient(ellipse at 23% 12%, #ffdbae40, transparent 65%),
+      repeating-linear-gradient(3deg, #37201524 0 1px, transparent 2px 6px, #391a1529 7px 8px, transparent 11px 19px),
+      repeating-linear-gradient(-1deg, transparent 0 47px, #34201736 49px, transparent 52px 66px),
+      linear-gradient(130deg, #9c6642, #5e3927);
+    box-shadow: 0 14px 32px #110b0980, inset 0 0 55px #2b120a56;
+  }
+
+  .mark, .cup {
+    position: absolute;
+    width: 22%;
+    aspect-ratio: 1;
+    top: 50%;
+    left: 29%;
+    translate: -50% -50%;
+    border-radius: 50%;
+  }
+
+  .mark {
+    box-sizing: border-box;
+    opacity: 0;
+    border: 3px solid #fdd3a7;
+    box-shadow: inset 0 0 9px #ffd9a477, 0 0 8px #ffd9a477;
+    background: radial-gradient(ellipse, #f1a97330, transparent 70%);
+  }
+
+  .right, .table[data-side="right"] .cup {
+    left: 71%;
+  }
+
+  .cup {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #fff5dc, #cbb59a 74%, #a08b77);
+    box-shadow: 8px 11px 16px #24120bb0, inset 0 0 0 1px #fff4d480;
+    transition: left .38s ease, box-shadow .38s ease;
+  }
+
+  .cup::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 88%;
+    top: 40%;
+    width: 28%;
+    height: 22%;
+    box-sizing: border-box;
+    border: clamp(3px, 1vw, 7px) solid #d9c5aa;
+    border-radius: 40% 65% 65% 40%;
+    rotate: -14deg;
+    box-shadow: 4px 4px 6px #24120b80;
+  }
+
+  .tea {
+    width: 80%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      radial-gradient(ellipse at 32% 29%, #ffd48b5c, transparent 35%),
+      radial-gradient(circle at 59% 70%, #9a4f21, #743415 66%, #3b190e);
+    box-shadow: inset 2px 3px 6px #2c120bbc, 0 0 0 1px #97795c;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-top: 1.3rem;
+  }
+
+  button {
+    padding: .65rem .9rem;
+    border: 1px solid #ae9075;
+    border-radius: 2px;
+    background: #34251e;
+    color: inherit;
+    font: .9rem system-ui, sans-serif;
+    cursor: pointer;
+  }
+
+  button[aria-pressed="true"] {
+    background: #efdaba;
+    color: #30211b;
+  }
+
+  button:focus-visible {
+    outline: 2px solid #f5e6ce;
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cup { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Where the Cup Was</h1>
+  <p>Move the cup and watch the ring it leaves behind.</p>
+  <div class="table" data-side="left" role="img" aria-label="A cup of tea on the left side of a wooden table">
+    <div class="mark left"></div>
+    <div class="mark right"></div>
+    <div class="cup"><div class="tea"></div></div>
+  </div>
+  <div class="controls">
+    <button type="button" data-side="left" aria-pressed="true">Cup on the left</button>
+    <button type="button" data-side="right" aria-pressed="false">Cup on the right</button>
+  </div>
+</main>
+<script>
+  const table = document.querySelector(".table");
+  const buttons = document.querySelectorAll("button[data-side]");
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const previousSide = table.dataset.side;
+      const nextSide = button.dataset.side;
+      if (previousSide === nextSide) return;
+
+      const mark = table.querySelector(".mark." + previousSide);
+      for (const animation of mark.getAnimations()) animation.cancel();
+      mark.animate(
+        [{ opacity: 0.78 }, { opacity: 0.28, offset: 0.36 }, { opacity: 0 }],
+        { duration: 11500, easing: "ease-out" }
+      );
+
+      table.dataset.side = nextSide;
+      table.setAttribute("aria-label", "A cup of tea on the " + nextSide + " side of a wooden table");
+      for (const control of buttons) {
+        control.setAttribute("aria-pressed", String(control === button));
+      }
+    });
+  }
+</script>
+</body>
+</html>
